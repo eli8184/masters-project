@@ -1,0 +1,81 @@
+{
+  "config": {
+    "dataset": "livecodebench/code_generation_lite release_v5",
+    "cutoff_date": "2024-01-01",
+    "num_problems": 10,
+    "easy_fraction": 0.75,
+    "seed": 42
+  },
+  "problems": [
+    {
+      "question_id": "abc386_a",
+      "question_title": "Full House 2",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-12-28T00:00:00"
+    },
+    {
+      "question_id": "3429",
+      "question_title": "special-array-i",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-05-18T00:00:00"
+    },
+    {
+      "question_id": "3312",
+      "question_title": "number-of-changing-keys",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-01-27T00:00:00"
+    },
+    {
+      "question_id": "abc336_b",
+      "question_title": "CTZ",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-01-14T00:00:00"
+    },
+    {
+      "question_id": "3656",
+      "question_title": "minimum-number-of-operations-to-make-elements-in-array-distinct",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-12-21T18:30:00"
+    },
+    {
+      "question_id": "3626",
+      "question_title": "smallest-divisible-digit-product-i",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-11-09T06:30:00"
+    },
+    {
+      "question_id": "3471",
+      "question_title": "minimum-average-of-smallest-and-largest-elements",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-06-22T00:00:00"
+    },
+    {
+      "question_id": "3426",
+      "question_title": "minimum-number-of-chairs-in-a-waiting-room",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-06-01T00:00:00"
+    },
+    {
+      "question_id": "abc376_b",
+      "question_title": "Hands on Ring (Easy)",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2024-10-19T00:00:00"
+    },
+    {
+      "question_id": "abc384_d",
+      "question_title": "Repeated Sequence",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2024-12-14T00:00:00"
+    }
+  ]
+}
