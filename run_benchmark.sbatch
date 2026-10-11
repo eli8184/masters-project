@@ -1,0 +1,56 @@
+#!/bin/bash
+#SBATCH --job-name=lcb-bench
+#SBATCH --partition=gpu-short
+#SBATCH --gres=gpu:1
+#SBATCH --cpus-per-task=8
+#SBATCH --mem=64G
+#SBATCH --time=02:00:00
+#SBATCH --output=logs/bench-%j.out
+
+# Starts a private Ollama server on a GPU node, pulls the quantizations under test
+# (first run only), and runs ollamaTestScript.py against them.
+# Submit from the repo folder:  sbatch run_benchmark.sbatch
+# Extra arguments are passed to the script, e.g.:  sbatch run_benchmark.sbatch llama3.1:8b-instruct-q8_0
+
+PROJECT_DIR="$HOME/Master's Project"
+OLLAMA_DIR=$HOME/Ollama
+OLLAMA=$OLLAMA_DIR/bin/ollama
+PYTHON=$HOME/.conda/envs/new_python/bin/python
+
+MODELS=(
+    llama3.1:8b-instruct-fp16
+    llama3.1:8b-instruct-q8_0
+    llama3.1:8b-instruct-q4_K_M
+)
+
+# Random high port so we don't collide with other jobs on the node
+PORT=$(( 20000 + RANDOM % 20000 ))
+export OLLAMA_MODELS=$HOME/.ollama/models
+export LD_LIBRARY_PATH=$OLLAMA_DIR/lib/ollama:$LD_LIBRARY_PATH
+export PYTHONUNBUFFERED=1
+
+echo "Job $SLURM_JOB_ID on $(hostname), port $PORT"
+nvidia-smi --query-gpu=name,memory.total --format=csv
+
+OLLAMA_HOST=127.0.0.1:$PORT $OLLAMA serve > "$PROJECT_DIR/logs/ollama-server-$SLURM_JOB_ID.log" 2>&1 &
+SERVER_PID=$!
+trap "kill $SERVER_PID 2>/dev/null" EXIT
+
+# Both the ollama CLI and the Python client read OLLAMA_HOST
+export OLLAMA_HOST=http://127.0.0.1:$PORT
+
+for i in $(seq 1 60); do
+    curl -s "$OLLAMA_HOST/api/version" >/dev/null && break
+    sleep 2
+done
+curl -s "$OLLAMA_HOST/api/version" >/dev/null || { echo "Ollama server failed to start"; exit 1; }
+
+for model in "${MODELS[@]}"; do
+    if ! $OLLAMA list | grep -q "^$model "; then
+        echo "Pulling $model..."
+        $OLLAMA pull "$model" >/dev/null 2>&1 || { echo "Pull of $model failed"; exit 1; }
+    fi
+done
+
+cd "$PROJECT_DIR"
+$PYTHON ollamaTestScript.py "$@"
