@@ -1,0 +1,80 @@
+#!/bin/bash
+#SBATCH --job-name=readcomp
+#SBATCH --partition=gpu-day-long
+#SBATCH --gres=gpu:4
+#SBATCH --cpus-per-task=16
+#SBATCH --mem=128G
+#SBATCH --time=08:00:00
+#SBATCH --output=logs/readcomp-%j.out
+
+# Reading comprehension benchmark on RepLiQA:
+#   1. generate: the 8B quantizations answer the questions (readingCompTestScript.py)
+#   2. judge:    Llama 3.3 70B fp16 scores the answers with deepeval (readingCompJudge.py)
+# The fp16 judge is ~141 GB, so it needs all 4 A100s (40 GB each) on a node.
+# Submit from the repo folder:
+#   sbatch run_readcomp.sbatch                         # both stages
+#   sbatch --gres=gpu:1 run_readcomp.sbatch generate   # answers only (1 GPU is enough)
+#   sbatch run_readcomp.sbatch judge                   # re-score existing answers
+
+STAGE=${1:-all}
+PROJECT_DIR="$HOME/Master's Project"
+OLLAMA_DIR=$HOME/Ollama
+OLLAMA=$OLLAMA_DIR/bin/ollama
+PYTHON=$HOME/.conda/envs/new_python/bin/python
+
+GENERATION_MODELS=(
+    llama3.1:8b-instruct-fp16
+    llama3.1:8b-instruct-q8_0
+    llama3.1:8b-instruct-q4_K_M
+)
+JUDGE_MODEL=llama3.3:70b-instruct-fp16
+
+# Random high port so we don't collide with other jobs on the node
+PORT=$(( 20000 + RANDOM % 20000 ))
+export OLLAMA_MODELS=$HOME/.ollama/models
+export OLLAMA_NOPRUNE=1           # jobs share this folder; never delete another job's in-progress download
+export LD_LIBRARY_PATH=$OLLAMA_DIR/lib/ollama:$LD_LIBRARY_PATH
+export PYTHONUNBUFFERED=1
+export DEEPEVAL_TELEMETRY_OPT_OUT=YES
+
+echo "Job $SLURM_JOB_ID on $(hostname), port $PORT, stage $STAGE"
+nvidia-smi --query-gpu=name,memory.total --format=csv
+
+OLLAMA_HOST=127.0.0.1:$PORT $OLLAMA serve > "$PROJECT_DIR/logs/ollama-server-$SLURM_JOB_ID.log" 2>&1 &
+SERVER_PID=$!
+trap "kill $SERVER_PID 2>/dev/null" EXIT
+
+# Both the ollama CLI and the Python clients read OLLAMA_HOST
+export OLLAMA_HOST=http://127.0.0.1:$PORT
+
+for i in $(seq 1 60); do
+    curl -s "$OLLAMA_HOST/api/version" >/dev/null && break
+    sleep 2
+done
+curl -s "$OLLAMA_HOST/api/version" >/dev/null || { echo "Ollama server failed to start"; exit 1; }
+
+pull_if_missing() {
+    if ! $OLLAMA list | grep -q "^$1 "; then
+        echo "Pulling $1..."
+        $OLLAMA pull "$1" >/dev/null 2>&1 || { echo "Pull of $1 failed"; exit 1; }
+    fi
+}
+
+cd "$PROJECT_DIR"
+
+if [[ $STAGE == all || $STAGE == generate ]]; then
+    for model in "${GENERATION_MODELS[@]}"; do pull_if_missing "$model"; done
+    $PYTHON readingCompTestScript.py || exit 1
+fi
+
+if [[ $STAGE == all || $STAGE == judge ]]; then
+    pull_if_missing "$JUDGE_MODEL"
+    # Loading 141 GB from network storage takes ~3 minutes, longer than deepeval waits for a
+    # call. Load the judge onto the GPUs first and keep it there for the rest of the job.
+    echo "Loading $JUDGE_MODEL..."
+    curl -s "$OLLAMA_HOST/api/generate" \
+        -d "{\"model\": \"$JUDGE_MODEL\", \"prompt\": \"\", \"keep_alive\": -1, \"options\": {\"num_ctx\": 8192}}" >/dev/null
+    export DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE=600
+    export DEEPEVAL_PER_TASK_TIMEOUT_SECONDS_OVERRIDE=1800
+    $PYTHON readingCompJudge.py || exit 1
+fi

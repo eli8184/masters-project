@@ -26,6 +26,7 @@ MODELS=(
 # Random high port so we don't collide with other jobs on the node
 PORT=$(( 20000 + RANDOM % 20000 ))
 export OLLAMA_MODELS=$HOME/.ollama/models
+export OLLAMA_NOPRUNE=1           # jobs share this folder; never delete another job's in-progress download
 export LD_LIBRARY_PATH=$OLLAMA_DIR/lib/ollama:$LD_LIBRARY_PATH
 export PYTHONUNBUFFERED=1
 
