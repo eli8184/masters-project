@@ -1,21 +1,41 @@
 import csv
 import os
+import re
+import string
 import sys
+from collections import Counter
 from pathlib import Path
+import deepeval
 from datasets import load_dataset
 from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
 from deepeval.models import OllamaModel
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-from readingCompTestScript import DATASET_NAME, DATASET_SPLIT, RESULTS_DIR
+from readingCompTestScript import DATASET_NAME, DATASET_SPLIT, NOT_FOUND_ANSWER, RESULTS_DIR, is_refusal
 
-# Uncompressed flagship judge, as specified in the proposal
-JUDGE_MODEL = "llama3.3:70b-instruct-fp16"
+# Uncompressed flagship judge, as specified in the proposal. Override with READCOMP_JUDGE_MODEL
+# (e.g. a small local model) only to smoke-test the pipeline, never for reported results.
+JUDGE_MODEL = os.environ.get("READCOMP_JUDGE_MODEL", "llama3.3:70b-instruct-fp16")
 # Greedy decoding so the same answer always gets the same score. Ollama's default context
 # window (2048 tokens) is too small for a ~1,000-word document plus deepeval's prompt.
 JUDGE_OPTIONS = {"seed": 0, "num_ctx": 8192}
 
+# Fixed grading steps for Correctness. Without them, GEval asks the judge to write its own steps
+# from the criteria on every run, so two runs could grade by different rules.
+CORRECTNESS_STEPS = [
+    "Identify the key facts in the expected output, which is the ground-truth answer to the input question.",
+    "Check whether the actual output states each key fact correctly. Paraphrases are acceptable.",
+    "Extra details in the actual output are acceptable as long as they do not contradict the expected output.",
+    "Penalize key facts that are missing from the actual output or contradicted by it.",
+]
+
 SCORE_FIELDS = [
+    "reference_answer",
+    "answerable",
+    "refused",
+    "answer_behavior",
+    "token_f1",
+    "token_recall",
     "correctness",
     "correctness_reason",
     "faithfulness",
@@ -30,14 +50,7 @@ def build_metrics(judge):
     correctness = GEval(
         name="Correctness",
         model=judge,
-        criteria=(
-            "Determine whether the actual output answers the input question with the same facts "
-            "as the expected output (the ground truth). Penalize facts that are missing from or "
-            "contradict the expected output. Do not penalize wording, formatting, or extra details "
-            "that are consistent with the expected output. If the expected output says the answer "
-            "is not found in the document, the actual output is only correct if it also declines "
-            "to answer."
-        ),
+        evaluation_steps=CORRECTNESS_STEPS,
         evaluation_params=[
             SingleTurnParams.INPUT,
             SingleTurnParams.ACTUAL_OUTPUT,
@@ -45,13 +58,85 @@ def build_metrics(judge):
         ],
         async_mode=False,
     )
-    faithfulness = FaithfulnessMetric(model=judge, async_mode=False)
+    # Only clear "yes" claims count as supported; "borderline" claims fail, so the metric
+    # catches vague or partly invented content
+    faithfulness = FaithfulnessMetric(model=judge, penalize_ambiguous_claims=True, async_mode=False)
     answer_relevancy = AnswerRelevancyMetric(model=judge, async_mode=False)
     return {
         "correctness": correctness,
         "faithfulness": faithfulness,
         "answer_relevancy": answer_relevancy,
     }
+
+
+def normalize_tokens(text: str) -> list[str]:
+    # SQuAD-style normalization: lowercase, drop punctuation and articles, split on whitespace
+    text = text.lower()
+    text = "".join(ch for ch in text if ch not in string.punctuation)
+    text = re.sub(r"\b(a|an|the)\b", " ", text)
+    return text.split()
+
+
+def token_overlap(prediction: str, reference: str) -> tuple[float, float]:
+    # Returns (F1, recall) of word overlap with the reference answer. F1 suits short answers;
+    # for long answers use recall, since a detailed paragraph has low precision by design.
+    pred_tokens, ref_tokens = normalize_tokens(prediction), normalize_tokens(reference)
+    common = sum((Counter(pred_tokens) & Counter(ref_tokens)).values())
+    if common == 0:
+        return 0.0, 0.0
+    precision = common / len(pred_tokens)
+    recall = common / len(ref_tokens)
+    return 2 * precision * recall / (precision + recall), recall
+
+
+def answer_behavior(answerable: bool, refused: bool) -> str:
+    if answerable:
+        return "wrong_refusal" if refused else "answered"
+    return "correct_refusal" if refused else "hallucinated"
+
+
+def score_row(row, reference: str, document: str, metrics) -> dict:
+    answerable = reference != NOT_FOUND_ANSWER
+    refused = is_refusal(row["actual_output"])
+    behavior = answer_behavior(answerable, refused)
+    scores = {
+        "reference_answer": reference,
+        "answerable": answerable,
+        "refused": refused,
+        "answer_behavior": behavior,
+    }
+
+    if behavior != "answered":
+        # Refusals and answers to unanswerable questions are graded exactly, without the judge:
+        # only a correct refusal is right. Faithfulness and relevancy break an answer into claims,
+        # so they are meaningless for a refusal and are left blank.
+        right = 1.0 if behavior == "correct_refusal" else 0.0
+        scores.update(token_f1=right, token_recall=right, correctness=right)
+        scores["correctness_reason"] = f"exact: {behavior}"
+        for name in ("faithfulness", "answer_relevancy"):
+            scores[name] = ""
+            scores[f"{name}_reason"] = f"not scored: {behavior}"
+        return scores
+
+    f1, recall = token_overlap(row["actual_output"], reference)
+    scores.update(token_f1=round(f1, 3), token_recall=round(recall, 3))
+
+    test_case = LLMTestCase(
+        input=row["question"],
+        actual_output=row["actual_output"],
+        expected_output=reference,
+        retrieval_context=[document],
+    )
+    for name, metric in metrics.items():
+        try:
+            metric.measure(test_case)
+            scores[name] = round(metric.score, 3)
+            scores[f"{name}_reason"] = metric.reason
+        except Exception as e:
+            # Keep going if the judge returns unparseable output for one metric
+            scores[name] = ""
+            scores[f"{name}_reason"] = f"judge error: {e}"
+    return scores
 
 
 if __name__ == "__main__":
@@ -62,7 +147,9 @@ if __name__ == "__main__":
         p for p in RESULTS_DIR.glob("readcomp_*.csv") if not p.name.startswith("readcomp_scores_")
     )
 
-    documents = {row["question_id"]: row["document_extracted"] for row in load_dataset(DATASET_NAME, split=DATASET_SPLIT)}
+    # References come from the dataset, not the answer CSV, so older answer files that stored a
+    # different reference are graded the same way as new ones
+    dataset = {row["question_id"]: row for row in load_dataset(DATASET_NAME, split=DATASET_SPLIT)}
 
     judge = OllamaModel(
         model=JUDGE_MODEL,
@@ -71,39 +158,33 @@ if __name__ == "__main__":
         generation_kwargs=JUDGE_OPTIONS,
     )
     metrics = build_metrics(judge)
+    print(f"Judge: {JUDGE_MODEL}, deepeval {deepeval.__version__}")
 
     for answer_file in answer_files:
         rows = list(csv.DictReader(open(answer_file, encoding="utf-8")))
         scores_csv = answer_file.with_name(answer_file.name.replace("readcomp_", "readcomp_scores_", 1))
         print(f"=== Judging {answer_file.name} ({len(rows)} answers) ===")
+        judge_errors = 0
 
         with open(scores_csv, "w", newline="", encoding="utf-8") as csv_file:
             writer = csv.DictWriter(csv_file, fieldnames=list(rows[0].keys()) + SCORE_FIELDS)
             writer.writeheader()
 
             for row in rows:
-                test_case = LLMTestCase(
-                    input=row["question"],
-                    actual_output=row["actual_output"],
-                    expected_output=row["expected_output"],
-                    retrieval_context=[documents[row["question_id"]]],
-                )
+                item = dataset[row["question_id"]]
                 print(f"[{row['item_index']}] {row['task']}: {row['question']}")
-
-                scores = {}
-                for name, metric in metrics.items():
-                    try:
-                        metric.measure(test_case)
-                        scores[name] = round(metric.score, 3)
-                        scores[f"{name}_reason"] = metric.reason
-                        print(f"   {name}: {metric.score:.2f}")
-                    except Exception as e:
-                        # Keep going if the judge returns unparseable output for one metric
-                        scores[name] = ""
-                        scores[f"{name}_reason"] = f"judge error: {e}"
-                        print(f"   {name}: judge error: {e}")
+                scores = score_row(row, item["answer"], item["document_extracted"], metrics)
+                for name in ("correctness", "faithfulness", "answer_relevancy"):
+                    if scores[f"{name}_reason"].startswith("judge error"):
+                        judge_errors += 1
+                print(
+                    f"   {scores['answer_behavior']}, F1 {scores['token_f1']}, correctness {scores['correctness']}, "
+                    f"faithfulness {scores['faithfulness']}, relevancy {scores['answer_relevancy']}"
+                )
 
                 writer.writerow({**row, **scores})
                 csv_file.flush()
+
+        print(f"   Judge errors in {answer_file.name}: {judge_errors} (scored as blank)\n")
 
     print(f"Scores written to: {RESULTS_DIR}")

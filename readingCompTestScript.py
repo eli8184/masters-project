@@ -11,8 +11,9 @@ import ollama
 # after Llama 3.1's December 2023 training cutoff, so answers cannot come from memorization.
 DATASET_NAME = "ServiceNow/repliqa"
 DATASET_SPLIT = "repliqa_0"
-# Number of items per task type. "short" is graded against RepLiQA's concise `answer`,
-# "long" against its detailed `long_answer`.
+# Number of items per task type. "short" asks for one sentence, "long" for a detailed paragraph.
+# Both are graded against RepLiQA's concise `answer`: its `long_answer` is a passage copied from
+# the document, not a written answer, so it is not a fair reference for either length.
 NUM_ITEMS = {"short": 5, "long": 5}
 SELECTION_SEED = 42
 # The frozen item list (part of the benchmark dataset deliverable)
@@ -79,10 +80,14 @@ def select_items(dataset) -> list[dict]:
 
 
 def expected_output(item) -> str:
-    # Unanswerable questions have `long_answer` "NA", so both tasks expect the not-found reply
-    if item["task"] == "short" or item["answer"] == NOT_FOUND_ANSWER:
-        return item["answer"]
-    return item["long_answer"]
+    # The ground-truth facts, for both task lengths (unanswerable questions expect NOT_FOUND_ANSWER)
+    return item["answer"]
+
+
+def is_refusal(answer: str) -> bool:
+    # True if the model said the answer is not in the document. Matches the instructed reply
+    # loosely (case, quotes, trailing punctuation) so formatting slips still count as refusals.
+    return "answer is not found in the document" in answer.lower()
 
 
 # The quantization levels under comparison. Models that are not pulled locally are skipped.
