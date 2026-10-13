@@ -15,6 +15,8 @@
 #   sbatch run_readcomp.sbatch                         # both stages
 #   sbatch --gres=gpu:1 run_readcomp.sbatch generate   # answers only (1 GPU is enough)
 #   sbatch run_readcomp.sbatch judge                   # re-score existing answers
+#   sbatch run_readcomp.sbatch faithcheck              # score the hand-graded validation answers
+#                                                      # with both faithfulness alternatives
 
 STAGE=${1:-all}
 PROJECT_DIR="$HOME/Master's Project"
@@ -67,7 +69,7 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
     $PYTHON readingCompTestScript.py || exit 1
 fi
 
-if [[ $STAGE == all || $STAGE == judge ]]; then
+if [[ $STAGE == all || $STAGE == judge || $STAGE == faithcheck ]]; then
     pull_if_missing "$JUDGE_MODEL"
     # Loading 141 GB from network storage takes ~3 minutes, longer than deepeval waits for a
     # call. Load the judge onto the GPUs first and keep it there for the rest of the job.
@@ -76,5 +78,9 @@ if [[ $STAGE == all || $STAGE == judge ]]; then
         -d "{\"model\": \"$JUDGE_MODEL\", \"prompt\": \"\", \"keep_alive\": -1, \"options\": {\"num_ctx\": 8192}}" >/dev/null
     export DEEPEVAL_PER_ATTEMPT_TIMEOUT_SECONDS_OVERRIDE=600
     export DEEPEVAL_PER_TASK_TIMEOUT_SECONDS_OVERRIDE=1800
-    $PYTHON readingCompJudge.py || exit 1
+    if [[ $STAGE == faithcheck ]]; then
+        $PYTHON judgeFaithfulnessCheck.py || exit 1
+    else
+        $PYTHON readingCompJudge.py || exit 1
+    fi
 fi

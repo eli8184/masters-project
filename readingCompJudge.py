@@ -29,6 +29,18 @@ CORRECTNESS_STEPS = [
     "Penalize key facts that are missing from the actual output or contradicted by it.",
 ]
 
+# Fixed grading steps for the groundedness alternative to FaithfulnessMetric. The judge reads the
+# full document, instead of a fact list it first extracts from it (which can miss details and
+# make true claims look unsupported).
+GROUNDEDNESS_STEPS = [
+    "Break the actual output into its individual factual claims.",
+    "For each claim, search the retrieval context, which is the full source document, for a sentence that states it or directly implies it.",
+    "A claim is supported only if such a sentence exists. Claims that add outcomes, numbers, causes or other details the document does not state are unsupported.",
+    "Do not penalize paraphrasing, or claims that only restate the input question.",
+    "Do not penalize the actual output for leaving out information from the document. Judge only whether what it does say is supported.",
+    "Score by the share of claims that are supported. A claim that contradicts the document should lower the score more than a claim the document simply does not mention.",
+]
+
 SCORE_FIELDS = [
     "reference_answer",
     "answerable",
@@ -67,6 +79,20 @@ def build_metrics(judge):
         "faithfulness": faithfulness,
         "answer_relevancy": answer_relevancy,
     }
+
+
+def build_faithfulness_alternatives(judge):
+    # Candidates to replace the strict FaithfulnessMetric, compared against hand grades
+    # (judgeFaithfulnessCheck.py) before the full run
+    lenient = FaithfulnessMetric(model=judge, penalize_ambiguous_claims=False, async_mode=False)
+    groundedness = GEval(
+        name="Groundedness",
+        model=judge,
+        evaluation_steps=GROUNDEDNESS_STEPS,
+        evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.RETRIEVAL_CONTEXT],
+        async_mode=False,
+    )
+    return {"faithfulness_lenient": lenient, "groundedness": groundedness}
 
 
 def normalize_tokens(text: str) -> list[str]:
