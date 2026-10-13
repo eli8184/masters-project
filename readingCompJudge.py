@@ -52,9 +52,24 @@ SCORE_FIELDS = [
     "correctness_reason",
     "faithfulness",
     "faithfulness_reason",
+    "groundedness",
+    "groundedness_reason",
     "answer_relevancy",
     "answer_relevancy_reason",
 ]
+
+
+def build_groundedness(judge):
+    # Full-document check that every claim is supported. Reported alongside strict faithfulness:
+    # on the hand-graded pilot it agreed with the hand grades 11/14 vs 7/14 for strict faithfulness
+    # (validation/judge_check_pilot.xlsx)
+    return GEval(
+        name="Groundedness",
+        model=judge,
+        evaluation_steps=GROUNDEDNESS_STEPS,
+        evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.RETRIEVAL_CONTEXT],
+        async_mode=False,
+    )
 
 
 def build_metrics(judge):
@@ -77,6 +92,7 @@ def build_metrics(judge):
     return {
         "correctness": correctness,
         "faithfulness": faithfulness,
+        "groundedness": build_groundedness(judge),
         "answer_relevancy": answer_relevancy,
     }
 
@@ -85,14 +101,7 @@ def build_faithfulness_alternatives(judge):
     # Candidates to replace the strict FaithfulnessMetric, compared against hand grades
     # (judgeFaithfulnessCheck.py) before the full run
     lenient = FaithfulnessMetric(model=judge, penalize_ambiguous_claims=False, async_mode=False)
-    groundedness = GEval(
-        name="Groundedness",
-        model=judge,
-        evaluation_steps=GROUNDEDNESS_STEPS,
-        evaluation_params=[SingleTurnParams.ACTUAL_OUTPUT, SingleTurnParams.RETRIEVAL_CONTEXT],
-        async_mode=False,
-    )
-    return {"faithfulness_lenient": lenient, "groundedness": groundedness}
+    return {"faithfulness_lenient": lenient, "groundedness": build_groundedness(judge)}
 
 
 def normalize_tokens(text: str) -> list[str]:
@@ -134,12 +143,12 @@ def score_row(row, reference: str, document: str, metrics) -> dict:
 
     if behavior != "answered":
         # Refusals and answers to unanswerable questions are graded exactly, without the judge:
-        # only a correct refusal is right. Faithfulness and relevancy break an answer into claims,
-        # so they are meaningless for a refusal and are left blank.
+        # only a correct refusal is right. Faithfulness, groundedness and relevancy break an answer
+        # into claims, so they are meaningless for a refusal and are left blank.
         right = 1.0 if behavior == "correct_refusal" else 0.0
         scores.update(token_f1=right, token_recall=right, correctness=right)
         scores["correctness_reason"] = f"exact: {behavior}"
-        for name in ("faithfulness", "answer_relevancy"):
+        for name in ("faithfulness", "groundedness", "answer_relevancy"):
             scores[name] = ""
             scores[f"{name}_reason"] = f"not scored: {behavior}"
         return scores
@@ -200,12 +209,13 @@ if __name__ == "__main__":
                 item = dataset[row["question_id"]]
                 print(f"[{row['item_index']}] {row['task']}: {row['question']}")
                 scores = score_row(row, item["answer"], item["document_extracted"], metrics)
-                for name in ("correctness", "faithfulness", "answer_relevancy"):
+                for name in ("correctness", "faithfulness", "groundedness", "answer_relevancy"):
                     if scores[f"{name}_reason"].startswith("judge error"):
                         judge_errors += 1
                 print(
                     f"   {scores['answer_behavior']}, F1 {scores['token_f1']}, correctness {scores['correctness']}, "
-                    f"faithfulness {scores['faithfulness']}, relevancy {scores['answer_relevancy']}"
+                    f"faithfulness {scores['faithfulness']}, groundedness {scores['groundedness']}, "
+                    f"relevancy {scores['answer_relevancy']}"
                 )
 
                 writer.writerow({**row, **scores})
