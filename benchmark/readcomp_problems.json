@@ -2,8 +2,8 @@
   "config": {
     "dataset": "ServiceNow/repliqa repliqa_0",
     "num_items": {
-      "short": 5,
-      "long": 5
+      "short": 75,
+      "long": 75
     },
     "seed": 42
   },
@@ -16,67 +16,1047 @@
       "question": "According to the document, why might endorsements from local business leaders be more trusted than those from national figures?"
     },
     {
-      "question_id": "dckoubgh-q1",
+      "question_id": "dckoubgh-q4",
       "document_id": "dckoubgh",
       "document_topic": "Local Arts and Culture",
       "task": "short",
-      "question": "What specific event marked the beginning of the indigenous artistry renaissance as mentioned in the document?"
+      "question": "What broader impacts might this renaissance have on society?"
     },
     {
-      "question_id": "asmsrfnu-q5",
+      "question_id": "asmsrfnu-q3",
       "document_id": "asmsrfnu",
       "document_topic": "Neighborhood Stories",
       "task": "short",
-      "question": "How did the 'Green Ambassadors Program' involve the youth in Greenfield Heights?"
+      "question": "Who led the 'Urban Plaza' development compromise and what concept did it introduce?"
     },
     {
-      "question_id": "vykkmcef-q4",
+      "question_id": "vykkmcef-q2",
       "document_id": "vykkmcef",
       "document_topic": "Incident Report",
       "task": "short",
-      "question": "What does the Cyber Incident Triage and Response Operations (CITRO) prioritize in ISPs' response protocols?"
+      "question": "How much did small businesses lose on average during the 7-hour-long outage on October 15, 2023, as per data from Arnold & Finch?"
     },
     {
-      "question_id": "htioygbo-q1",
+      "question_id": "htioygbo-q2",
       "document_id": "htioygbo",
       "document_topic": "Local Sports and Activities",
       "task": "short",
-      "question": "What skills do esports players exhibit according to Dr. Emma Richardson?"
+      "question": "By late 2023, how many colleges in the United States offer esports scholarships?"
     },
     {
-      "question_id": "gxljgkdr-q1",
+      "question_id": "gxljgkdr-q5",
       "document_id": "gxljgkdr",
       "document_topic": "Local Economy and Market",
-      "task": "long",
-      "question": "What significant change in customer service did retailers begin to embrace in September of 2023?"
+      "task": "short",
+      "question": "How does ConversAItion discern nuanced human emotions?"
     },
     {
-      "question_id": "getjqdwk-q1",
+      "question_id": "getjqdwk-q4",
       "document_id": "getjqdwk",
       "document_topic": "Regional Cuisine and Recipes",
-      "task": "long",
-      "question": "What is the role of Max Novelton at the Grand Book Bazaar?"
+      "task": "short",
+      "question": "What unusual dish can be sampled at the 'Literary Gastronomy' tents during book festivals?"
     },
     {
-      "question_id": "dvybwnwu-q2",
+      "question_id": "dvybwnwu-q1",
       "document_id": "dvybwnwu",
       "document_topic": "Local Sports and Activities",
-      "task": "long",
-      "question": "What technological advancements did Jane Cooper incorporate into her virtual fitness classes?"
+      "task": "short",
+      "question": "What prompted Jane Cooper to transition her fitness sessions from in-person to online?"
     },
     {
-      "question_id": "vruqgwux-q2",
+      "question_id": "vruqgwux-q1",
       "document_id": "vruqgwux",
       "document_topic": "Local Environmental Issues",
-      "task": "long",
-      "question": "Did the Rivertown city council's debate on October 2, 2023, reach a consensus on funding for city parks?"
+      "task": "short",
+      "question": "What was the objective of the 'Green Lung Initiative' launched by Mayor Alice Martinez?"
     },
     {
-      "question_id": "cwmchbxt-q5",
+      "question_id": "cwmchbxt-q1",
       "document_id": "cwmchbxt",
       "document_topic": "Regional Folklore and Myths",
+      "task": "short",
+      "question": "On what date did the locals of Wraiths Haven claim to see the ghostly figure of Captain Jonathan Crowe?"
+    },
+    {
+      "question_id": "ttahztke-q2",
+      "document_id": "ttahztke",
+      "document_topic": "Neighborhood Stories",
+      "task": "short",
+      "question": "What significant contribution did Roland Jacobs make to the community through The Concert Under the Stars event?"
+    },
+    {
+      "question_id": "vxamhreq-q2",
+      "document_id": "vxamhreq",
+      "document_topic": "Local Arts and Culture",
+      "task": "short",
+      "question": "According to Jacob Stein, what risks do heritage sites face due to urbanization and technological advancement?"
+    },
+    {
+      "question_id": "pssdfmxm-q4",
+      "document_id": "pssdfmxm",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "How do athletes psychologically cope with chronic illnesses?"
+    },
+    {
+      "question_id": "clwcdbjl-q5",
+      "document_id": "clwcdbjl",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "short",
+      "question": "Could cultural identity influence spectral manifestations?"
+    },
+    {
+      "question_id": "rguccurd-q1",
+      "document_id": "rguccurd",
+      "document_topic": "Incident Report",
+      "task": "short",
+      "question": "What were the reasons identified by the FCC for the major outage in the northeast corridor of the United States in late 2023?"
+    },
+    {
+      "question_id": "lxoawhds-q4",
+      "document_id": "lxoawhds",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "short",
+      "question": "What did YouTuber Alex Torres say about the role of technology in preserving folklore?"
+    },
+    {
+      "question_id": "aypeaatz-q4",
+      "document_id": "aypeaatz",
+      "document_topic": "Local News",
+      "task": "short",
+      "question": "What is the role of 'CommuteSmart' forums initiated by the UTA?"
+    },
+    {
+      "question_id": "awqjmafw-q5",
+      "document_id": "awqjmafw",
+      "document_topic": "News Stories",
+      "task": "short",
+      "question": "How might Atlantean culture influence global art and philosophy?"
+    },
+    {
+      "question_id": "cpaoqlxb-q4",
+      "document_id": "cpaoqlxb",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "short",
+      "question": "What role does traditional knowledge play in modern business strategies?"
+    },
+    {
+      "question_id": "gbtyctdn-q5",
+      "document_id": "gbtyctdn",
+      "document_topic": "Local Economy and Market",
+      "task": "short",
+      "question": "How do hyperlocal platforms balance growth and community values?"
+    },
+    {
+      "question_id": "gmuifhxd-q3",
+      "document_id": "gmuifhxd",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "What sleep-optimization environment features were introduced by the Rochester Royals in partnership with a technology firm?"
+    },
+    {
+      "question_id": "olkbaldk-q5",
+      "document_id": "olkbaldk",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "short",
+      "question": "What cultural influences shape unconventional canning practices?"
+    },
+    {
+      "question_id": "rrafnlyx-q1",
+      "document_id": "rrafnlyx",
+      "document_topic": "Local Politics and Governance",
+      "task": "short",
+      "question": "What key policy did Mayor Lindsey Franklin introduce in September 2023 to encourage collaborations among local political parties?"
+    },
+    {
+      "question_id": "atnqkftn-q1",
+      "document_id": "atnqkftn",
+      "document_topic": "Local Health and Wellness",
+      "task": "short",
+      "question": "What principles does homeopathy rest on?"
+    },
+    {
+      "question_id": "qeqdqcsa-q5",
+      "document_id": "qeqdqcsa",
+      "document_topic": "Local Economy and Market",
+      "task": "short",
+      "question": "What role does the International Monetary Fund report emphasize about global economies in relation to domestic inflation?"
+    },
+    {
+      "question_id": "fpkhmity-q3",
+      "document_id": "fpkhmity",
+      "document_topic": "Local Economy and Market",
+      "task": "short",
+      "question": "How did the issuance of green bonds change by the end of 2023?"
+    },
+    {
+      "question_id": "vdxjqhgi-q3",
+      "document_id": "vdxjqhgi",
+      "document_topic": "Local Education Systems",
+      "task": "short",
+      "question": "When did Harmony High School unveil its new green roof?"
+    },
+    {
+      "question_id": "taerogjr-q1",
+      "document_id": "taerogjr",
+      "document_topic": "News Stories",
+      "task": "short",
+      "question": "When did the cryptocurrency see a significant rise in value and user adoption?"
+    },
+    {
+      "question_id": "upufmsyo-q3",
+      "document_id": "upufmsyo",
+      "document_topic": "Local Economy and Market",
+      "task": "short",
+      "question": "How has ModaLocal adapted to guarantee same-day delivery for their customers?"
+    },
+    {
+      "question_id": "pseiasij-q4",
+      "document_id": "pseiasij",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "short",
+      "question": "How can SMEs identify trends without advanced data analytics?"
+    },
+    {
+      "question_id": "lvrnlcfe-q2",
+      "document_id": "lvrnlcfe",
+      "document_topic": "Company Policies",
+      "task": "short",
+      "question": "Does FutureCare's policy include mental health assessments?"
+    },
+    {
+      "question_id": "gcyhuwdl-q4",
+      "document_id": "gcyhuwdl",
+      "document_topic": "Local News",
+      "task": "short",
+      "question": "How do individual actions scale up to global impact?"
+    },
+    {
+      "question_id": "mukozgvc-q1",
+      "document_id": "mukozgvc",
+      "document_topic": "Local Politics and Governance",
+      "task": "short",
+      "question": "Who highlighted the economic advantages of integrating green spaces into urban public works and when was it mentioned?"
+    },
+    {
+      "question_id": "rfnfzaem-q3",
+      "document_id": "rfnfzaem",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "What are the 'Fitness Fusion' classes and who are the instructors?"
+    },
+    {
+      "question_id": "hvjovffn-q5",
+      "document_id": "hvjovffn",
+      "document_topic": "Local News",
+      "task": "short",
+      "question": "Can historic districts adapt to modern sustainability practices?"
+    },
+    {
+      "question_id": "yahoziht-q2",
+      "document_id": "yahoziht",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "short",
+      "question": "Which superstition regarding fan use impacts daily habits in South Korea?"
+    },
+    {
+      "question_id": "ztnnktda-q5",
+      "document_id": "ztnnktda",
+      "document_topic": "Local Politics and Governance",
+      "task": "short",
+      "question": "What initiative did Councilor Ben Kim begin to promote direct engagement with his constituents?"
+    },
+    {
+      "question_id": "aetctjzr-q1",
+      "document_id": "aetctjzr",
+      "document_topic": "Neighborhood Stories",
+      "task": "short",
+      "question": "What significant event took place on October 14, 2023, that signaled an environmental victory for a local neighborhood?"
+    },
+    {
+      "question_id": "woqijyan-q3",
+      "document_id": "woqijyan",
+      "document_topic": "Incident Report",
+      "task": "short",
+      "question": "How do businesses quantify losses from unpredictable internet outages?"
+    },
+    {
+      "question_id": "xwmzvgjg-q5",
+      "document_id": "xwmzvgjg",
+      "document_topic": "Neighborhood Stories",
+      "task": "short",
+      "question": "What role do after-school programs play in the socio-economic impact of lifelong learning?"
+    },
+    {
+      "question_id": "ejynojod-q5",
+      "document_id": "ejynojod",
+      "document_topic": "Local Politics and Governance",
+      "task": "short",
+      "question": "What drives political adversaries to embrace collaboration?"
+    },
+    {
+      "question_id": "unkguzwq-q2",
+      "document_id": "unkguzwq",
+      "document_topic": "Local Arts and Culture",
+      "task": "short",
+      "question": "What historical milestone was celebrated by 'The Apollo Lounge' in 2023?"
+    },
+    {
+      "question_id": "lyakivfr-q2",
+      "document_id": "lyakivfr",
+      "document_topic": "Local Health and Wellness",
+      "task": "short",
+      "question": "What psychological impact did Daniel Park experience as a result of using a fitness tracker?"
+    },
+    {
+      "question_id": "jrgbiaep-q3",
+      "document_id": "jrgbiaep",
+      "document_topic": "Company Policies",
+      "task": "short",
+      "question": "How does BrightPath Innovations ensure that discrimination doesn't occur within their workspace?"
+    },
+    {
+      "question_id": "hvjevlnq-q2",
+      "document_id": "hvjevlnq",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "short",
+      "question": "What are the names of the contestants mentioned in the document, and what culinary styles do they represent?"
+    },
+    {
+      "question_id": "ehoucabo-q5",
+      "document_id": "ehoucabo",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "How does sleep quality impact esports athletes' performance?"
+    },
+    {
+      "question_id": "fzojgtqv-q5",
+      "document_id": "fzojgtqv",
+      "document_topic": "Local Economy and Market",
+      "task": "short",
+      "question": "In what ways do local cultures impact entrepreneurial success?"
+    },
+    {
+      "question_id": "wtcqjgee-q1",
+      "document_id": "wtcqjgee",
+      "document_topic": "Local Education Systems",
+      "task": "short",
+      "question": "What was the topic of discussion at the meeting convened by the International Council for Educator Development (ICED) on October 14, 2023?"
+    },
+    {
+      "question_id": "jnusjufe-q5",
+      "document_id": "jnusjufe",
+      "document_topic": "Incident Report",
+      "task": "short",
+      "question": "What is the economic and societal impact of public transit system disruptions?"
+    },
+    {
+      "question_id": "cwaqeicz-q3",
+      "document_id": "cwaqeicz",
+      "document_topic": "News Stories",
+      "task": "short",
+      "question": "How did the phygital dialect impact the marketing strategy of the fashion brand WearTech?"
+    },
+    {
+      "question_id": "comeshlj-q4",
+      "document_id": "comeshlj",
+      "document_topic": "Neighborhood Stories",
+      "task": "short",
+      "question": "As of September 15, 2023, what is local developer Lucas Hammond's perspective on urban development and green spaces?"
+    },
+    {
+      "question_id": "ktnrukqv-q1",
+      "document_id": "ktnrukqv",
+      "document_topic": "News Stories",
+      "task": "short",
+      "question": "What are some potential natural explanations for sky quakes, as per Dr. Jessica Maxwell?"
+    },
+    {
+      "question_id": "csdnvyjp-q1",
+      "document_id": "csdnvyjp",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "short",
+      "question": "What specific event led to the naming of the Nixie of Limerick Lake?"
+    },
+    {
+      "question_id": "kezfraej-q3",
+      "document_id": "kezfraej",
+      "document_topic": "Local Health and Wellness",
+      "task": "short",
+      "question": "Who is Michael Grant and what role does he play in someone's mental health journey?"
+    },
+    {
+      "question_id": "zdvripxm-q3",
+      "document_id": "zdvripxm",
+      "document_topic": "Local Technology and Innovation",
+      "task": "short",
+      "question": "How does Hitch AI aim to use AI in the context of urban transportation?"
+    },
+    {
+      "question_id": "jtlwoxvl-q2",
+      "document_id": "jtlwoxvl",
+      "document_topic": "Local Education Systems",
+      "task": "short",
+      "question": "Who led the 'Tech-Enabled Adult Learning' project at WCCLC, and what was its purpose?"
+    },
+    {
+      "question_id": "rstkucfo-q1",
+      "document_id": "rstkucfo",
+      "document_topic": "News Stories",
+      "task": "short",
+      "question": "What is the term \u201chyper-localized mythology\u201d and who coined it?"
+    },
+    {
+      "question_id": "hmjaiqdx-q2",
+      "document_id": "hmjaiqdx",
+      "document_topic": "Local Technology and Innovation",
+      "task": "short",
+      "question": "Who is Dr. Maria Gonzales and what is her role in the community tech movements?"
+    },
+    {
+      "question_id": "xxzgzycf-q5",
+      "document_id": "xxzgzycf",
+      "document_topic": "Incident Report",
+      "task": "short",
+      "question": "What type of cyber threat disrupted Atlanta's commuter rail service on September 15, 2023?"
+    },
+    {
+      "question_id": "bhiwvquh-q1",
+      "document_id": "bhiwvquh",
+      "document_topic": "Local Environmental Issues",
+      "task": "short",
+      "question": "What is the main concern expressed by experts regarding the effectiveness of single-stream recycling programs?"
+    },
+    {
+      "question_id": "vnndwyjj-q1",
+      "document_id": "vnndwyjj",
+      "document_topic": "Local News",
+      "task": "short",
+      "question": "When is the Calgary Central Library scheduled to open?"
+    },
+    {
+      "question_id": "ndcfjvzq-q4",
+      "document_id": "ndcfjvzq",
+      "document_topic": "Local Health and Wellness",
+      "task": "short",
+      "question": "How does mental health influence elderly engagement in exercise?"
+    },
+    {
+      "question_id": "pkhwyapu-q1",
+      "document_id": "pkhwyapu",
+      "document_topic": "Local News",
+      "task": "short",
+      "question": "When did 'Threads & Expressions' open and who is the owner?"
+    },
+    {
+      "question_id": "dknlpaft-q5",
+      "document_id": "dknlpaft",
+      "document_topic": "Local Education Systems",
+      "task": "short",
+      "question": "How do IWBs adapt to diverse learning styles?"
+    },
+    {
+      "question_id": "ksignvqd-q2",
+      "document_id": "ksignvqd",
+      "document_topic": "Cybersecurity News",
+      "task": "short",
+      "question": "Who emphasized the importance of small to medium-sized financial firms addressing cybersecurity proactively in recent testimony before a Senate committee?"
+    },
+    {
+      "question_id": "cgmrjawz-q2",
+      "document_id": "cgmrjawz",
+      "document_topic": "Local Health and Wellness",
+      "task": "short",
+      "question": "What initiative did Laura Phillips lead with public schools in the Metropolitan District post-September 2023?"
+    },
+    {
+      "question_id": "pxzuctxj-q4",
+      "document_id": "pxzuctxj",
+      "document_topic": "Local News",
+      "task": "short",
+      "question": "When was the Shared Space program activated, and what does it transform parking lots into?"
+    },
+    {
+      "question_id": "iflpimuw-q5",
+      "document_id": "iflpimuw",
+      "document_topic": "Local Arts and Culture",
+      "task": "short",
+      "question": "How can VR sculpture capture the permanence associated with traditional materials?"
+    },
+    {
+      "question_id": "ypftdmpm-q2",
+      "document_id": "ypftdmpm",
+      "document_topic": "Local Technology and Innovation",
+      "task": "short",
+      "question": "What significant benefit does VitaTech's flu vaccine provide to the local community compared to other vaccines?"
+    },
+    {
+      "question_id": "sjzkqbmh-q3",
+      "document_id": "sjzkqbmh",
+      "document_topic": "Local Economy and Market",
+      "task": "short",
+      "question": "What strategic approach did Sasha Rodriguez take to differentiate her organic cosmetics brand, NatureGleam, in a saturated market?"
+    },
+    {
+      "question_id": "secfqwuj-q5",
+      "document_id": "secfqwuj",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "How might adaptive sports influence future disability policies?"
+    },
+    {
+      "question_id": "zokokhfo-q5",
+      "document_id": "zokokhfo",
+      "document_topic": "Local Politics and Governance",
+      "task": "short",
+      "question": "What role does early civic education play in future voter turnout?"
+    },
+    {
+      "question_id": "khgngmcv-q4",
+      "document_id": "khgngmcv",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "short",
+      "question": "What creative dish did the Gonzales family come up with due to an abundant zucchini harvest?"
+    },
+    {
+      "question_id": "qvibaxoz-q2",
+      "document_id": "qvibaxoz",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "What activities can be organized to engage the community and support a local basketball league's presence?"
+    },
+    {
+      "question_id": "fkafhhec-q5",
+      "document_id": "fkafhhec",
+      "document_topic": "Neighborhood Stories",
+      "task": "short",
+      "question": "What social impacts arise from green economic model transitions?"
+    },
+    {
+      "question_id": "urtzuzgg-q2",
+      "document_id": "urtzuzgg",
+      "document_topic": "Local Environmental Issues",
       "task": "long",
-      "question": "How do ghost stories embody coastal community identities?"
+      "question": "Who observed that the sophistication of today's recycling technologies could be a game-changer for businesses?"
+    },
+    {
+      "question_id": "byvmwraf-q3",
+      "document_id": "byvmwraf",
+      "document_topic": "Local Economy and Market",
+      "task": "long",
+      "question": "What is the direct link to the surge in customer loyalty and engagement according to retail analyst Emily Nguyen?"
+    },
+    {
+      "question_id": "bjhnakgr-q4",
+      "document_id": "bjhnakgr",
+      "document_topic": "Company Policies",
+      "task": "long",
+      "question": "What challenges does EliteSync Dynamics face when using corporate credit cards in global markets?"
+    },
+    {
+      "question_id": "tiwqzjew-q3",
+      "document_id": "tiwqzjew",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "What impact has cloud computing had on the agility and innovation of SMEs according to Sharp's insights?"
+    },
+    {
+      "question_id": "giqnvsrm-q4",
+      "document_id": "giqnvsrm",
+      "document_topic": "Cybersecurity News",
+      "task": "long",
+      "question": "How do cultural differences impact international cybersecurity policies?"
+    },
+    {
+      "question_id": "wzochsmw-q5",
+      "document_id": "wzochsmw",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "How has the unicorn myth been brought into a new era with the help of modern technology, according to Dr. Rebecca Sun's TEDx talk?"
+    },
+    {
+      "question_id": "idvvxdsh-q4",
+      "document_id": "idvvxdsh",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "How does AR address the shortage of skilled technicians?"
+    },
+    {
+      "question_id": "chnxdith-q1",
+      "document_id": "chnxdith",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "What is the significance of assessing existing resources before scaling your business according to Sarah Johnson?"
+    },
+    {
+      "question_id": "zkaceenl-q2",
+      "document_id": "zkaceenl",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "What are the traditional farming practices mentioned in historical accounts from the post-medieval era?"
+    },
+    {
+      "question_id": "gndyraop-q2",
+      "document_id": "gndyraop",
+      "document_topic": "Local News",
+      "task": "long",
+      "question": "Who is Patricia Rodriguez in relation to the emergency services funding plan?"
+    },
+    {
+      "question_id": "zrznciel-q1",
+      "document_id": "zrznciel",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "What novel approach did Dr. Emily Rivera and her team use in gene therapy at the Riverside Biotech Facility?"
+    },
+    {
+      "question_id": "cvjphjsx-q3",
+      "document_id": "cvjphjsx",
+      "document_topic": "Cybersecurity News",
+      "task": "long",
+      "question": "What significant progresses were made on the legislative adjustments related to AI data processing in the United States as of January 15, 2024?"
+    },
+    {
+      "question_id": "myejtzni-q1",
+      "document_id": "myejtzni",
+      "document_topic": "Neighborhood Stories",
+      "task": "long",
+      "question": "On which date did Elaine Thompson experience the warning signs of a health crisis during her morning walk?"
+    },
+    {
+      "question_id": "sqiqyrci-q5",
+      "document_id": "sqiqyrci",
+      "document_topic": "News Stories",
+      "task": "long",
+      "question": "What long-term environmental impact might the Crystal Blizzard have, as described by Dr. Emily Nguyen?"
+    },
+    {
+      "question_id": "ysdmphxa-q5",
+      "document_id": "ysdmphxa",
+      "document_topic": "Local News",
+      "task": "long",
+      "question": "What does Transit Commissioner Olga Petrova suggest about solving traffic congestion?"
+    },
+    {
+      "question_id": "kivrfpqo-q2",
+      "document_id": "kivrfpqo",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "What did Elder Walter Yazzie from a remote Alaskan village relate the raven trickster spirit to?"
+    },
+    {
+      "question_id": "enpsyusx-q5",
+      "document_id": "enpsyusx",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "Can gamification address diverse learning styles effectively?"
+    },
+    {
+      "question_id": "knhwjuve-q2",
+      "document_id": "knhwjuve",
+      "document_topic": "Local Education Systems",
+      "task": "long",
+      "question": "When did the Global Grub Hub at Westside Learning Center start its weekly international food fair?"
+    },
+    {
+      "question_id": "kbyynwmj-q1",
+      "document_id": "kbyynwmj",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "What challenges do SME owners like Sarah Gillen face when competing with larger companies?"
+    },
+    {
+      "question_id": "fwbhfase-q1",
+      "document_id": "fwbhfase",
+      "document_topic": "Local Arts and Culture",
+      "task": "long",
+      "question": "Which artists' digital methods began blending with traditional sculpting techniques in the early 21st century?"
+    },
+    {
+      "question_id": "tojsyzng-q1",
+      "document_id": "tojsyzng",
+      "document_topic": "Local Sports and Activities",
+      "task": "long",
+      "question": "What significant change in the local fitness trends occurred since the start of September 2023?"
+    },
+    {
+      "question_id": "hokytphv-q2",
+      "document_id": "hokytphv",
+      "document_topic": "Local Sports and Activities",
+      "task": "long",
+      "question": "Who founded the Highlands Hornets soccer team and on what date?"
+    },
+    {
+      "question_id": "uqdxeils-q1",
+      "document_id": "uqdxeils",
+      "document_topic": "Incident Report",
+      "task": "long",
+      "question": "On what date did a major power outage affect the small town of Maplewood in 2023?"
+    },
+    {
+      "question_id": "tytpsugv-q1",
+      "document_id": "tytpsugv",
+      "document_topic": "Local Health and Wellness",
+      "task": "long",
+      "question": "What was the aim of the Healthy Futures campaign initiated by Dr. Sandra Mwangi?"
+    },
+    {
+      "question_id": "szhcwvgf-q3",
+      "document_id": "szhcwvgf",
+      "document_topic": "Local Sports and Activities",
+      "task": "long",
+      "question": "Which macronutrient is described as the primary source of energy for young athletes in the document?"
+    },
+    {
+      "question_id": "cagmkklw-q1",
+      "document_id": "cagmkklw",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "What is the significance of the term \"sous-vide\" in the context of culinary techniques?"
+    },
+    {
+      "question_id": "rxjzvwij-q5",
+      "document_id": "rxjzvwij",
+      "document_topic": "Local Arts and Culture",
+      "task": "long",
+      "question": "How do individuals reconcile spirituality with commercial influences?"
+    },
+    {
+      "question_id": "sqbuxcce-q2",
+      "document_id": "sqbuxcce",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "According to the document, how has 'Bella's Homemade Preserves' effectively utilized word-of-mouth marketing?"
+    },
+    {
+      "question_id": "euwdpnux-q3",
+      "document_id": "euwdpnux",
+      "document_topic": "Cybersecurity News",
+      "task": "long",
+      "question": "What technological advances are viewed as a double-edged sword in financial cybersecurity?"
+    },
+    {
+      "question_id": "phyaetmb-q4",
+      "document_id": "phyaetmb",
+      "document_topic": "Incident Report",
+      "task": "long",
+      "question": "What type of malware affected Hendersonville's water supply management system on November 2, 2023?"
+    },
+    {
+      "question_id": "vnknefij-q2",
+      "document_id": "vnknefij",
+      "document_topic": "Local Politics and Governance",
+      "task": "long",
+      "question": "How quickly did council member Rajiv Bhatnagar\u2019s video spread in Everton, and what effect did it have?"
+    },
+    {
+      "question_id": "gxjbdrhj-q5",
+      "document_id": "gxjbdrhj",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "What advanced technology applications have experienced growth in the local retail environments since January 2024?"
+    },
+    {
+      "question_id": "enyebzop-q2",
+      "document_id": "enyebzop",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "What technology is Veloce Transit focusing on, who founded it, and how has it impacted urban centers?"
+    },
+    {
+      "question_id": "nfmkezpf-q5",
+      "document_id": "nfmkezpf",
+      "document_topic": "Cybersecurity News",
+      "task": "long",
+      "question": "How might future AI advancements influence AR/VR security?"
+    },
+    {
+      "question_id": "ktfunmbt-q5",
+      "document_id": "ktfunmbt",
+      "document_topic": "Local Economy and Market",
+      "task": "long",
+      "question": "What role do local authorities play in sustainable development according to the document?"
+    },
+    {
+      "question_id": "hqoeazuk-q4",
+      "document_id": "hqoeazuk",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "How do ancient rituals compare to modern sustainability practices?"
+    },
+    {
+      "question_id": "sughaxcf-q2",
+      "document_id": "sughaxcf",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "What content type has been observed to keep users engaged three times longer than other forms as per the study released on December 10, 2023?"
+    },
+    {
+      "question_id": "ucvkfmis-q4",
+      "document_id": "ucvkfmis",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "What is ZERO Co2's mission and who initiated it?"
+    },
+    {
+      "question_id": "qbxplnjr-q4",
+      "document_id": "qbxplnjr",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "Why is the groundskeeper, Pete Marshall, considered an ally by the teenagers?"
+    },
+    {
+      "question_id": "gcpnbwdb-q2",
+      "document_id": "gcpnbwdb",
+      "document_topic": "Local Environmental Issues",
+      "task": "long",
+      "question": "How effective have 'cool roofs' proven to be in Los Angeles according to the study released on November 12, 2023?"
+    },
+    {
+      "question_id": "tzmyuzgj-q1",
+      "document_id": "tzmyuzgj",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "What specific event is Chef Emilie Giraud participating in on October 15, 2023?"
+    },
+    {
+      "question_id": "jeuowljx-q1",
+      "document_id": "jeuowljx",
+      "document_topic": "Local News",
+      "task": "long",
+      "question": "What service does BrighterCommute provide and who is behind its launch?"
+    },
+    {
+      "question_id": "zbgsjkrt-q4",
+      "document_id": "zbgsjkrt",
+      "document_topic": "Local Politics and Governance",
+      "task": "long",
+      "question": "Following the endorsement from a prominent figure, what changes did Davidson's campaign experience?"
+    },
+    {
+      "question_id": "wwqqkukn-q3",
+      "document_id": "wwqqkukn",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "According to Isabella Moritz's statement on November 12, 2023, why is a digitally literate workforce crucial for SMEs encountering digital transformation?"
+    },
+    {
+      "question_id": "xbculhwq-q4",
+      "document_id": "xbculhwq",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "Can you name one of the app prototypes developed during the local hackathon mentioned in the document?"
+    },
+    {
+      "question_id": "bqabtyda-q4",
+      "document_id": "bqabtyda",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "What role does emotional intelligence play in securing investments?"
+    },
+    {
+      "question_id": "gjemantn-q4",
+      "document_id": "gjemantn",
+      "document_topic": "Local Education Systems",
+      "task": "long",
+      "question": "How much of Oakridge Secondary School's waste has been diverted from landfills due to their composting and recycling program?"
+    },
+    {
+      "question_id": "yjfumfkh-q1",
+      "document_id": "yjfumfkh",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "Which social media influencer demonstrated making shrimp dumplings using a bamboo steamer, resulting in millions of views?"
+    },
+    {
+      "question_id": "ayrplphe-q1",
+      "document_id": "ayrplphe",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "What was Dr. Elena Mart\u00ednez's interpretation of chimeras according to the interview on September 15, 2023?"
+    },
+    {
+      "question_id": "xwbvfcco-q1",
+      "document_id": "xwbvfcco",
+      "document_topic": "Local Environmental Issues",
+      "task": "long",
+      "question": "What pivotal role did Doctor Emily Carter illustrate regarding wetlands in human history during her lecture on September 5, 2023?"
+    },
+    {
+      "question_id": "iverqfxe-q4",
+      "document_id": "iverqfxe",
+      "document_topic": "Local Health and Wellness",
+      "task": "long",
+      "question": "How do chronic conditions indirectly impact healthcare costs?"
+    },
+    {
+      "question_id": "lhvsjelo-q3",
+      "document_id": "lhvsjelo",
+      "document_topic": "Local Economy and Market",
+      "task": "long",
+      "question": "What new offering did ZenSpace Yoga launch in early 2024 to differentiate from competitors?"
+    },
+    {
+      "question_id": "hopohzed-q1",
+      "document_id": "hopohzed",
+      "document_topic": "Local Health and Wellness",
+      "task": "long",
+      "question": "What specific dietary guidance is provided by the community program for seniors introduced by nutritionist Emily Thompson?"
+    },
+    {
+      "question_id": "bxueaosj-q2",
+      "document_id": "bxueaosj",
+      "document_topic": "Incident Report",
+      "task": "long",
+      "question": "According to the Federal Transit Administration, what is the estimated backlog of funding required to bring public transportation systems up to a state of good repair?"
+    },
+    {
+      "question_id": "fwxztlyi-q2",
+      "document_id": "fwxztlyi",
+      "document_topic": "Small and Medium Enterprises",
+      "task": "long",
+      "question": "How did the Nairobi Social Enterprise Conference in November 2023 illustrate the aim of social enterprises?"
+    },
+    {
+      "question_id": "qldbwmox-q2",
+      "document_id": "qldbwmox",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "What product line did fabric designer Ahmed Zayed launch on September 20, 2023?"
+    },
+    {
+      "question_id": "zzvcxwfp-q5",
+      "document_id": "zzvcxwfp",
+      "document_topic": "Local News",
+      "task": "long",
+      "question": "What is Miguel Torres' contribution to the bike-sharing program?"
+    },
+    {
+      "question_id": "vfstibif-q4",
+      "document_id": "vfstibif",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "What are the symbols of prosperity and good luck in the Spanish New Year tradition?"
+    },
+    {
+      "question_id": "iuulhyss-q2",
+      "document_id": "iuulhyss",
+      "document_topic": "Local Arts and Culture",
+      "task": "long",
+      "question": "Since when has educational director Emily Chen been focusing on integrating stagecraft into school curriculums at Riverside Repertory?"
+    },
+    {
+      "question_id": "fyefetfu-q4",
+      "document_id": "fyefetfu",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "How do heirloom varieties impact global crop diversity?"
+    },
+    {
+      "question_id": "tegkbebi-q2",
+      "document_id": "tegkbebi",
+      "document_topic": "Local Arts and Culture",
+      "task": "long",
+      "question": "What kind of musical instrument did Lucas Nguyen showcase on the evening of November 12th, 2023, at Echo\u2019s Chamber?"
+    },
+    {
+      "question_id": "ogngcbip-q3",
+      "document_id": "ogngcbip",
+      "document_topic": "Local Arts and Culture",
+      "task": "long",
+      "question": "How is Priya Desai tackling financial challenges in community theater directing?"
+    },
+    {
+      "question_id": "lefkxkba-q4",
+      "document_id": "lefkxkba",
+      "document_topic": "Local Environmental Issues",
+      "task": "long",
+      "question": "Who launched a marketplace for recycled construction materials in November 2023?"
+    },
+    {
+      "question_id": "swagrnzc-q2",
+      "document_id": "swagrnzc",
+      "document_topic": "Local Sports and Activities",
+      "task": "long",
+      "question": "How does David 'Blitz' Kim explain the link between physical fitness and esports performance?"
+    },
+    {
+      "question_id": "ncqvwbar-q1",
+      "document_id": "ncqvwbar",
+      "document_topic": "Company Policies",
+      "task": "long",
+      "question": "What principles does XenoTech embed into every aspect of its business according to the introduction?"
+    },
+    {
+      "question_id": "dzajdwjl-q4",
+      "document_id": "dzajdwjl",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "What is the significance of The Eternal Flame according to local lore?"
+    },
+    {
+      "question_id": "hmmoepza-q5",
+      "document_id": "hmmoepza",
+      "document_topic": "Local News",
+      "task": "long",
+      "question": "What psychosocial impact do block parties have on introverted residents?"
+    },
+    {
+      "question_id": "gyoyckbr-q1",
+      "document_id": "gyoyckbr",
+      "document_topic": "Local Environmental Issues",
+      "task": "long",
+      "question": "What initiatives occurred starting from September 2023 highlighting the importance of urban green spaces?"
+    },
+    {
+      "question_id": "wclueecr-q1",
+      "document_id": "wclueecr",
+      "document_topic": "Local Environmental Issues",
+      "task": "long",
+      "question": "As of which date did the Terra Verde residents begin the Amazonian Roots Movement?"
+    },
+    {
+      "question_id": "qfftysdx-q5",
+      "document_id": "qfftysdx",
+      "document_topic": "Local Economy and Market",
+      "task": "long",
+      "question": "What programs has Midtown University launched to support young entrepreneurs according to the document?"
+    },
+    {
+      "question_id": "pmmnhhco-q1",
+      "document_id": "pmmnhhco",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "What was the occupation of Emily Johnson, who was interviewed in October 2023 for her expertise on berries?"
+    },
+    {
+      "question_id": "hllmecxt-q1",
+      "document_id": "hllmecxt",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "Who traced the origination of the gryphon myth back to ancient civilizations, and when was their publication dated?"
+    },
+    {
+      "question_id": "weyciqgc-q2",
+      "document_id": "weyciqgc",
+      "document_topic": "Local Technology and Innovation",
+      "task": "long",
+      "question": "What was the outcome of the collaboration with local government during the 'Hack-the-City' event?"
+    },
+    {
+      "question_id": "rclggtdg-q2",
+      "document_id": "rclggtdg",
+      "document_topic": "Cybersecurity News",
+      "task": "long",
+      "question": "How often did MetaTech Enterprises conduct security audits after acknowledging the need for continuous cybersecurity?"
+    },
+    {
+      "question_id": "memygzap-q4",
+      "document_id": "memygzap",
+      "document_topic": "Local Education Systems",
+      "task": "long",
+      "question": "How does cultural art foster empathy among students?"
     }
   ]
 }

@@ -41,6 +41,8 @@ GROUNDEDNESS_STEPS = [
     "Score by the share of claims that are supported. A claim that contradicts the document should lower the score more than a claim the document simply does not mention.",
 ]
 
+METRIC_NAMES = ("correctness", "faithfulness", "groundedness", "answer_relevancy")
+
 SCORE_FIELDS = [
     "reference_answer",
     "answerable",
@@ -174,6 +176,22 @@ def score_row(row, reference: str, document: str, metrics) -> dict:
     return scores
 
 
+def load_finished(scores_csv: Path, rows) -> dict:
+    # Scores from an earlier, interrupted run, keyed by question_id, so a resubmitted job continues
+    # where it stopped. A score is reused only if it was for the same answer and has no judge
+    # error, so regenerated answers and failed judge calls are scored again.
+    if not scores_csv.exists():
+        return {}
+    answers = {row["question_id"]: row["actual_output"] for row in rows}
+    finished = {}
+    for scored in csv.DictReader(open(scores_csv, encoding="utf-8")):
+        same_answer = answers.get(scored["question_id"]) == scored["actual_output"]
+        judge_error = any(scored.get(f"{name}_reason", "").startswith("judge error") for name in METRIC_NAMES)
+        if same_answer and not judge_error and list(scored) == list(rows[0]) + SCORE_FIELDS:
+            finished[scored["question_id"]] = scored
+    return finished
+
+
 if __name__ == "__main__":
     os.environ.setdefault("DEEPEVAL_TELEMETRY_OPT_OUT", "YES")
 
@@ -198,7 +216,8 @@ if __name__ == "__main__":
     for answer_file in answer_files:
         rows = list(csv.DictReader(open(answer_file, encoding="utf-8")))
         scores_csv = answer_file.with_name(answer_file.name.replace("readcomp_", "readcomp_scores_", 1))
-        print(f"=== Judging {answer_file.name} ({len(rows)} answers) ===")
+        finished = load_finished(scores_csv, rows)
+        print(f"=== Judging {answer_file.name} ({len(rows)} answers, {len(finished)} already scored) ===")
         judge_errors = 0
 
         with open(scores_csv, "w", newline="", encoding="utf-8") as csv_file:
@@ -206,10 +225,13 @@ if __name__ == "__main__":
             writer.writeheader()
 
             for row in rows:
+                if row["question_id"] in finished:
+                    writer.writerow(finished[row["question_id"]])
+                    continue
                 item = dataset[row["question_id"]]
                 print(f"[{row['item_index']}] {row['task']}: {row['question']}")
                 scores = score_row(row, item["answer"], item["document_extracted"], metrics)
-                for name in ("correctness", "faithfulness", "groundedness", "answer_relevancy"):
+                for name in METRIC_NAMES:
                     if scores[f"{name}_reason"].startswith("judge error"):
                         judge_errors += 1
                 print(

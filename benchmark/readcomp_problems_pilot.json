@@ -1,0 +1,82 @@
+{
+  "config": {
+    "dataset": "ServiceNow/repliqa repliqa_0",
+    "num_items": {
+      "short": 5,
+      "long": 5
+    },
+    "seed": 42
+  },
+  "items": [
+    {
+      "question_id": "sttdhecn-q5",
+      "document_id": "sttdhecn",
+      "document_topic": "Local Politics and Governance",
+      "task": "short",
+      "question": "According to the document, why might endorsements from local business leaders be more trusted than those from national figures?"
+    },
+    {
+      "question_id": "dckoubgh-q1",
+      "document_id": "dckoubgh",
+      "document_topic": "Local Arts and Culture",
+      "task": "short",
+      "question": "What specific event marked the beginning of the indigenous artistry renaissance as mentioned in the document?"
+    },
+    {
+      "question_id": "asmsrfnu-q5",
+      "document_id": "asmsrfnu",
+      "document_topic": "Neighborhood Stories",
+      "task": "short",
+      "question": "How did the 'Green Ambassadors Program' involve the youth in Greenfield Heights?"
+    },
+    {
+      "question_id": "vykkmcef-q4",
+      "document_id": "vykkmcef",
+      "document_topic": "Incident Report",
+      "task": "short",
+      "question": "What does the Cyber Incident Triage and Response Operations (CITRO) prioritize in ISPs' response protocols?"
+    },
+    {
+      "question_id": "htioygbo-q1",
+      "document_id": "htioygbo",
+      "document_topic": "Local Sports and Activities",
+      "task": "short",
+      "question": "What skills do esports players exhibit according to Dr. Emma Richardson?"
+    },
+    {
+      "question_id": "gxljgkdr-q1",
+      "document_id": "gxljgkdr",
+      "document_topic": "Local Economy and Market",
+      "task": "long",
+      "question": "What significant change in customer service did retailers begin to embrace in September of 2023?"
+    },
+    {
+      "question_id": "getjqdwk-q1",
+      "document_id": "getjqdwk",
+      "document_topic": "Regional Cuisine and Recipes",
+      "task": "long",
+      "question": "What is the role of Max Novelton at the Grand Book Bazaar?"
+    },
+    {
+      "question_id": "dvybwnwu-q2",
+      "document_id": "dvybwnwu",
+      "document_topic": "Local Sports and Activities",
+      "task": "long",
+      "question": "What technological advancements did Jane Cooper incorporate into her virtual fitness classes?"
+    },
+    {
+      "question_id": "vruqgwux-q2",
+      "document_id": "vruqgwux",
+      "document_topic": "Local Environmental Issues",
+      "task": "long",
+      "question": "Did the Rivertown city council's debate on October 2, 2023, reach a consensus on funding for city parks?"
+    },
+    {
+      "question_id": "cwmchbxt-q5",
+      "document_id": "cwmchbxt",
+      "document_topic": "Regional Folklore and Myths",
+      "task": "long",
+      "question": "How do ghost stories embody coastal community identities?"
+    }
+  ]
+}

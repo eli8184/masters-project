@@ -4,7 +4,8 @@
 #SBATCH --gres=gpu:4
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=128G
-#SBATCH --time=08:00:00
+#SBATCH --time=24:00:00
+#SBATCH --signal=B:USR1@900
 #SBATCH --output=logs/readcomp-%j.out
 
 # Reading comprehension benchmark on RepLiQA:
@@ -15,6 +16,8 @@
 #   sbatch run_readcomp.sbatch                         # both stages
 #   sbatch --gres=gpu:1 run_readcomp.sbatch generate   # answers only (1 GPU is enough)
 #   sbatch run_readcomp.sbatch judge                   # re-score existing answers
+# Both stages resume from their output CSVs. 15 minutes before the time limit the job stops and
+# resubmits itself (up to MAX_ATTEMPTS jobs in total), so a long run finishes on its own.
 #   sbatch run_readcomp.sbatch faithcheck              # score the hand-graded validation answers
 #                                                      # with both faithfulness alternatives
 
@@ -23,6 +26,8 @@ PROJECT_DIR="$HOME/Master's Project"
 OLLAMA_DIR=$HOME/Ollama
 OLLAMA=$OLLAMA_DIR/bin/ollama
 PYTHON=$HOME/.conda/envs/new_python/bin/python
+ATTEMPT=${READCOMP_ATTEMPT:-1}
+MAX_ATTEMPTS=5
 
 GENERATION_MODELS=(
     llama3.1:8b-instruct-fp16
@@ -39,12 +44,36 @@ export LD_LIBRARY_PATH=$OLLAMA_DIR/lib/ollama:$LD_LIBRARY_PATH
 export PYTHONUNBUFFERED=1
 export DEEPEVAL_TELEMETRY_OPT_OUT=YES
 
-echo "Job $SLURM_JOB_ID on $(hostname), port $PORT, stage $STAGE"
+echo "Job $SLURM_JOB_ID on $(hostname), port $PORT, stage $STAGE, attempt $ATTEMPT/$MAX_ATTEMPTS"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
 OLLAMA_HOST=127.0.0.1:$PORT $OLLAMA serve > "$PROJECT_DIR/logs/ollama-server-$SLURM_JOB_ID.log" 2>&1 &
 SERVER_PID=$!
 trap "kill $SERVER_PID 2>/dev/null" EXIT
+
+# Slurm sends USR1 15 minutes before the time limit (--signal above). Stop the current stage and
+# submit a follow-up job that resumes from the CSVs, keeping this job's GPU count.
+resubmit() {
+    echo "Time limit near; stopping attempt $ATTEMPT"
+    kill $PY_PID 2>/dev/null
+    wait $PY_PID 2>/dev/null
+    if (( ATTEMPT < MAX_ATTEMPTS )); then
+        cd "$PROJECT_DIR"
+        sbatch --gres=gpu:${SLURM_GPUS_ON_NODE:-4} --export=ALL,READCOMP_ATTEMPT=$((ATTEMPT + 1)) \
+            run_readcomp.sbatch "$STAGE"
+    else
+        echo "Reached $MAX_ATTEMPTS attempts; not resubmitting. Rerun to continue from the CSVs."
+    fi
+    exit 0
+}
+trap resubmit USR1
+
+# Runs Python in the background so bash can handle USR1 while it waits
+run_python() {
+    $PYTHON "$@" &
+    PY_PID=$!
+    wait $PY_PID
+}
 
 # Both the ollama CLI and the Python clients read OLLAMA_HOST
 export OLLAMA_HOST=http://127.0.0.1:$PORT
@@ -66,7 +95,7 @@ cd "$PROJECT_DIR"
 
 if [[ $STAGE == all || $STAGE == generate ]]; then
     for model in "${GENERATION_MODELS[@]}"; do pull_if_missing "$model"; done
-    $PYTHON readingCompTestScript.py || exit 1
+    run_python readingCompTestScript.py || exit 1
 fi
 
 if [[ $STAGE == all || $STAGE == judge || $STAGE == faithcheck ]]; then
@@ -81,6 +110,6 @@ if [[ $STAGE == all || $STAGE == judge || $STAGE == faithcheck ]]; then
     if [[ $STAGE == faithcheck ]]; then
         $PYTHON judgeFaithfulnessCheck.py || exit 1
     else
-        $PYTHON readingCompJudge.py || exit 1
+        run_python readingCompJudge.py || exit 1
     fi
 fi

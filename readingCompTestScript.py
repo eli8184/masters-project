@@ -14,7 +14,7 @@ DATASET_SPLIT = "repliqa_0"
 # Number of items per task type. "short" asks for one sentence, "long" for a detailed paragraph.
 # Both are graded against RepLiQA's concise `answer`: its `long_answer` is a passage copied from
 # the document, not a written answer, so it is not a fair reference for either length.
-NUM_ITEMS = {"short": 5, "long": 5}
+NUM_ITEMS = {"short": 75, "long": 75}
 SELECTION_SEED = 42
 # The frozen item list (part of the benchmark dataset deliverable)
 SELECTION_FILE = Path("benchmark/readcomp_problems.json").resolve()
@@ -135,6 +135,16 @@ def build_prompt(item) -> str:
     )
 
 
+def load_finished(results_csv: Path, items) -> list[dict]:
+    # Rows from an earlier, interrupted run that match the current item list, so a resubmitted
+    # job continues where it stopped. Rows for other items (e.g. an older selection) are dropped.
+    if not results_csv.exists():
+        return []
+    expected = {(str(i + 1), item["question_id"]) for i, item in enumerate(items)}
+    rows = list(csv.DictReader(open(results_csv, encoding="utf-8")))
+    return [row for row in rows if (row["item_index"], row["question_id"]) in expected]
+
+
 def safe_name(text: str) -> str:
     # Makes a string usable as a file name (model tags contain ':' and '/').
     for ch in ':/\\ -':
@@ -162,12 +172,18 @@ if __name__ == "__main__":
     for model_name in models_to_run:
         # One CSV per model; rows are written after every item so a crash keeps finished work.
         results_csv = RESULTS_DIR / f"readcomp_{safe_name(model_name)}.csv"
+        finished = load_finished(results_csv, items)
+        done = {row["question_id"] for row in finished}
         with open(results_csv, "w", newline="", encoding="utf-8") as csv_file:
             writer = csv.DictWriter(csv_file, fieldnames=CSV_FIELDS)
             writer.writeheader()
-            print(f"=== Model: {model_name} ===")
+            writer.writerows(finished)
+            csv_file.flush()
+            print(f"=== Model: {model_name} ({len(done)}/{len(items)} already answered) ===")
 
             for index, item in enumerate(items):
+                if item["question_id"] in done:
+                    continue
                 print(f"[{index+1}/{len(items)}] {item['task']}: {item['question']}")
 
                 # Unload the model so every request starts cold, as in the code benchmark
