@@ -2,7 +2,7 @@
   "config": {
     "dataset": "livecodebench/code_generation_lite release_v5",
     "cutoff_date": "2024-01-01",
-    "num_problems": 10,
+    "num_problems": 75,
     "easy_fraction": 0.75,
     "seed": 42
   },
@@ -64,18 +64,473 @@
       "contest_date": "2024-06-01T00:00:00"
     },
     {
-      "question_id": "abc376_b",
-      "question_title": "Hands on Ring (Easy)",
+      "question_id": "abc373_a",
+      "question_title": "September",
       "platform": "atcoder",
-      "difficulty": "medium",
+      "difficulty": "easy",
+      "contest_date": "2024-09-28T00:00:00"
+    },
+    {
+      "question_id": "3398",
+      "question_title": "make-a-square-with-the-same-color",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-04-27T00:00:00"
+    },
+    {
+      "question_id": "abc379_b",
+      "question_title": "Strawberries",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-11-09T00:00:00"
+    },
+    {
+      "question_id": "abc356_b",
+      "question_title": "Nutrients",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-06-01T00:00:00"
+    },
+    {
+      "question_id": "3324",
+      "question_title": "split-the-array",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-02-24T00:00:00"
+    },
+    {
+      "question_id": "3320",
+      "question_title": "maximum-number-of-operations-with-the-same-score-i",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-02-17T00:00:00"
+    },
+    {
+      "question_id": "3408",
+      "question_title": "count-the-number-of-special-characters-i",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-04-20T00:00:00"
+    },
+    {
+      "question_id": "3621",
+      "question_title": "minimum-operations-to-make-array-values-equal-to-k",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-12-07T06:30:00"
+    },
+    {
+      "question_id": "3636",
+      "question_title": "check-balanced-string",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-11-02T19:30:00"
+    },
+    {
+      "question_id": "abc367_b",
+      "question_title": "Cut .0",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-08-17T00:00:00"
+    },
+    {
+      "question_id": "abc385_b",
+      "question_title": "Santa Claus 1",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-12-21T00:00:00"
+    },
+    {
+      "question_id": "abc375_a",
+      "question_title": "Seats",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-10-12T00:00:00"
+    },
+    {
+      "question_id": "3606",
+      "question_title": "minimum-element-after-replacement-with-digit-sum",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-09-28T07:30:00"
+    },
+    {
+      "question_id": "abc382_a",
+      "question_title": "Daily Cookie",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-11-30T00:00:00"
+    },
+    {
+      "question_id": "abc356_a",
+      "question_title": "Subsegment Reverse",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-06-01T00:00:00"
+    },
+    {
+      "question_id": "3625",
+      "question_title": "stone-removal-game",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-11-23T06:30:00"
+    },
+    {
+      "question_id": "abc359_b",
+      "question_title": "Couples",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-06-22T00:00:00"
+    },
+    {
+      "question_id": "abc337_a",
+      "question_title": "Scoreboard",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-01-20T00:00:00"
+    },
+    {
+      "question_id": "3242",
+      "question_title": "count-elements-with-maximum-frequency",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-01-13T00:00:00"
+    },
+    {
+      "question_id": "3515",
+      "question_title": "find-if-digit-game-can-be-won",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-07-27T00:00:00"
+    },
+    {
+      "question_id": "abc380_b",
+      "question_title": "Hurdle Parsing",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-11-16T00:00:00"
+    },
+    {
+      "question_id": "abc346_a",
+      "question_title": "Adjacent Product",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-03-23T00:00:00"
+    },
+    {
+      "question_id": "abc376_a",
+      "question_title": "Candy Button",
+      "platform": "atcoder",
+      "difficulty": "easy",
       "contest_date": "2024-10-19T00:00:00"
     },
     {
-      "question_id": "abc384_d",
-      "question_title": "Repeated Sequence",
+      "question_id": "3511",
+      "question_title": "find-the-winning-player-in-coin-game",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-07-20T00:00:00"
+    },
+    {
+      "question_id": "abc378_b",
+      "question_title": "Garbage Collection",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-11-02T00:00:00"
+    },
+    {
+      "question_id": "abc345_b",
+      "question_title": "Integer Division Returns",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-03-16T00:00:00"
+    },
+    {
+      "question_id": "abc382_b",
+      "question_title": "Daily Cookie 2",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-11-30T00:00:00"
+    },
+    {
+      "question_id": "abc379_a",
+      "question_title": "Cyclic",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-11-09T00:00:00"
+    },
+    {
+      "question_id": "abc351_a",
+      "question_title": "The bottom of the ninth",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-04-27T00:00:00"
+    },
+    {
+      "question_id": "3412",
+      "question_title": "permutation-difference-between-two-strings",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-05-11T00:00:00"
+    },
+    {
+      "question_id": "3555",
+      "question_title": "final-array-state-after-k-multiplication-operations-i",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-08-24T19:30:00"
+    },
+    {
+      "question_id": "abc371_a",
+      "question_title": "Jiro",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-09-14T00:00:00"
+    },
+    {
+      "question_id": "3553",
+      "question_title": "check-if-two-chessboard-squares-have-the-same-color",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-08-31T19:30:00"
+    },
+    {
+      "question_id": "abc340_b",
+      "question_title": "Append",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-02-10T00:00:00"
+    },
+    {
+      "question_id": "3468",
+      "question_title": "find-the-encrypted-string",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-07-06T00:00:00"
+    },
+    {
+      "question_id": "abc354_a",
+      "question_title": "Exponential Plant",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-05-18T00:00:00"
+    },
+    {
+      "question_id": "3311",
+      "question_title": "ant-on-the-boundary",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-02-03T00:00:00"
+    },
+    {
+      "question_id": "abc349_a",
+      "question_title": "Zero Sum Game",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-04-13T00:00:00"
+    },
+    {
+      "question_id": "3632",
+      "question_title": "button-with-longest-push-time",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-12-14T18:30:00"
+    },
+    {
+      "question_id": "abc335_b",
+      "question_title": "Tetrahedral Number",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-01-06T00:00:00"
+    },
+    {
+      "question_id": "3367",
+      "question_title": "find-the-sum-of-encrypted-integers",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-03-16T00:00:00"
+    },
+    {
+      "question_id": "3600",
+      "question_title": "find-the-k-th-character-in-string-game-i",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-09-28T19:30:00"
+    },
+    {
+      "question_id": "3334",
+      "question_title": "apple-redistribution-into-boxes",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-03-09T00:00:00"
+    },
+    {
+      "question_id": "abc385_a",
+      "question_title": "Equally",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-12-21T00:00:00"
+    },
+    {
+      "question_id": "3484",
+      "question_title": "lexicographically-smallest-string-after-a-swap",
+      "platform": "leetcode",
+      "difficulty": "easy",
+      "contest_date": "2024-07-13T00:00:00"
+    },
+    {
+      "question_id": "abc355_b",
+      "question_title": "Piano 2",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-05-25T00:00:00"
+    },
+    {
+      "question_id": "abc342_a",
+      "question_title": "Yay!",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-02-24T00:00:00"
+    },
+    {
+      "question_id": "abc341_b",
+      "question_title": "Foreign Exchange",
+      "platform": "atcoder",
+      "difficulty": "easy",
+      "contest_date": "2024-02-17T00:00:00"
+    },
+    {
+      "question_id": "3639",
+      "question_title": "zero-array-transformation-i",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-11-16T18:30:00"
+    },
+    {
+      "question_id": "abc361_b",
+      "question_title": "Intersection of Cuboids",
       "platform": "atcoder",
       "difficulty": "medium",
-      "contest_date": "2024-12-14T00:00:00"
+      "contest_date": "2024-07-06T00:00:00"
+    },
+    {
+      "question_id": "3462",
+      "question_title": "vowels-game-in-a-string",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-07-20T00:00:00"
+    },
+    {
+      "question_id": "abc379_d",
+      "question_title": "Home Garden",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2024-11-09T00:00:00"
+    },
+    {
+      "question_id": "3328",
+      "question_title": "apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-03-23T00:00:00"
+    },
+    {
+      "question_id": "3292",
+      "question_title": "earliest-second-to-mark-indices-i",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-02-24T00:00:00"
+    },
+    {
+      "question_id": "abc374_c",
+      "question_title": "Separated Lunch",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2024-10-05T00:00:00"
+    },
+    {
+      "question_id": "3494",
+      "question_title": "minimum-cost-for-cutting-cake-i",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-07-13T00:00:00"
+    },
+    {
+      "question_id": "3558",
+      "question_title": "find-a-safe-walk-through-a-grid",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-09-14T07:30:00"
+    },
+    {
+      "question_id": "3346",
+      "question_title": "lexicographically-smallest-string-after-operations-with-constraint",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-04-06T00:00:00"
+    },
+    {
+      "question_id": "3495",
+      "question_title": "k-th-nearest-obstacle-queries",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-08-31T19:30:00"
+    },
+    {
+      "question_id": "3360",
+      "question_title": "minimum-deletions-to-make-string-k-special",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-03-16T00:00:00"
+    },
+    {
+      "question_id": "3655",
+      "question_title": "digit-operations-to-make-two-integers-equal",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-12-07T06:30:00"
+    },
+    {
+      "question_id": "3534",
+      "question_title": "count-almost-equal-pairs-i",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-08-24T19:30:00"
+    },
+    {
+      "question_id": "abc340_c",
+      "question_title": "Divide and Divide",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2024-02-10T00:00:00"
+    },
+    {
+      "question_id": "abc370_c",
+      "question_title": "Word Ladder",
+      "platform": "atcoder",
+      "difficulty": "medium",
+      "contest_date": "2024-09-07T00:00:00"
+    },
+    {
+      "question_id": "3647",
+      "question_title": "zero-array-transformation-iii",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-11-23T06:30:00"
+    },
+    {
+      "question_id": "3430",
+      "question_title": "count-days-without-meetings",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-06-01T00:00:00"
+    },
+    {
+      "question_id": "3649",
+      "question_title": "minimum-time-to-break-locks-i",
+      "platform": "leetcode",
+      "difficulty": "medium",
+      "contest_date": "2024-12-07T06:30:00"
     }
   ]
 }

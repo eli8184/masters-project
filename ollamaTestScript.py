@@ -15,7 +15,7 @@ import ollama
 # --- Problem selection ---
 # Only problems published after Llama 3.1's December 2023 training cutoff
 CUTOFF_DATE = "2024-01-01"
-NUM_PROBLEMS = 10
+NUM_PROBLEMS = 75
 # Fraction drawn from "easy"; the rest come from "medium". Hard problems are excluded because
 # the 8B model solves almost none of them, so they cannot show a difference between quantizations.
 EASY_FRACTION = 0.75
@@ -323,6 +323,16 @@ def build_prompt(problem, func_name: str) -> str:
     )
 
 
+def load_finished(results_csv: Path) -> list[dict]:
+    # Rows from an earlier, interrupted run that match the current problem list, so a resubmitted
+    # job continues where it stopped. Rows for other problems (e.g. an older selection) are dropped.
+    if not results_csv.exists():
+        return []
+    expected = {(str(i + 1), p["question_id"]) for i, p in enumerate(problems_to_test)}
+    rows = list(csv.DictReader(open(results_csv, encoding="utf-8")))
+    return [row for row in rows if (row["problem_index"], row["question_id"]) in expected]
+
+
 def installed_models() -> set[str]:
     return {m.model for m in client.list().models}
 
@@ -347,13 +357,19 @@ for model_name in models_to_run:
     # One CSV per model, so running a single model never overwrites another model's results.
     # Rows are written after every problem so a crash mid-run keeps everything finished so far.
     results_csv = RESULTS_DIR / f"codegen_{safe_name(model_name)}.csv"
+    finished = load_finished(results_csv)
+    done = {row["question_id"] for row in finished}
     with open(results_csv, "w", newline="", encoding="utf-8") as csv_file:
         writer = csv.DictWriter(csv_file, fieldnames=CSV_FIELDS)
         writer.writeheader()
-        print(f"=== Model: {model_name} ===")
+        writer.writerows(finished)
+        csv_file.flush()
+        print(f"=== Model: {model_name} ({len(done)}/{len(problems_to_test)} already tested) ===")
         model_dir = SANDBOX_BASE_DIR / safe_name(model_name)
 
         for index, problem in enumerate(problems_to_test):
+            if problem["question_id"] in done:
+                continue
             func_name = get_function_name(problem)
             mode_str = f"function '{func_name}()'" if func_name else "Standard I/O stream"
 

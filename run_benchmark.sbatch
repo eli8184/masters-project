@@ -5,17 +5,22 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --mem=64G
 #SBATCH --time=02:00:00
+#SBATCH --signal=B:USR1@600
 #SBATCH --output=logs/bench-%j.out
 
 # Starts a private Ollama server on a GPU node, pulls the quantizations under test
 # (first run only), and runs ollamaTestScript.py against them.
 # Submit from the repo folder:  sbatch run_benchmark.sbatch
 # Extra arguments are passed to the script, e.g.:  sbatch run_benchmark.sbatch llama3.1:8b-instruct-q8_0
+# The script resumes from its results CSVs. 10 minutes before the time limit the job stops and
+# resubmits itself (up to MAX_ATTEMPTS jobs in total), so a long run finishes on its own.
 
 PROJECT_DIR="$HOME/Master's Project"
 OLLAMA_DIR=$HOME/Ollama
 OLLAMA=$OLLAMA_DIR/bin/ollama
 PYTHON=$HOME/.conda/envs/new_python/bin/python
+ATTEMPT=${BENCH_ATTEMPT:-1}
+MAX_ATTEMPTS=5
 
 MODELS=(
     llama3.1:8b-instruct-fp16
@@ -30,12 +35,28 @@ export OLLAMA_NOPRUNE=1           # jobs share this folder; never delete another
 export LD_LIBRARY_PATH=$OLLAMA_DIR/lib/ollama:$LD_LIBRARY_PATH
 export PYTHONUNBUFFERED=1
 
-echo "Job $SLURM_JOB_ID on $(hostname), port $PORT"
+echo "Job $SLURM_JOB_ID on $(hostname), port $PORT, attempt $ATTEMPT/$MAX_ATTEMPTS"
 nvidia-smi --query-gpu=name,memory.total --format=csv
 
 OLLAMA_HOST=127.0.0.1:$PORT $OLLAMA serve > "$PROJECT_DIR/logs/ollama-server-$SLURM_JOB_ID.log" 2>&1 &
 SERVER_PID=$!
 trap "kill $SERVER_PID 2>/dev/null" EXIT
+
+# Slurm sends USR1 10 minutes before the time limit (--signal above). Stop the benchmark and
+# submit a follow-up job that resumes from the CSVs.
+resubmit() {
+    echo "Time limit near; stopping attempt $ATTEMPT"
+    kill $PY_PID 2>/dev/null
+    wait $PY_PID 2>/dev/null
+    if (( ATTEMPT < MAX_ATTEMPTS )); then
+        cd "$PROJECT_DIR"
+        sbatch --export=ALL,BENCH_ATTEMPT=$((ATTEMPT + 1)) run_benchmark.sbatch "$@"
+    else
+        echo "Reached $MAX_ATTEMPTS attempts; not resubmitting. Rerun to continue from the CSVs."
+    fi
+    exit 0
+}
+trap 'resubmit "$@"' USR1
 
 # Both the ollama CLI and the Python client read OLLAMA_HOST
 export OLLAMA_HOST=http://127.0.0.1:$PORT
@@ -54,4 +75,7 @@ for model in "${MODELS[@]}"; do
 done
 
 cd "$PROJECT_DIR"
-$PYTHON ollamaTestScript.py "$@"
+# Runs Python in the background so bash can handle USR1 while it waits
+$PYTHON ollamaTestScript.py "$@" &
+PY_PID=$!
+wait $PY_PID

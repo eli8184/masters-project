@@ -14,7 +14,7 @@ DATASET_SPLIT = "repliqa_0"
 # Number of items per task type. "short" asks for one sentence, "long" for a detailed paragraph.
 # Both are graded against RepLiQA's concise `answer`: its `long_answer` is a passage copied from
 # the document, not a written answer, so it is not a fair reference for either length.
-NUM_ITEMS = {"short": 75, "long": 75}
+NUM_ITEMS = {"short": 38, "long": 37}
 SELECTION_SEED = 42
 # The frozen item list (part of the benchmark dataset deliverable)
 SELECTION_FILE = Path("benchmark/readcomp_problems.json").resolve()
