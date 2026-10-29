@@ -97,7 +97,9 @@ MODELS = [
 ]
 
 # Identical decoding settings for every model, passed per request instead of via a Modelfile
-GENERATION_OPTIONS = {"temperature": 0, "seed": 0, "num_ctx": 8192}
+# num_predict caps the output length. Without it, a model stuck repeating itself generates forever
+# (it hung q4_K_M for the whole job). 4096 tokens is several times the longest finished answer.
+GENERATION_OPTIONS = {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 4096}
 
 # Global base path to store the generated code files for visual inspection
 SANDBOX_BASE_DIR = Path("test_sandbox").resolve()

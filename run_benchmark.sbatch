@@ -44,11 +44,19 @@ trap "kill $SERVER_PID 2>/dev/null" EXIT
 
 # Slurm sends USR1 10 minutes before the time limit (--signal above). Stop the benchmark and
 # submit a follow-up job that resumes from the CSVs.
+# Rows in the result CSVs, to tell whether an attempt made progress
+count_rows() {
+    cat "$PROJECT_DIR"/results/codegen_*.csv 2>/dev/null | wc -l
+}
+START_ROWS=$(count_rows)
+
 resubmit() {
     echo "Time limit near; stopping attempt $ATTEMPT"
     kill $PY_PID 2>/dev/null
     wait $PY_PID 2>/dev/null
-    if (( ATTEMPT < MAX_ATTEMPTS )); then
+    if (( $(count_rows) == START_ROWS )); then
+        echo "No new results this attempt (stuck on one item?); not resubmitting. Check the log."
+    elif (( ATTEMPT < MAX_ATTEMPTS )); then
         cd "$PROJECT_DIR"
         sbatch --export=ALL,BENCH_ATTEMPT=$((ATTEMPT + 1)) run_benchmark.sbatch "$@"
     else

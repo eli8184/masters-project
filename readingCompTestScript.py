@@ -98,7 +98,9 @@ MODELS = [
 ]
 
 # Identical decoding settings for every model (same as the code generation benchmark)
-GENERATION_OPTIONS = {"temperature": 0, "seed": 0, "num_ctx": 8192}
+# num_predict caps the output length. Without it, a model stuck repeating itself generates forever
+# (it hung q4_K_M for the whole job). 4096 tokens is several times the longest finished answer.
+GENERATION_OPTIONS = {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 4096}
 
 RESULTS_DIR = Path("results").resolve()
 

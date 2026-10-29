@@ -53,11 +53,19 @@ trap "kill $SERVER_PID 2>/dev/null" EXIT
 
 # Slurm sends USR1 15 minutes before the time limit (--signal above). Stop the current stage and
 # submit a follow-up job that resumes from the CSVs, keeping this job's GPU count.
+# Rows in the result CSVs, to tell whether an attempt made progress
+count_rows() {
+    cat "$PROJECT_DIR"/results/readcomp_*.csv 2>/dev/null | wc -l
+}
+START_ROWS=$(count_rows)
+
 resubmit() {
     echo "Time limit near; stopping attempt $ATTEMPT"
     kill $PY_PID 2>/dev/null
     wait $PY_PID 2>/dev/null
-    if (( ATTEMPT < MAX_ATTEMPTS )); then
+    if (( $(count_rows) == START_ROWS )); then
+        echo "No new results this attempt (stuck on one item?); not resubmitting. Check the log."
+    elif (( ATTEMPT < MAX_ATTEMPTS )); then
         cd "$PROJECT_DIR"
         sbatch --gres=gpu:${SLURM_GPUS_ON_NODE:-4} --export=ALL,READCOMP_ATTEMPT=$((ATTEMPT + 1)) \
             run_readcomp.sbatch "$STAGE"
