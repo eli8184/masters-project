@@ -245,10 +245,10 @@ leetcode pass_rate q4_k_m 41 0.458   0.344    0.574        -0.057       -0.147  
    metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
    solved   fp16 25 0.000   0.000    0.000           NaN          NaN           NaN
    solved   q8_0 25 0.000   0.000    0.000         0.000        0.000         0.000
-   solved q4_k_m  2 0.000   0.000    0.000         0.000        0.000         0.000
-pass_rate   fp16 25 0.145   0.067    0.242           NaN          NaN           NaN
-pass_rate   q8_0 25 0.138   0.058    0.237        -0.007       -0.030         0.015
-pass_rate q4_k_m  2 0.430   0.000    0.860         0.000        0.000         0.000
+   solved q4_k_m 25 0.000   0.000    0.000         0.000        0.000         0.000
+pass_rate   fp16 25 0.145   0.069    0.243           NaN          NaN           NaN
+pass_rate   q8_0 25 0.138   0.059    0.232        -0.007       -0.029         0.015
+pass_rate q4_k_m 25 0.176   0.090    0.275         0.031       -0.048         0.113
 
 ## latency_reading (seconds)
 
@@ -263,3 +263,9 @@ q4_k_m              6.707                6.643                0.537             
   fp16             13.826               13.704                0.233                  0.221                2.038                  1.541             132.440               100.000                         65.035                           65.000              16.098                15.564               0
   q8_0              9.960               11.594                0.307                  0.308                1.400                  1.090             126.947                98.000                         90.619                           90.590              11.669                12.771               0
 q4_k_m              9.457               10.727                0.320                  0.309                1.617                  0.902             170.973                97.000                        106.353                          106.800              11.396                11.818               1
+
+# Run-to-run variance (sampled runs, temperature 0.6)
+
+   metric quant  runs  mean  sd   min   max
+pass_rate  fp16     1 0.733 NaN 0.733 0.733
+   solved  fp16     1 0.000 NaN 0.000 0.000

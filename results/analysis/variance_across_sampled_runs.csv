@@ -1,0 +1,3 @@
+metric,quant,runs,mean,sd,min,max
+pass_rate,fp16,1,0.733,,0.733,0.733
+solved,fp16,1,0.0,,0.0,0.0
