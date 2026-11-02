@@ -42,6 +42,12 @@ GROUNDEDNESS_STEPS = [
 ]
 
 METRIC_NAMES = ("correctness", "faithfulness", "groundedness", "answer_relevancy")
+# READCOMP_METRICS=correctness,... runs only those metrics (the 10 sampled variance runs judge
+# correctness only, since the claim-based metrics take several judge calls per answer).
+# Metrics left out are blank, with reason "not run".
+ACTIVE_METRICS = [m for m in os.environ.get("READCOMP_METRICS", ",".join(METRIC_NAMES)).split(",") if m]
+if set(ACTIVE_METRICS) - set(METRIC_NAMES):
+    sys.exit(f"Unknown READCOMP_METRICS: {set(ACTIVE_METRICS) - set(METRIC_NAMES)}")
 
 SCORE_FIELDS = [
     "reference_answer",
@@ -91,12 +97,13 @@ def build_metrics(judge):
     # catches vague or partly invented content
     faithfulness = FaithfulnessMetric(model=judge, penalize_ambiguous_claims=True, async_mode=False)
     answer_relevancy = AnswerRelevancyMetric(model=judge, async_mode=False)
-    return {
+    metrics = {
         "correctness": correctness,
         "faithfulness": faithfulness,
         "groundedness": build_groundedness(judge),
         "answer_relevancy": answer_relevancy,
     }
+    return {name: metric for name, metric in metrics.items() if name in ACTIVE_METRICS}
 
 
 def build_faithfulness_alternatives(judge):
@@ -164,6 +171,10 @@ def score_row(row, reference: str, document: str, metrics) -> dict:
         expected_output=reference,
         retrieval_context=[document],
     )
+    for name in METRIC_NAMES:
+        if name not in metrics:
+            scores[name] = ""
+            scores[f"{name}_reason"] = "not run"
     for name, metric in metrics.items():
         try:
             metric.measure(test_case)
@@ -186,7 +197,8 @@ def load_finished(scores_csv: Path, rows) -> dict:
     finished = {}
     for scored in csv.DictReader(open(scores_csv, encoding="utf-8")):
         same_answer = answers.get(scored["question_id"]) == scored["actual_output"]
-        judge_error = any(scored.get(f"{name}_reason", "").startswith("judge error") for name in METRIC_NAMES)
+        # Rescore failed judge calls, and metrics an earlier run skipped that this run includes
+        judge_error = any(scored.get(f"{name}_reason", "").startswith(("judge error", "not run")) for name in ACTIVE_METRICS)
         # Only the score columns are reused, so answer files that gained columns (e.g. timings)
         # keep their existing scores
         if same_answer and not judge_error and set(SCORE_FIELDS) <= set(scored):
@@ -233,7 +245,7 @@ if __name__ == "__main__":
                 item = dataset[row["question_id"]]
                 print(f"[{row['item_index']}] {row['task']}: {row['question']}")
                 scores = score_row(row, item["answer"], item["document_extracted"], metrics)
-                for name in METRIC_NAMES:
+                for name in ACTIVE_METRICS:
                     if scores[f"{name}_reason"].startswith("judge error"):
                         judge_errors += 1
                 print(

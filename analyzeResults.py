@@ -15,22 +15,33 @@ BOOTSTRAP_SAMPLES = 10_000
 BOOTSTRAP_SEED = 0
 
 READING_METRICS = ["correctness", "token_f1", "token_recall", "faithfulness", "groundedness", "answer_relevancy"]
+FACT_METRICS = ["fact_accuracy", "soundness"]
 CODING_METRICS = ["solved", "pass_rate"]
+LATENCY_METRICS = ["load_seconds", "prompt_seconds", "output_seconds", "output_tokens", "output_tokens_per_second", "total_seconds"]
+# Per-run means compared across the sampled runs (results/sampled/seed_N/)
+VARIANCE_METRICS = {
+    "readcomp_scores_*.csv": ["correctness", "token_f1"],
+    "readcomp_facts_*.csv": FACT_METRICS,
+    "codegen_llama*.csv": CODING_METRICS,
+}
 
 
 def quant_of(path: Path) -> str:
     return path.stem.split("instruct_")[1]
 
 
-def load(pattern: str) -> pd.DataFrame:
+def load(pattern: str, directory: Path = RESULTS_DIR) -> pd.DataFrame:
     frames = []
-    for path in sorted(RESULTS_DIR.glob(pattern)):
+    for path in sorted(directory.glob(pattern)):
         frame = pd.read_csv(path, keep_default_na=False)
         frame["quant"] = quant_of(path)
         frames.append(frame)
     if not frames:
         return pd.DataFrame()
     data = pd.concat(frames, ignore_index=True)
+    if "all_passed" in data:
+        data["solved"] = (data["all_passed"].astype(str) == "True").astype(float)
+        data["pass_rate"] = pd.to_numeric(data["pass_rate"]) / 100
     data["quant"] = pd.Categorical(data["quant"], [q for q in QUANT_ORDER if q in set(data["quant"])], ordered=True)
     return data
 
@@ -70,6 +81,42 @@ def summarize(data: pd.DataFrame, metrics: list[str], group_cols: list[str], key
     return pd.DataFrame(rows)
 
 
+def latency_table(data: pd.DataFrame) -> pd.DataFrame:
+    # Mean and median of each timing field per quantization (answers cut off at the length cap
+    # are counted; done_reason says which they are)
+    present = [m for m in LATENCY_METRICS if m in data]
+    if not present:
+        return pd.DataFrame()
+    timings = data[["quant"] + present].copy()
+    timings[present] = timings[present].apply(pd.to_numeric, errors="coerce")
+    table = timings.groupby("quant", observed=True)[present].agg(["mean", "median"])
+    table.columns = [f"{metric}_{stat}" for metric, stat in table.columns]
+    if "done_reason" in data:
+        table["capped_answers"] = data.groupby("quant", observed=True)["done_reason"].apply(lambda r: (r == "length").sum())
+    return table.reset_index()
+
+
+def variance_table(sampled_dir: Path) -> pd.DataFrame:
+    # Each sampled run's mean per quantization, then the spread of those means across runs
+    per_run = []
+    for run_dir in sorted(sampled_dir.glob("seed_*")):
+        for pattern, metrics in VARIANCE_METRICS.items():
+            data = load(pattern, run_dir)
+            for metric in metrics:
+                if data.empty or metric not in data:
+                    continue
+                values = pd.to_numeric(data[metric], errors="coerce")
+                for quant, mean in values.groupby(data["quant"], observed=True).mean().items():
+                    per_run.append({"run": run_dir.name, "metric": metric, "quant": quant, "mean": mean})
+    if not per_run:
+        return pd.DataFrame()
+    per_run = pd.DataFrame(per_run)
+    per_run["quant"] = pd.Categorical(per_run["quant"], QUANT_ORDER, ordered=True)
+    table = per_run.groupby(["metric", "quant"], observed=True)["mean"].agg(
+        runs="count", mean="mean", sd="std", min="min", max="max").reset_index()
+    return table
+
+
 def fmt(frame: pd.DataFrame) -> str:
     return frame.to_string(index=False, float_format=lambda v: f"{v:.3f}")
 
@@ -95,10 +142,25 @@ if __name__ == "__main__":
             table.to_csv(OUT_DIR / f"{name}.csv", index=False)
             report += [f"## {name}", "", fmt(table), ""]
 
+    facts = load("readcomp_facts_*.csv")
+    if not facts.empty:
+        tables = {
+            "reading_facts_overall": summarize(facts, FACT_METRICS, [], "question_id"),
+            "reading_facts_by_task": summarize(facts, FACT_METRICS, ["task"], "question_id"),
+            "reading_facts_by_behavior": summarize(facts, ["soundness"], ["answer_behavior"], "question_id"),
+        }
+        claims = facts.assign(**{c: pd.to_numeric(facts[c], errors="coerce") for c in
+                                 ["claims_total", "claims_correct", "claims_incorrect", "claims_unsupported"]})
+        claim_counts = claims.groupby("quant", observed=True)[
+            ["claims_total", "claims_correct", "claims_incorrect", "claims_unsupported"]].sum().reset_index()
+        tables["reading_claim_counts"] = claim_counts
+        report += ["# Reading comprehension: key facts (X of Y) and soundness", ""]
+        for name, table in tables.items():
+            table.to_csv(OUT_DIR / f"{name}.csv", index=False)
+            report += [f"## {name}", "", fmt(table), ""]
+
     coding = load("codegen_llama*.csv")
     if not coding.empty:
-        coding["solved"] = (coding["all_passed"].astype(str) == "True").astype(float)
-        coding["pass_rate"] = pd.to_numeric(coding["pass_rate"]) / 100
         tables = {
             "coding_overall": summarize(coding, CODING_METRICS, [], "question_id"),
             "coding_by_difficulty": summarize(coding, CODING_METRICS, ["difficulty"], "question_id"),
@@ -111,11 +173,23 @@ if __name__ == "__main__":
 
     hard = load("codegen_hard_*.csv")
     if not hard.empty:
-        hard["solved"] = (hard["all_passed"].astype(str) == "True").astype(float)
-        hard["pass_rate"] = pd.to_numeric(hard["pass_rate"]) / 100
         table = summarize(hard, CODING_METRICS, [], "question_id")
         table.to_csv(OUT_DIR / "coding_hard.csv", index=False)
         report += ["## coding_hard (separate hard-problem set)", "", fmt(table), ""]
+
+    latency = {
+        "latency_reading": latency_table(load("readcomp_llama*.csv")),
+        "latency_coding": latency_table(coding),
+    }
+    for name, table in latency.items():
+        if not table.empty:
+            table.to_csv(OUT_DIR / f"{name}.csv", index=False)
+            report += [f"## {name} (seconds)", "", fmt(table), ""]
+
+    variance = variance_table(RESULTS_DIR / "sampled")
+    if not variance.empty:
+        variance.to_csv(OUT_DIR / "variance_across_sampled_runs.csv", index=False)
+        report += ["# Run-to-run variance (sampled runs, temperature 0.6)", "", fmt(variance), ""]
 
     (OUT_DIR / "summary.txt").write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report))

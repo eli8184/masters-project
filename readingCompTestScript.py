@@ -7,6 +7,7 @@ from datasets import load_dataset
 import ollama
 
 from ollamaTiming import TIMING_FIELDS, timing_fields
+from samplingConfig import apply_sampling
 
 # --- Problem selection ---
 # RepLiQA's documents are synthetic and non-factual, and repliqa_0 was released in June 2024,
@@ -105,6 +106,7 @@ MODELS = [
 GENERATION_OPTIONS = {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict": 4096}
 
 RESULTS_DIR = Path("results").resolve()
+GENERATION_OPTIONS, RESULTS_DIR = apply_sampling(GENERATION_OPTIONS, RESULTS_DIR)
 
 CSV_FIELDS = [
     "model",
@@ -171,7 +173,7 @@ if __name__ == "__main__":
         print(f"Skipping '{missing}': not pulled locally (run `ollama pull {missing}`)")
 
     print(f"Generating answers for {len(items)} RepLiQA items x {len(models_to_run)} models...\n")
-    RESULTS_DIR.mkdir(exist_ok=True)
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
     for model_name in models_to_run:
         # One CSV per model; rows are written after every item so a crash keeps finished work.

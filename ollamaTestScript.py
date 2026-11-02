@@ -14,6 +14,7 @@ from datasets import load_dataset
 import ollama
 
 from ollamaTiming import TIMING_FIELDS, timing_fields
+from samplingConfig import SAMPLING_SEED, apply_sampling
 
 # --- Problem selection ---
 # Only problems published after Llama 3.1's December 2023 training cutoff
@@ -126,6 +127,9 @@ GENERATION_OPTIONS = {"temperature": 0, "seed": 0, "num_ctx": 8192, "num_predict
 # Global base path to store the generated code files for visual inspection
 SANDBOX_BASE_DIR = Path("test_sandbox").resolve()
 RESULTS_DIR = Path("results").resolve()
+GENERATION_OPTIONS, RESULTS_DIR = apply_sampling(GENERATION_OPTIONS, RESULTS_DIR)
+if SAMPLING_SEED:
+    SANDBOX_BASE_DIR = SANDBOX_BASE_DIR / "sampled" / f"seed_{SAMPLING_SEED}"
 
 # Per-test-case time limit (LiveCodeBench's own harness uses 6 seconds)
 TEST_TIMEOUT_SECONDS = 6
@@ -160,7 +164,7 @@ CSV_FIELDS = [
     "pass_rate",
     "all_passed",
     "failures",
-] + TIMING_FIELDS
+] + TIMING_FIELDS + ["raw_response"]
 
 # Runner for LeetCode-style problems. LiveCodeBench stores one JSON-encoded argument per
 # line of the input, and the expected output as JSON, so the runner reads the arguments
@@ -374,8 +378,8 @@ print(
     f"x {len(models_to_run)} models...\n"
 )
 
-SANDBOX_BASE_DIR.mkdir(exist_ok=True)
-RESULTS_DIR.mkdir(exist_ok=True)
+SANDBOX_BASE_DIR.mkdir(parents=True, exist_ok=True)
+RESULTS_DIR.mkdir(parents=True, exist_ok=True)
 
 for model_name in models_to_run:
     # One CSV per model, so running a single model never overwrites another model's results.
@@ -462,6 +466,7 @@ for model_name in models_to_run:
                     "all_passed": total > 0 and score == total,
                     "failures": "; ".join(failures),
                     **timing_fields(response),
+                    "raw_response": response.response,
                 }
             )
             csv_file.flush()
