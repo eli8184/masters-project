@@ -187,8 +187,10 @@ def load_finished(scores_csv: Path, rows) -> dict:
     for scored in csv.DictReader(open(scores_csv, encoding="utf-8")):
         same_answer = answers.get(scored["question_id"]) == scored["actual_output"]
         judge_error = any(scored.get(f"{name}_reason", "").startswith("judge error") for name in METRIC_NAMES)
-        if same_answer and not judge_error and list(scored) == list(rows[0]) + SCORE_FIELDS:
-            finished[scored["question_id"]] = scored
+        # Only the score columns are reused, so answer files that gained columns (e.g. timings)
+        # keep their existing scores
+        if same_answer and not judge_error and set(SCORE_FIELDS) <= set(scored):
+            finished[scored["question_id"]] = {name: scored[name] for name in SCORE_FIELDS}
     return finished
 
 
@@ -197,7 +199,7 @@ if __name__ == "__main__":
 
     # Score the answer files named on the command line, or every readcomp_*.csv from the generation step
     answer_files = [Path(p).resolve() for p in sys.argv[1:]] or sorted(
-        p for p in RESULTS_DIR.glob("readcomp_*.csv") if not p.name.startswith("readcomp_scores_")
+        p for p in RESULTS_DIR.glob("readcomp_*.csv") if not p.name.startswith(("readcomp_scores_", "readcomp_facts_"))
     )
 
     # References come from the dataset, not the answer CSV, so older answer files that stored a
@@ -226,7 +228,7 @@ if __name__ == "__main__":
 
             for row in rows:
                 if row["question_id"] in finished:
-                    writer.writerow(finished[row["question_id"]])
+                    writer.writerow({**row, **finished[row["question_id"]]})
                     continue
                 item = dataset[row["question_id"]]
                 print(f"[{row['item_index']}] {row['task']}: {row['question']}")

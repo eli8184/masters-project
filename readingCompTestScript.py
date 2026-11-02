@@ -6,6 +6,8 @@ from pathlib import Path
 from datasets import load_dataset
 import ollama
 
+from ollamaTiming import TIMING_FIELDS, timing_fields
+
 # --- Problem selection ---
 # RepLiQA's documents are synthetic and non-factual, and repliqa_0 was released in June 2024,
 # after Llama 3.1's December 2023 training cutoff, so answers cannot come from memorization.
@@ -114,7 +116,7 @@ CSV_FIELDS = [
     "question",
     "expected_output",
     "actual_output",
-]
+] + TIMING_FIELDS
 
 TASK_INSTRUCTIONS = {
     "short": "Answer in one concise sentence.",
@@ -209,6 +211,7 @@ if __name__ == "__main__":
                         "question": item["question"],
                         "expected_output": expected_output(item),
                         "actual_output": answer,
+                        **timing_fields(response),
                     }
                 )
                 csv_file.flush()

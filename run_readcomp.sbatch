@@ -11,12 +11,14 @@
 # Reading comprehension benchmark on RepLiQA:
 #   1. generate: the 8B quantizations answer the questions (readingCompTestScript.py)
 #   2. judge:    Llama 3.3 70B fp16 scores the answers with deepeval (readingCompJudge.py)
+#   3. facts:    the same judge grades key facts (X of Y) and soundness (readingCompFacts.py)
 # The fp16 judge is ~141 GB, so it needs all 4 A100s (40 GB each) on a node.
 # Submit from the repo folder:
-#   sbatch run_readcomp.sbatch                         # both stages
+#   sbatch run_readcomp.sbatch                         # all stages
 #   sbatch --gres=gpu:1 run_readcomp.sbatch generate   # answers only (1 GPU is enough)
-#   sbatch run_readcomp.sbatch judge                   # re-score existing answers
-# Both stages resume from their output CSVs. 15 minutes before the time limit the job stops and
+#   sbatch run_readcomp.sbatch judge                   # re-score existing answers, then grade facts
+#   sbatch run_readcomp.sbatch facts                   # fact-level grading only
+# All stages resume from their output CSVs. 15 minutes before the time limit the job stops and
 # resubmits itself (up to MAX_ATTEMPTS jobs in total), so a long run finishes on its own.
 #   sbatch run_readcomp.sbatch faithcheck              # score the hand-graded validation answers
 #                                                      # with both faithfulness alternatives
@@ -106,7 +108,7 @@ if [[ $STAGE == all || $STAGE == generate ]]; then
     run_python readingCompTestScript.py || exit 1
 fi
 
-if [[ $STAGE == all || $STAGE == judge || $STAGE == faithcheck ]]; then
+if [[ $STAGE == all || $STAGE == judge || $STAGE == facts || $STAGE == faithcheck ]]; then
     pull_if_missing "$JUDGE_MODEL"
     # Loading 141 GB from network storage takes ~3 minutes, longer than deepeval waits for a
     # call. Load the judge onto the GPUs first and keep it there for the rest of the job.
@@ -118,6 +120,9 @@ if [[ $STAGE == all || $STAGE == judge || $STAGE == faithcheck ]]; then
     if [[ $STAGE == faithcheck ]]; then
         $PYTHON judgeFaithfulnessCheck.py || exit 1
     else
-        run_python readingCompJudge.py || exit 1
+        if [[ $STAGE != facts ]]; then
+            run_python readingCompJudge.py || exit 1
+        fi
+        run_python readingCompFacts.py || exit 1
     fi
 fi

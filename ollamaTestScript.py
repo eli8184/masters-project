@@ -12,6 +12,8 @@ from pathlib import Path
 from datasets import load_dataset
 import ollama
 
+from ollamaTiming import TIMING_FIELDS, timing_fields
+
 # --- Problem selection ---
 # Only problems published after Llama 3.1's December 2023 training cutoff
 CUTOFF_DATE = "2024-01-01"
@@ -138,7 +140,7 @@ CSV_FIELDS = [
     "pass_rate",
     "all_passed",
     "failures",
-]
+] + TIMING_FIELDS
 
 # Runner for LeetCode-style problems. LiveCodeBench stores one JSON-encoded argument per
 # line of the input, and the expected output as JSON, so the runner reads the arguments
@@ -439,6 +441,7 @@ for model_name in models_to_run:
                     "pass_rate": round(rate, 1),
                     "all_passed": total > 0 and score == total,
                     "failures": "; ".join(failures),
+                    **timing_fields(response),
                 }
             )
             csv_file.flush()
