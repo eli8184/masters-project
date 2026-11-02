@@ -151,6 +151,51 @@ Local Technology and Innovation correctness q4_k_m  3 0.667   0.000    1.000    
    Small and Medium Enterprises correctness   q8_0  2 1.000   1.000    1.000         0.000        0.000         0.000
    Small and Medium Enterprises correctness q4_k_m  2 1.000   1.000    1.000         0.000        0.000         0.000
 
+# Reading comprehension: key facts (X of Y) and soundness
+
+## reading_facts_overall
+
+       metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+fact_accuracy   fp16 75 0.724   0.627    0.818           NaN          NaN           NaN
+fact_accuracy   q8_0 75 0.722   0.627    0.816        -0.003       -0.008         0.000
+fact_accuracy q4_k_m 75 0.736   0.640    0.829         0.011       -0.013         0.036
+    soundness   fp16 74 0.862   0.803    0.914           NaN          NaN           NaN
+    soundness   q8_0 74 0.866   0.809    0.919         0.004       -0.011         0.020
+    soundness q4_k_m 74 0.874   0.817    0.924         0.011       -0.013         0.036
+
+## reading_facts_by_task
+
+ task        metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+ long fact_accuracy   fp16 37 0.721   0.577    0.851           NaN          NaN           NaN
+ long fact_accuracy   q8_0 37 0.715   0.572    0.846        -0.005       -0.016         0.000
+ long fact_accuracy q4_k_m 37 0.743   0.595    0.878         0.023       -0.027         0.077
+ long     soundness   fp16 37 0.778   0.703    0.850           NaN          NaN           NaN
+ long     soundness   q8_0 37 0.787   0.711    0.858         0.009       -0.022         0.040
+ long     soundness q4_k_m 37 0.801   0.728    0.869         0.023       -0.024         0.071
+short fact_accuracy   fp16 38 0.728   0.588    0.855           NaN          NaN           NaN
+short fact_accuracy   q8_0 38 0.728   0.592    0.855         0.000        0.000         0.000
+short fact_accuracy q4_k_m 38 0.728   0.588    0.860         0.000        0.000         0.000
+short     soundness   fp16 37 0.946   0.865    1.000           NaN          NaN           NaN
+short     soundness   q8_0 37 0.946   0.865    1.000         0.000        0.000         0.000
+short     soundness q4_k_m 37 0.946   0.865    1.000         0.000        0.000         0.000
+
+## reading_facts_by_behavior
+
+answer_behavior    metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+       answered soundness   fp16 60 0.921   0.878    0.958           NaN          NaN           NaN
+       answered soundness   q8_0 60 0.930   0.888    0.966         0.009        0.000         0.023
+       answered soundness q4_k_m 60 0.934   0.895    0.968         0.014       -0.011         0.039
+   hallucinated soundness   fp16 14 0.612   0.426    0.786           NaN          NaN           NaN
+   hallucinated soundness   q8_0 14 0.595   0.411    0.768        -0.017       -0.082         0.043
+   hallucinated soundness q4_k_m 14 0.613   0.429    0.786         0.001       -0.069         0.067
+
+## reading_claim_counts
+
+ quant  claims_total  claims_correct  claims_incorrect  claims_unsupported
+  fp16       195.000         161.000             0.000              34.000
+  q8_0       196.000         164.000             0.000              32.000
+q4_k_m       190.000         159.000             0.000              31.000
+
 # Code generation
 
 ## coding_overall
@@ -194,3 +239,27 @@ leetcode    solved q4_k_m 41 0.220   0.098    0.341        -0.024       -0.122  
 leetcode pass_rate   fp16 41 0.515   0.406    0.628           NaN          NaN           NaN
 leetcode pass_rate   q8_0 41 0.511   0.402    0.624        -0.003       -0.045         0.033
 leetcode pass_rate q4_k_m 41 0.458   0.344    0.574        -0.057       -0.147         0.028
+
+## coding_hard (separate hard-problem set)
+
+   metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+   solved   fp16 25 0.000   0.000    0.000           NaN          NaN           NaN
+   solved   q8_0 25 0.000   0.000    0.000         0.000        0.000         0.000
+   solved q4_k_m  2 0.000   0.000    0.000         0.000        0.000         0.000
+pass_rate   fp16 25 0.145   0.067    0.242           NaN          NaN           NaN
+pass_rate   q8_0 25 0.138   0.058    0.237        -0.007       -0.030         0.015
+pass_rate q4_k_m  2 0.430   0.000    0.860         0.000        0.000         0.000
+
+## latency_reading (seconds)
+
+ quant  load_seconds_mean  load_seconds_median  prompt_seconds_mean  prompt_seconds_median  output_seconds_mean  output_seconds_median  output_tokens_mean  output_tokens_median  output_tokens_per_second_mean  output_tokens_per_second_median  total_seconds_mean  total_seconds_median  capped_answers
+  fp16              9.784                9.528                0.328                  0.322                1.043                  0.741              66.973                48.000                         64.508                           64.410              11.157                10.955               0
+  q8_0              7.838                7.716                0.494                  0.486                0.745                  0.536              66.387                48.000                         89.059                           89.090               9.079                 8.934               0
+q4_k_m              6.707                6.643                0.537                  0.530                0.612                  0.512              63.973                54.000                        104.160                          104.350               7.857                 7.855               0
+
+## latency_coding (seconds)
+
+ quant  load_seconds_mean  load_seconds_median  prompt_seconds_mean  prompt_seconds_median  output_seconds_mean  output_seconds_median  output_tokens_mean  output_tokens_median  output_tokens_per_second_mean  output_tokens_per_second_median  total_seconds_mean  total_seconds_median  capped_answers
+  fp16             13.826               13.704                0.233                  0.221                2.038                  1.541             132.440               100.000                         65.035                           65.000              16.098                15.564               0
+  q8_0              9.960               11.594                0.307                  0.308                1.400                  1.090             126.947                98.000                         90.619                           90.590              11.669                12.771               0
+q4_k_m              9.457               10.727                0.320                  0.309                1.617                  0.902             170.973                97.000                        106.353                          106.800              11.396                11.818               1

@@ -1,0 +1,240 @@
+{
+  "judge_model": "llama3.3:70b-instruct-fp16",
+  "facts": {
+    "asmsrfnu-q2": [
+      "The mission of the Green Spaces Alliance is to protect green spaces.",
+      "The mission of the Green Spaces Alliance is to incorporate green spaces within the urban sprawl."
+    ],
+    "atnqkftn-q4": [
+      "The meta-analysis concluded that most well-designed studies failed to show any significant difference between homeopathy and placebo treatments."
+    ],
+    "aypeaatz-q1": [
+      "The 'first-mile/last-mile' refers to the portion of a commuter\u2019s trip between the start or end point and the main transportation service."
+    ],
+    "bhiwvquh-q1": [
+      "The main concern is whether increased participation leads to meaningful waste reduction.",
+      "The concern also includes whether benefits outweigh the potential downsides."
+    ],
+    "cgmrjawz-q1": [
+      "The study reported on the unprecedented levels of global obesity rates.",
+      "The study was released on October 15, 2023."
+    ],
+    "comeshlj-q4": [
+      "Lucas Hammond believes in integrating life and livelihood.",
+      "He shapes progress responsibly without eradicating greenery."
+    ],
+    "cpaoqlxb-q2": [
+      "Aanya Agrotech tailored its products to include organic pesticides.",
+      "The organic pesticides complemented age-old farming rituals."
+    ],
+    "csdnvyjp-q4": [
+      "The phenomenon associated with the Wyvern of Wisteria Woods is Fae lights."
+    ],
+    "cwmchbxt-q4": [
+      "Ghostly seaside tales provide a means to confront collective trauma.",
+      "They help process the collective trauma associated with the perils of seafaring life."
+    ],
+    "dckoubgh-q1": [
+      "The unveiling of Marisol Herrera's latest collection marked the beginning of the indigenous artistry renaissance.",
+      "The event occurred on September 5, 2023."
+    ],
+    "dknlpaft-q4": [
+      "The Vibe Board offers collaborative features.",
+      "The collaborative features enable real-time global classroom connections."
+    ],
+    "dvybwnwu-q4": [
+      "Jane Cooper's initiative conducts outreach to underrepresented groups.",
+      "The initiative offers various classes for different abilities."
+    ],
+    "ehoucabo-q2": [
+      "Dmitry OverShot Petrov follows a dietitian-approved meal plan.",
+      "The meal plan is rich in proteins, whole grains, and essential nutrients."
+    ],
+    "fkafhhec-q1": [
+      "The Summit for Sustainable Development convened on September 12, 2023."
+    ],
+    "fpkhmity-q5": [
+      "The role of blockchain technology is to ensure efficient tracking of government spending on sustainability projects.",
+      "The role of blockchain technology is to ensure transparency of government spending on sustainability projects."
+    ],
+    "gcyhuwdl-q3": [
+      "Amy Patterson installed a rain barrel.",
+      "Her garden thrived with minimal water usage."
+    ],
+    "getjqdwk-q1": [
+      "Max Novelton is the 'Sage of the Paperback'.",
+      "He recites book blurbs to lure crowds to book stalls."
+    ],
+    "gmuifhxd-q2": [
+      "Dr. Eric Sullivan started a collaboration to study and improve players' sleep patterns.",
+      "The collaboration is with the New Haven Falcons."
+    ],
+    "gxljgkdr-q2": [
+      "Sullivan McCarthy introduced 'ConversAItion'.",
+      "ConversAItion is a platform enhancing digital customer interactions."
+    ],
+    "htioygbo-q1": [
+      "Esports players exhibit levels of concentration.",
+      "Esports players exhibit tactical acumen.",
+      "Esports players exhibit stress management."
+    ],
+    "hvjevlnq-q2": [
+      "Sofia Rodriguez represents Latin-inspired dishes.",
+      "Aiden Murphy represents organic local produce.",
+      "Zahra Ali represents Middle Eastern and European fusion.",
+      "Lucas Chen represents traditional Asian cookery.",
+      "Emily Nguyen represents molecular gastronomy techniques."
+    ],
+    "hvjovffn-q1": [
+      "Mildred Clarke spearheaded the preservation project."
+    ],
+    "jnusjufe-q3": [
+      "Subway stations and tracks were flooded.",
+      "Underground transit services were closed."
+    ],
+    "jrgbiaep-q3": [
+      "They go above and beyond to ensure everyone has the same chances for success.",
+      "Nobody gets sidelined."
+    ],
+    "jtlwoxvl-q2": [
+      "Dr. Hannah Sterling led the TEAL project.",
+      "The TEAL project aimed to address the learning needs of adults through smart classrooms, e-learning platforms, and digital literacy modules."
+    ],
+    "kezfraej-q3": [
+      "Michael Grant is a person whose partner was diagnosed with bipolar disorder.",
+      "He acts as part of her support system."
+    ],
+    "khgngmcv-q5": [
+      "They cook with seasonal produce.",
+      "Their culinary practices are connected to the rhythm of the earth's cycles."
+    ],
+    "lvrnlcfe-q1": [
+      "FutureCare's vision for employee health is a workplace that nurtures holistic health.",
+      "The vision integrates medical technology and health strategies to maintain long-term wellness."
+    ],
+    "lxoawhds-q3": [
+      "The tourism inspired by Nessie allows the local economy to thrive."
+    ],
+    "lyakivfr-q2": [
+      "Daniel Park became enslaved by his health data.",
+      "He experienced unbearable stress if he missed workouts or step counts."
+    ],
+    "ndcfjvzq-q2": [
+      "The main objective of the 'Silver Fitness Circles' program is to introduce a variety of accessible fitness classes.",
+      "The fitness classes are designed specifically for older adults."
+    ],
+    "olkbaldk-q2": [
+      "The 'Canning 101' workshop took place in Asheville.",
+      "The 'Canning 101' workshop took place in North Carolina."
+    ],
+    "pkhwyapu-q2": [
+      "The concept promoted is sustainable fashion.",
+      "The owners are siblings Sarah and Daniel White."
+    ],
+    "pseiasij-q2": [
+      "They are used to assess competitor service quality."
+    ],
+    "pssdfmxm-q3": [
+      "Emma Carter has a congenital arm anomaly.",
+      "She set a new record time in the 100m freestyle."
+    ],
+    "pxzuctxj-q4": [
+      "The Shared Space program was activated on September 15, 2023.",
+      "It transforms parking lots into pop-up venues for community events."
+    ],
+    "qeqdqcsa-q3": [
+      "Higher interest rates increase Mia Chen's cost to borrow.",
+      "Higher interest rates lead Mia Chen to reassess or delay her business expansion plans."
+    ],
+    "qvibaxoz-q1": [
+      "Local businesses can benefit from advertising.",
+      "Local businesses can benefit from support."
+    ],
+    "rfnfzaem-q3": [
+      "The 'Fitness Fusion' classes integrate body-weight exercises, interval training, and elements of dance and martial arts.",
+      "The instructors of the 'Fitness Fusion' classes are Chris Thompson and Emily Taylor."
+    ],
+    "rguccurd-q2": [
+      "The initiative was titled Connection Forward 2029.",
+      "The budget was $30 billion in federal grants."
+    ],
+    "rrafnlyx-q4": [
+      "They highlighted the risk of parties diluting their individual identities."
+    ],
+    "rstkucfo-q5": [
+      "Thornton and Nguyen are seen as archetypes of digital myth-making.",
+      "They share stories that become active constructions of cultural consciousness."
+    ],
+    "sjzkqbmh-q4": [
+      "Lin Chen outsourced some components to local manufacturers.",
+      "This helped save the Christmas season release."
+    ],
+    "sttdhecn-q1": [
+      "The Halo Effect is a psychological phenomenon that can be triggered by endorsements from respected figures."
+    ],
+    "taerogjr-q3": [
+      "The launch date of the DeFi platform EtherFi is October 31, 2023."
+    ],
+    "ttahztke-q3": [
+      "Roland Jacobs was a musical maestro.",
+      "His tunes united the community.",
+      "His work shaped the neighborhood's unique cultural tapestry."
+    ],
+    "unkguzwq-q4": [
+      "Emily Chen established 'Echo's End.',"
+    ],
+    "upufmsyo-q1": [
+      "Small and midsize businesses have experienced a surge in inventive solutions for same-day delivery services since September 1, 2023."
+    ],
+    "vdxjqhgi-q2": [
+      "The composting program reduced cafeteria waste by an estimated 30%."
+    ],
+    "vnndwyjj-q1": [
+      "The Calgary Central Library is scheduled to open in the spring of 2025."
+    ],
+    "vruqgwux-q3": [
+      "Drones are used to monitor plant health.",
+      "Sensors are used to monitor plant health.",
+      "Drones and sensors are used to optimize watering schedules."
+    ],
+    "vxamhreq-q2": [
+      "Heritage sites risk losing structures due to urbanization and technological advancement.",
+      "Heritage sites risk losing the stories and traditions they embody due to urbanization and technological advancement."
+    ],
+    "vykkmcef-q3": [
+      "GlobalNet Services has adopted multi-path routing.",
+      "The adoption of multi-path routing has reduced their downtime by 30%."
+    ],
+    "woqijyan-q2": [
+      "Ray Banerjee shifted focus to intensify in-store experiences.",
+      "He nurtured local clientele.",
+      "He rethought his business's dependency on online operations."
+    ],
+    "wtcqjgee-q5": [
+      "The exchange program is called Global Education Practice Exchange (GEPE)."
+    ],
+    "xwmzvgjg-q4": [
+      "Linda Chu observed an uptick in qualified applicants."
+    ],
+    "xxzgzycf-q1": [
+      "The cause of the New York subway disruption was a major signal malfunction.",
+      "The signal malfunction was due to outdated equipment."
+    ],
+    "yahoziht-q2": [
+      "The superstition of 'fan death' impacts daily habits in South Korea."
+    ],
+    "ypftdmpm-q5": [
+      "The local biotech industry has created over 1,200 jobs.",
+      "The local biotech industry has attracted venture capital and federal grants.",
+      "The local biotech industry indicates economic growth."
+    ],
+    "zdvripxm-q2": [
+      "GreenWheels offers a subscription-based platform for EV access.",
+      "The platform is likened to Netflix for electric cars."
+    ],
+    "ztnnktda-q5": [
+      "Councilor Ben Kim started a bi-weekly Twitter Q&A session.",
+      "The Twitter Q&A session is to converse directly with residents."
+    ]
+  }
+}
