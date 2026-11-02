@@ -1,0 +1,196 @@
+# Reading comprehension
+
+## Answer behavior (counts)
+
+answer_behavior  answered  hallucinated  wrong_refusal
+quant                                                 
+fp16                   60            14              1
+q8_0                   60            14              1
+q4_k_m                 60            14              1
+
+## reading_overall
+
+          metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+     correctness   fp16 75 0.713   0.624    0.800           NaN          NaN           NaN
+     correctness   q8_0 75 0.701   0.615    0.787        -0.012       -0.024        -0.003
+     correctness q4_k_m 75 0.721   0.635    0.805         0.008       -0.013         0.035
+        token_f1   fp16 75 0.335   0.270    0.402           NaN          NaN           NaN
+        token_f1   q8_0 75 0.335   0.271    0.405         0.001       -0.009         0.013
+        token_f1 q4_k_m 75 0.351   0.282    0.422         0.016       -0.001         0.037
+    token_recall   fp16 75 0.638   0.551    0.722           NaN          NaN           NaN
+    token_recall   q8_0 75 0.630   0.543    0.714        -0.008       -0.018        -0.001
+    token_recall q4_k_m 75 0.635   0.553    0.717        -0.003       -0.016         0.010
+    faithfulness   fp16 60 0.682   0.590    0.771           NaN          NaN           NaN
+    faithfulness   q8_0 60 0.673   0.580    0.762        -0.009       -0.053         0.021
+    faithfulness q4_k_m 60 0.678   0.584    0.766        -0.004       -0.059         0.044
+    groundedness   fp16 60 0.972   0.957    0.985           NaN          NaN           NaN
+    groundedness   q8_0 60 0.968   0.953    0.982        -0.003       -0.012         0.003
+    groundedness q4_k_m 60 0.968   0.952    0.982        -0.003       -0.018         0.012
+answer_relevancy   fp16 60 0.947   0.901    0.981           NaN          NaN           NaN
+answer_relevancy   q8_0 60 0.948   0.903    0.982         0.001        0.000         0.004
+answer_relevancy q4_k_m 60 0.944   0.912    0.972        -0.002       -0.028         0.026
+
+## reading_by_task
+
+ task           metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+ long      correctness   fp16 37 0.705   0.565    0.835           NaN          NaN           NaN
+ long      correctness   q8_0 37 0.684   0.551    0.805        -0.022       -0.043        -0.005
+ long      correctness q4_k_m 37 0.703   0.562    0.827        -0.003       -0.022         0.016
+ long         token_f1   fp16 37 0.184   0.140    0.230           NaN          NaN           NaN
+ long         token_f1   q8_0 37 0.185   0.142    0.228         0.000       -0.003         0.004
+ long         token_f1 q4_k_m 37 0.196   0.147    0.247         0.012        0.001         0.024
+ long     token_recall   fp16 37 0.634   0.509    0.750           NaN          NaN           NaN
+ long     token_recall   q8_0 37 0.626   0.498    0.741        -0.007       -0.018         0.000
+ long     token_recall q4_k_m 37 0.635   0.510    0.752         0.002       -0.014         0.020
+ long     faithfulness   fp16 28 0.554   0.427    0.669           NaN          NaN           NaN
+ long     faithfulness   q8_0 28 0.569   0.449    0.685         0.015       -0.014         0.054
+ long     faithfulness q4_k_m 28 0.599   0.479    0.719         0.045       -0.017         0.107
+ long     groundedness   fp16 28 0.939   0.918    0.961           NaN          NaN           NaN
+ long     groundedness   q8_0 28 0.932   0.907    0.957        -0.007       -0.025         0.007
+ long     groundedness q4_k_m 28 0.932   0.907    0.957        -0.007       -0.039         0.025
+ long answer_relevancy   fp16 28 0.945   0.897    0.983           NaN          NaN           NaN
+ long answer_relevancy   q8_0 28 0.948   0.903    0.984         0.003        0.000         0.009
+ long answer_relevancy q4_k_m 28 0.928   0.895    0.960        -0.017       -0.055         0.026
+short      correctness   fp16 38 0.721   0.600    0.832           NaN          NaN           NaN
+short      correctness   q8_0 38 0.718   0.597    0.829        -0.003       -0.008         0.000
+short      correctness q4_k_m 38 0.739   0.618    0.845         0.018       -0.016         0.068
+short         token_f1   fp16 38 0.481   0.378    0.583           NaN          NaN           NaN
+short         token_f1   q8_0 38 0.482   0.378    0.586         0.001       -0.017         0.023
+short         token_f1 q4_k_m 38 0.501   0.392    0.609         0.020       -0.011         0.060
+short     token_recall   fp16 38 0.643   0.522    0.754           NaN          NaN           NaN
+short     token_recall   q8_0 38 0.633   0.513    0.747        -0.009       -0.025         0.000
+short     token_recall q4_k_m 38 0.635   0.512    0.750        -0.007       -0.027         0.008
+short     faithfulness   fp16 32 0.794   0.669    0.906           NaN          NaN           NaN
+short     faithfulness   q8_0 32 0.763   0.625    0.885        -0.031       -0.094         0.000
+short     faithfulness q4_k_m 32 0.747   0.609    0.870        -0.047       -0.130         0.016
+short     groundedness   fp16 32 1.000   1.000    1.000           NaN          NaN           NaN
+short     groundedness   q8_0 32 1.000   1.000    1.000         0.000        0.000         0.000
+short     groundedness q4_k_m 32 1.000   1.000    1.000         0.000        0.000         0.000
+short answer_relevancy   fp16 32 0.948   0.875    1.000           NaN          NaN           NaN
+short answer_relevancy   q8_0 32 0.948   0.875    1.000         0.000        0.000         0.000
+short answer_relevancy q4_k_m 32 0.958   0.906    1.000         0.010       -0.021         0.042
+
+## reading_by_answerable
+
+  answerable      metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+  answerable correctness   fp16 61 0.877   0.823    0.925           NaN          NaN           NaN
+  answerable correctness   q8_0 61 0.862   0.807    0.910        -0.015       -0.028        -0.003
+  answerable correctness q4_k_m 61 0.887   0.836    0.931         0.010       -0.016         0.044
+unanswerable correctness   fp16 14 0.000   0.000    0.000           NaN          NaN           NaN
+unanswerable correctness   q8_0 14 0.000   0.000    0.000         0.000        0.000         0.000
+unanswerable correctness q4_k_m 14 0.000   0.000    0.000         0.000        0.000         0.000
+
+## reading_by_answerable_task
+
+  answerable  task      metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+  answerable  long correctness   fp16 28 0.932   0.889    0.968           NaN          NaN           NaN
+  answerable  long correctness   q8_0 28 0.904   0.861    0.943        -0.029       -0.057        -0.007
+  answerable  long correctness q4_k_m 28 0.929   0.886    0.964        -0.004       -0.029         0.021
+  answerable short correctness   fp16 33 0.830   0.739    0.909           NaN          NaN           NaN
+  answerable short correctness   q8_0 33 0.827   0.733    0.906        -0.003       -0.009         0.000
+  answerable short correctness q4_k_m 33 0.852   0.764    0.921         0.021       -0.021         0.079
+unanswerable  long correctness   fp16  9 0.000   0.000    0.000           NaN          NaN           NaN
+unanswerable  long correctness   q8_0  9 0.000   0.000    0.000         0.000        0.000         0.000
+unanswerable  long correctness q4_k_m  9 0.000   0.000    0.000         0.000        0.000         0.000
+unanswerable short correctness   fp16  5 0.000   0.000    0.000           NaN          NaN           NaN
+unanswerable short correctness   q8_0  5 0.000   0.000    0.000         0.000        0.000         0.000
+unanswerable short correctness q4_k_m  5 0.000   0.000    0.000         0.000        0.000         0.000
+
+## reading_by_topic
+
+                 document_topic      metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+               Company Policies correctness   fp16  2 0.850   0.800    0.900           NaN          NaN           NaN
+               Company Policies correctness   q8_0  2 0.850   0.800    0.900         0.000        0.000         0.000
+               Company Policies correctness q4_k_m  2 0.850   0.800    0.900         0.000        0.000         0.000
+             Cybersecurity News correctness   fp16  1 0.000     NaN      NaN           NaN          NaN           NaN
+             Cybersecurity News correctness   q8_0  1 0.000     NaN      NaN         0.000          NaN           NaN
+             Cybersecurity News correctness q4_k_m  1 0.000     NaN      NaN         0.000          NaN           NaN
+                Incident Report correctness   fp16  5 0.920   0.840    1.000           NaN          NaN           NaN
+                Incident Report correctness   q8_0  5 0.920   0.840    1.000         0.000        0.000         0.000
+                Incident Report correctness q4_k_m  5 0.920   0.840    1.000         0.000        0.000         0.000
+         Local Arts and Culture correctness   fp16  4 0.675   0.225    0.950           NaN          NaN           NaN
+         Local Arts and Culture correctness   q8_0  4 0.650   0.200    0.950        -0.025       -0.075         0.000
+         Local Arts and Culture correctness q4_k_m  4 0.600   0.200    0.900        -0.075       -0.225         0.000
+       Local Economy and Market correctness   fp16  7 0.414   0.143    0.686           NaN          NaN           NaN
+       Local Economy and Market correctness   q8_0  7 0.414   0.143    0.700         0.000        0.000         0.000
+       Local Economy and Market correctness q4_k_m  7 0.557   0.229    0.857         0.143        0.000         0.371
+        Local Education Systems correctness   fp16  4 1.000   1.000    1.000           NaN          NaN           NaN
+        Local Education Systems correctness   q8_0  4 0.950   0.850    1.000        -0.050       -0.150         0.000
+        Local Education Systems correctness q4_k_m  4 1.000   1.000    1.000         0.000        0.000         0.000
+     Local Environmental Issues correctness   fp16  2 0.950   0.900    1.000           NaN          NaN           NaN
+     Local Environmental Issues correctness   q8_0  2 0.950   0.900    1.000         0.000        0.000         0.000
+     Local Environmental Issues correctness q4_k_m  2 1.000   1.000    1.000         0.050        0.000         0.100
+      Local Health and Wellness correctness   fp16  5 0.840   0.720    0.960           NaN          NaN           NaN
+      Local Health and Wellness correctness   q8_0  5 0.840   0.720    0.960         0.000        0.000         0.000
+      Local Health and Wellness correctness q4_k_m  5 0.800   0.680    0.920        -0.040       -0.120         0.000
+                     Local News correctness   fp16  6 0.967   0.900    1.000           NaN          NaN           NaN
+                     Local News correctness   q8_0  6 0.967   0.900    1.000         0.000        0.000         0.000
+                     Local News correctness q4_k_m  6 0.967   0.900    1.000         0.000        0.000         0.000
+  Local Politics and Governance correctness   fp16  6 0.417   0.100    0.767           NaN          NaN           NaN
+  Local Politics and Governance correctness   q8_0  6 0.417   0.100    0.767         0.000        0.000         0.000
+  Local Politics and Governance correctness q4_k_m  6 0.417   0.100    0.767         0.000        0.000         0.000
+    Local Sports and Activities correctness   fp16  8 0.775   0.537    0.950           NaN          NaN           NaN
+    Local Sports and Activities correctness   q8_0  8 0.750   0.512    0.925        -0.025       -0.075         0.000
+    Local Sports and Activities correctness q4_k_m  8 0.775   0.525    0.950         0.000       -0.075         0.075
+Local Technology and Innovation correctness   fp16  3 0.667   0.000    1.000           NaN          NaN           NaN
+Local Technology and Innovation correctness   q8_0  3 0.667   0.000    1.000         0.000        0.000         0.000
+Local Technology and Innovation correctness q4_k_m  3 0.667   0.000    1.000         0.000        0.000         0.000
+           Neighborhood Stories correctness   fp16  6 0.767   0.433    0.967           NaN          NaN           NaN
+           Neighborhood Stories correctness   q8_0  6 0.767   0.433    0.967         0.000        0.000         0.000
+           Neighborhood Stories correctness q4_k_m  6 0.767   0.433    0.967         0.000        0.000         0.000
+                   News Stories correctness   fp16  5 0.360   0.000    0.760           NaN          NaN           NaN
+                   News Stories correctness   q8_0  5 0.360   0.000    0.760         0.000        0.000         0.000
+                   News Stories correctness q4_k_m  5 0.360   0.000    0.760         0.000        0.000         0.000
+   Regional Cuisine and Recipes correctness   fp16  4 0.750   0.250    1.000           NaN          NaN           NaN
+   Regional Cuisine and Recipes correctness   q8_0  4 0.700   0.250    1.000        -0.050       -0.150         0.000
+   Regional Cuisine and Recipes correctness q4_k_m  4 0.750   0.250    1.000         0.000        0.000         0.000
+    Regional Folklore and Myths correctness   fp16  5 0.720   0.320    1.000           NaN          NaN           NaN
+    Regional Folklore and Myths correctness   q8_0  5 0.680   0.320    0.960        -0.040       -0.120         0.000
+    Regional Folklore and Myths correctness q4_k_m  5 0.720   0.320    1.000         0.000        0.000         0.000
+   Small and Medium Enterprises correctness   fp16  2 1.000   1.000    1.000           NaN          NaN           NaN
+   Small and Medium Enterprises correctness   q8_0  2 1.000   1.000    1.000         0.000        0.000         0.000
+   Small and Medium Enterprises correctness q4_k_m  2 1.000   1.000    1.000         0.000        0.000         0.000
+
+# Code generation
+
+## coding_overall
+
+   metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+   solved   fp16 75 0.280   0.187    0.387           NaN          NaN           NaN
+   solved   q8_0 75 0.267   0.173    0.373        -0.013       -0.054         0.027
+   solved q4_k_m 75 0.307   0.200    0.413         0.027       -0.040         0.107
+pass_rate   fp16 75 0.489   0.400    0.580           NaN          NaN           NaN
+pass_rate   q8_0 75 0.473   0.382    0.563        -0.016       -0.065         0.030
+pass_rate q4_k_m 75 0.495   0.401    0.591         0.007       -0.070         0.087
+
+## coding_by_difficulty
+
+difficulty    metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+      easy    solved   fp16 56 0.375   0.250    0.500           NaN          NaN           NaN
+      easy    solved   q8_0 56 0.357   0.232    0.482        -0.018       -0.089         0.036
+      easy    solved q4_k_m 56 0.393   0.268    0.518         0.018       -0.071         0.107
+      easy pass_rate   fp16 56 0.569   0.457    0.679           NaN          NaN           NaN
+      easy pass_rate   q8_0 56 0.549   0.440    0.659        -0.020       -0.082         0.039
+      easy pass_rate q4_k_m 56 0.557   0.442    0.670        -0.012       -0.102         0.080
+    medium    solved   fp16 19 0.000   0.000    0.000           NaN          NaN           NaN
+    medium    solved   q8_0 19 0.000   0.000    0.000         0.000        0.000         0.000
+    medium    solved q4_k_m 19 0.053   0.000    0.158         0.053        0.000         0.158
+    medium pass_rate   fp16 19 0.252   0.166    0.350           NaN          NaN           NaN
+    medium pass_rate   q8_0 19 0.250   0.162    0.351        -0.002       -0.050         0.043
+    medium pass_rate q4_k_m 19 0.314   0.184    0.456         0.062       -0.064         0.214
+
+## coding_by_platform
+
+platform    metric  quant  n  mean  ci_low  ci_high  diff_vs_fp16  diff_ci_low  diff_ci_high
+ atcoder    solved   fp16 34 0.324   0.176    0.471           NaN          NaN           NaN
+ atcoder    solved   q8_0 34 0.324   0.176    0.500         0.000       -0.088         0.088
+ atcoder    solved q4_k_m 34 0.412   0.265    0.588         0.088       -0.029         0.206
+ atcoder pass_rate   fp16 34 0.457   0.314    0.605           NaN          NaN           NaN
+ atcoder pass_rate   q8_0 34 0.427   0.280    0.577        -0.031       -0.124         0.060
+ atcoder pass_rate q4_k_m 34 0.541   0.385    0.693         0.084       -0.037         0.221
+leetcode    solved   fp16 41 0.244   0.122    0.390           NaN          NaN           NaN
+leetcode    solved   q8_0 41 0.220   0.098    0.341        -0.024       -0.073         0.000
+leetcode    solved q4_k_m 41 0.220   0.098    0.341        -0.024       -0.122         0.049
+leetcode pass_rate   fp16 41 0.515   0.406    0.628           NaN          NaN           NaN
+leetcode pass_rate   q8_0 41 0.511   0.402    0.624        -0.003       -0.045         0.033
+leetcode pass_rate q4_k_m 41 0.458   0.344    0.574        -0.057       -0.147         0.028

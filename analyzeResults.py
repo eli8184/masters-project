@@ -1,0 +1,114 @@
+import sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+# Summarizes the benchmark CSVs in results/: scores by question type, with 95% bootstrap
+# confidence intervals, and each quantization's paired difference from fp16.
+# Usage: python analyzeResults.py [results_dir]   (writes <results_dir>/analysis/)
+
+RESULTS_DIR = Path(sys.argv[1] if len(sys.argv) > 1 else "results").resolve()
+OUT_DIR = RESULTS_DIR / "analysis"
+QUANT_ORDER = ["fp16", "q8_0", "q4_k_m"]
+BASELINE = "fp16"
+BOOTSTRAP_SAMPLES = 10_000
+BOOTSTRAP_SEED = 0
+
+READING_METRICS = ["correctness", "token_f1", "token_recall", "faithfulness", "groundedness", "answer_relevancy"]
+CODING_METRICS = ["solved", "pass_rate"]
+
+
+def quant_of(path: Path) -> str:
+    return path.stem.split("instruct_")[1]
+
+
+def load(pattern: str) -> pd.DataFrame:
+    frames = []
+    for path in sorted(RESULTS_DIR.glob(pattern)):
+        frame = pd.read_csv(path, keep_default_na=False)
+        frame["quant"] = quant_of(path)
+        frames.append(frame)
+    if not frames:
+        return pd.DataFrame()
+    data = pd.concat(frames, ignore_index=True)
+    data["quant"] = pd.Categorical(data["quant"], [q for q in QUANT_ORDER if q in set(data["quant"])], ordered=True)
+    return data
+
+
+def bootstrap_ci(values: np.ndarray, rng) -> tuple[float, float]:
+    # Percentile bootstrap over items: how much the mean depends on which items were sampled
+    if len(values) < 2:
+        return np.nan, np.nan
+    means = rng.choice(values, size=(BOOTSTRAP_SAMPLES, len(values)), replace=True).mean(axis=1)
+    return tuple(np.percentile(means, [2.5, 97.5]))
+
+
+def summarize(data: pd.DataFrame, metrics: list[str], group_cols: list[str], key: str) -> pd.DataFrame:
+    # Mean, 95% CI and n per quantization (and group), plus the paired difference from fp16 on the
+    # same items. Blank scores (e.g. faithfulness of a refusal) are left out of that metric.
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    rows = []
+    groups = data.groupby(group_cols, observed=True) if group_cols else [((), data)]
+    for group_key, group in groups:
+        group_key = group_key if isinstance(group_key, tuple) else (group_key,)
+        for metric in metrics:
+            values = pd.to_numeric(group[metric], errors="coerce")
+            by_quant = {q: values[group["quant"] == q].set_axis(group.loc[group["quant"] == q, key]).dropna()
+                        for q in group["quant"].cat.categories}
+            for quant, scores in by_quant.items():
+                if scores.empty:
+                    continue
+                low, high = bootstrap_ci(scores.to_numpy(), rng)
+                row = dict(zip(group_cols, group_key))
+                row.update(metric=metric, quant=quant, n=len(scores), mean=scores.mean(), ci_low=low, ci_high=high)
+                if quant != BASELINE and BASELINE in by_quant:
+                    paired = pd.concat([scores, by_quant[BASELINE]], axis=1, join="inner").dropna()
+                    diff = (paired.iloc[:, 0] - paired.iloc[:, 1]).to_numpy()
+                    d_low, d_high = bootstrap_ci(diff, rng)
+                    row.update(diff_vs_fp16=diff.mean() if len(diff) else np.nan, diff_ci_low=d_low, diff_ci_high=d_high)
+                rows.append(row)
+    return pd.DataFrame(rows)
+
+
+def fmt(frame: pd.DataFrame) -> str:
+    return frame.to_string(index=False, float_format=lambda v: f"{v:.3f}")
+
+
+if __name__ == "__main__":
+    OUT_DIR.mkdir(exist_ok=True)
+    report = []
+
+    reading = load("readcomp_scores_*.csv")
+    if not reading.empty:
+        reading["answerable"] = reading["answerable"].astype(str).map({"True": "answerable", "False": "unanswerable"})
+        tables = {
+            "reading_overall": summarize(reading, READING_METRICS, [], "question_id"),
+            "reading_by_task": summarize(reading, READING_METRICS, ["task"], "question_id"),
+            "reading_by_answerable": summarize(reading, ["correctness"], ["answerable"], "question_id"),
+            "reading_by_answerable_task": summarize(reading, ["correctness"], ["answerable", "task"], "question_id"),
+            "reading_by_topic": summarize(reading, ["correctness"], ["document_topic"], "question_id"),
+        }
+        behavior = pd.crosstab(reading["quant"], reading["answer_behavior"])
+        behavior.to_csv(OUT_DIR / "reading_answer_behavior.csv")
+        report += ["# Reading comprehension", "", "## Answer behavior (counts)", "", behavior.to_string(), ""]
+        for name, table in tables.items():
+            table.to_csv(OUT_DIR / f"{name}.csv", index=False)
+            report += [f"## {name}", "", fmt(table), ""]
+
+    coding = load("codegen_*.csv")
+    if not coding.empty:
+        coding["solved"] = (coding["all_passed"].astype(str) == "True").astype(float)
+        coding["pass_rate"] = pd.to_numeric(coding["pass_rate"]) / 100
+        tables = {
+            "coding_overall": summarize(coding, CODING_METRICS, [], "question_id"),
+            "coding_by_difficulty": summarize(coding, CODING_METRICS, ["difficulty"], "question_id"),
+            "coding_by_platform": summarize(coding, CODING_METRICS, ["platform"], "question_id"),
+        }
+        report += ["# Code generation", ""]
+        for name, table in tables.items():
+            table.to_csv(OUT_DIR / f"{name}.csv", index=False)
+            report += [f"## {name}", "", fmt(table), ""]
+
+    (OUT_DIR / "summary.txt").write_text("\n".join(report), encoding="utf-8")
+    print("\n".join(report))
+    print(f"Tables written to: {OUT_DIR}")

@@ -1,0 +1,52 @@
+document_topic,metric,quant,n,mean,ci_low,ci_high,diff_vs_fp16,diff_ci_low,diff_ci_high
+Company Policies,correctness,fp16,2,0.8500000000000001,0.8,0.9,,,
+Company Policies,correctness,q8_0,2,0.8500000000000001,0.8,0.9,0.0,0.0,0.0
+Company Policies,correctness,q4_k_m,2,0.8500000000000001,0.8,0.9,0.0,0.0,0.0
+Cybersecurity News,correctness,fp16,1,0.0,,,,,
+Cybersecurity News,correctness,q8_0,1,0.0,,,0.0,,
+Cybersecurity News,correctness,q4_k_m,1,0.0,,,0.0,,
+Incident Report,correctness,fp16,5,0.9199999999999999,0.8400000000000001,1.0,,,
+Incident Report,correctness,q8_0,5,0.9199999999999999,0.8400000000000001,1.0,0.0,0.0,0.0
+Incident Report,correctness,q4_k_m,5,0.9199999999999999,0.8400000000000001,1.0,0.0,0.0,0.0
+Local Arts and Culture,correctness,fp16,4,0.675,0.225,0.95,,,
+Local Arts and Culture,correctness,q8_0,4,0.65,0.2,0.95,-0.024999999999999994,-0.07499999999999998,0.0
+Local Arts and Culture,correctness,q4_k_m,4,0.6,0.2,0.9,-0.07500000000000001,-0.22500000000000003,0.0
+Local Economy and Market,correctness,fp16,7,0.4142857142857143,0.14285714285714285,0.6857142857142858,,,
+Local Economy and Market,correctness,q8_0,7,0.4142857142857143,0.14285714285714285,0.7,0.0,0.0,0.0
+Local Economy and Market,correctness,q4_k_m,7,0.5571428571428572,0.2285714285714286,0.8571428571428571,0.14285714285714285,0.0,0.37142857142857144
+Local Education Systems,correctness,fp16,4,1.0,1.0,1.0,,,
+Local Education Systems,correctness,q8_0,4,0.95,0.8500000000000001,1.0,-0.04999999999999999,-0.14999999999999997,0.0
+Local Education Systems,correctness,q4_k_m,4,1.0,1.0,1.0,0.0,0.0,0.0
+Local Environmental Issues,correctness,fp16,2,0.95,0.9,1.0,,,
+Local Environmental Issues,correctness,q8_0,2,0.95,0.9,1.0,0.0,0.0,0.0
+Local Environmental Issues,correctness,q4_k_m,2,1.0,1.0,1.0,0.04999999999999999,0.0,0.09999999999999998
+Local Health and Wellness,correctness,fp16,5,0.8400000000000001,0.72,0.96,,,
+Local Health and Wellness,correctness,q8_0,5,0.8400000000000001,0.72,0.96,0.0,0.0,0.0
+Local Health and Wellness,correctness,q4_k_m,5,0.8,0.68,0.9199999999999999,-0.039999999999999994,-0.11999999999999997,0.0
+Local News,correctness,fp16,6,0.9666666666666667,0.8999999999999999,1.0,,,
+Local News,correctness,q8_0,6,0.9666666666666667,0.8999999999999999,1.0,0.0,0.0,0.0
+Local News,correctness,q4_k_m,6,0.9666666666666667,0.8999999999999999,1.0,0.0,0.0,0.0
+Local Politics and Governance,correctness,fp16,6,0.4166666666666667,0.09999999999999999,0.7666666666666667,,,
+Local Politics and Governance,correctness,q8_0,6,0.4166666666666667,0.09999999999999999,0.7666666666666667,0.0,0.0,0.0
+Local Politics and Governance,correctness,q4_k_m,6,0.4166666666666667,0.09999999999999999,0.7666666666666667,0.0,0.0,0.0
+Local Sports and Activities,correctness,fp16,8,0.775,0.5375,0.95,,,
+Local Sports and Activities,correctness,q8_0,8,0.75,0.5125,0.925,-0.024999999999999994,-0.07499999999999998,0.0
+Local Sports and Activities,correctness,q4_k_m,8,0.775,0.525,0.95,0.0,-0.07499999999999998,0.07499999999999998
+Local Technology and Innovation,correctness,fp16,3,0.6666666666666666,0.0,1.0,,,
+Local Technology and Innovation,correctness,q8_0,3,0.6666666666666666,0.0,1.0,0.0,0.0,0.0
+Local Technology and Innovation,correctness,q4_k_m,3,0.6666666666666666,0.0,1.0,0.0,0.0,0.0
+Neighborhood Stories,correctness,fp16,6,0.7666666666666666,0.43333333333333335,0.9666666666666667,,,
+Neighborhood Stories,correctness,q8_0,6,0.7666666666666666,0.43333333333333335,0.9666666666666667,0.0,0.0,0.0
+Neighborhood Stories,correctness,q4_k_m,6,0.7666666666666666,0.43333333333333335,0.9666666666666667,0.0,0.0,0.0
+News Stories,correctness,fp16,5,0.36,0.0,0.76,,,
+News Stories,correctness,q8_0,5,0.36,0.0,0.76,0.0,0.0,0.0
+News Stories,correctness,q4_k_m,5,0.36,0.0,0.76,0.0,0.0,0.0
+Regional Cuisine and Recipes,correctness,fp16,4,0.75,0.25,1.0,,,
+Regional Cuisine and Recipes,correctness,q8_0,4,0.7,0.25,1.0,-0.04999999999999999,-0.14999999999999997,0.0
+Regional Cuisine and Recipes,correctness,q4_k_m,4,0.75,0.25,1.0,0.0,0.0,0.0
+Regional Folklore and Myths,correctness,fp16,5,0.72,0.32,1.0,,,
+Regional Folklore and Myths,correctness,q8_0,5,0.68,0.32,0.96,-0.039999999999999994,-0.11999999999999997,0.0
+Regional Folklore and Myths,correctness,q4_k_m,5,0.72,0.32,1.0,0.0,0.0,0.0
+Small and Medium Enterprises,correctness,fp16,2,1.0,1.0,1.0,,,
+Small and Medium Enterprises,correctness,q8_0,2,1.0,1.0,1.0,0.0,0.0,0.0
+Small and Medium Enterprises,correctness,q4_k_m,2,1.0,1.0,1.0,0.0,0.0,0.0
