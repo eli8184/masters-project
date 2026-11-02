@@ -12,6 +12,7 @@
 # (first run only), and runs ollamaTestScript.py against them.
 # Submit from the repo folder:  sbatch run_benchmark.sbatch
 # Extra arguments are passed to the script, e.g.:  sbatch run_benchmark.sbatch llama3.1:8b-instruct-q8_0
+# Separate hard-problem set:  CODEGEN_SET=hard sbatch run_benchmark.sbatch
 # The script resumes from its results CSVs. 10 minutes before the time limit the job stops and
 # resubmits itself (up to MAX_ATTEMPTS jobs in total), so a long run finishes on its own.
 

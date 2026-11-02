@@ -95,7 +95,7 @@ if __name__ == "__main__":
             table.to_csv(OUT_DIR / f"{name}.csv", index=False)
             report += [f"## {name}", "", fmt(table), ""]
 
-    coding = load("codegen_*.csv")
+    coding = load("codegen_llama*.csv")
     if not coding.empty:
         coding["solved"] = (coding["all_passed"].astype(str) == "True").astype(float)
         coding["pass_rate"] = pd.to_numeric(coding["pass_rate"]) / 100
@@ -108,6 +108,14 @@ if __name__ == "__main__":
         for name, table in tables.items():
             table.to_csv(OUT_DIR / f"{name}.csv", index=False)
             report += [f"## {name}", "", fmt(table), ""]
+
+    hard = load("codegen_hard_*.csv")
+    if not hard.empty:
+        hard["solved"] = (hard["all_passed"].astype(str) == "True").astype(float)
+        hard["pass_rate"] = pd.to_numeric(hard["pass_rate"]) / 100
+        table = summarize(hard, CODING_METRICS, [], "question_id")
+        table.to_csv(OUT_DIR / "coding_hard.csv", index=False)
+        report += ["## coding_hard (separate hard-problem set)", "", fmt(table), ""]
 
     (OUT_DIR / "summary.txt").write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report))

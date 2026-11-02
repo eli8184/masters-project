@@ -2,6 +2,7 @@ import ast
 import base64
 import csv
 import json
+import os
 import pickle
 import random
 import subprocess
@@ -24,6 +25,19 @@ EASY_FRACTION = 0.75
 SELECTION_SEED = 42
 # The frozen problem list (part of the benchmark dataset deliverable)
 SELECTION_FILE = Path("benchmark/codegen_problems.json").resolve()
+# Results file prefix, so the hard set below never mixes with the main set
+RESULTS_PREFIX = "codegen_"
+
+# CODEGEN_SET=hard runs a separate set of hard problems instead, reported on its own to show how
+# the 8B model does on them (the main set leaves them out, see above).
+PROBLEM_SET = os.environ.get("CODEGEN_SET", "main")
+if PROBLEM_SET == "hard":
+    NUM_PROBLEMS = 25
+    EASY_FRACTION = None
+    SELECTION_FILE = Path("benchmark/codegen_problems_hard.json").resolve()
+    RESULTS_PREFIX = "codegen_hard_"
+elif PROBLEM_SET != "main":
+    sys.exit(f"Unknown CODEGEN_SET {PROBLEM_SET!r}: use main or hard")
 
 
 def select_problems(dataset) -> list[dict]:
@@ -36,6 +50,9 @@ def select_problems(dataset) -> list[dict]:
         "easy_fraction": EASY_FRACTION,
         "seed": SELECTION_SEED,
     }
+    if PROBLEM_SET == "hard":
+        config = {**config, "difficulty": "hard"}
+        del config["easy_fraction"]
 
     # Reuse the saved selection so every model is evaluated on exactly the same problems
     if SELECTION_FILE.exists():
@@ -52,9 +69,12 @@ def select_problems(dataset) -> list[dict]:
     easy = [p for p in candidates if p["difficulty"] == "easy"]
     medium = [p for p in candidates if p["difficulty"] == "medium"]
 
-    num_easy = round(NUM_PROBLEMS * EASY_FRACTION)
     rng = random.Random(SELECTION_SEED)
-    selected = rng.sample(easy, num_easy) + rng.sample(medium, NUM_PROBLEMS - num_easy)
+    if PROBLEM_SET == "hard":
+        selected = rng.sample([p for p in candidates if p["difficulty"] == "hard"], NUM_PROBLEMS)
+    else:
+        num_easy = round(NUM_PROBLEMS * EASY_FRACTION)
+        selected = rng.sample(easy, num_easy) + rng.sample(medium, NUM_PROBLEMS - num_easy)
 
     SELECTION_FILE.parent.mkdir(exist_ok=True)
     SELECTION_FILE.write_text(
@@ -360,7 +380,7 @@ RESULTS_DIR.mkdir(exist_ok=True)
 for model_name in models_to_run:
     # One CSV per model, so running a single model never overwrites another model's results.
     # Rows are written after every problem so a crash mid-run keeps everything finished so far.
-    results_csv = RESULTS_DIR / f"codegen_{safe_name(model_name)}.csv"
+    results_csv = RESULTS_DIR / f"{RESULTS_PREFIX}{safe_name(model_name)}.csv"
     finished = load_finished(results_csv)
     done = {row["question_id"] for row in finished}
     with open(results_csv, "w", newline="", encoding="utf-8") as csv_file:
@@ -369,7 +389,7 @@ for model_name in models_to_run:
         writer.writerows(finished)
         csv_file.flush()
         print(f"=== Model: {model_name} ({len(done)}/{len(problems_to_test)} already tested) ===")
-        model_dir = SANDBOX_BASE_DIR / safe_name(model_name)
+        model_dir = SANDBOX_BASE_DIR / PROBLEM_SET / safe_name(model_name) if PROBLEM_SET != "main" else SANDBOX_BASE_DIR / safe_name(model_name)
 
         for index, problem in enumerate(problems_to_test):
             if problem["question_id"] in done:
