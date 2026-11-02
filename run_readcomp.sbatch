@@ -57,7 +57,7 @@ trap "kill $SERVER_PID 2>/dev/null" EXIT
 # submit a follow-up job that resumes from the CSVs, keeping this job's GPU count.
 # Rows in the result CSVs, to tell whether an attempt made progress
 count_rows() {
-    cat "$PROJECT_DIR"/results/readcomp_*.csv 2>/dev/null | wc -l
+    find "$PROJECT_DIR/results" -name "readcomp_*.csv" -exec cat {} + 2>/dev/null | wc -l
 }
 START_ROWS=$(count_rows)
 
