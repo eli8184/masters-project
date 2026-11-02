@@ -1,0 +1,1473 @@
+model,problem_index,question_id,question_title,platform,difficulty,contest_date,mode,public_passed,public_total,private_passed,private_total,passed,total,pass_rate,all_passed,failures,load_seconds,prompt_tokens,prompt_seconds,output_tokens,output_seconds,output_tokens_per_second,total_seconds,done_reason,raw_response
+llama3.1:8b-instruct-fp16,1,abc386_a,Full House 2,atcoder,easy,2024-12-28T00:00:00,stdio,3,5,30,40,33,45,73.3,False,public case 1: wrong answer; public case 3: wrong answer; private case 3: wrong answer; private case 11: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 16: wrong answer; private case 28: wrong answer; private case 32: wrong answer; private case 33: wrong answer; private case 37: wrong answer; private case 40: wrong answer,13.016,414,0.233,136,2.105,64.61,15.356,stop,"```python
+def check_full_house(A, B, C, D):
+    d = {A: 0, B: 0, C: 0, D: 0}
+    for x in [A, B, C, D]:
+        d[x] += 1
+    
+    if len(d) == 2 and list(d.values()) == [3, 2]:
+        return ""Yes""
+    
+    if max(d.values()) >= 4:
+        return ""No""
+    
+    return ""No""
+
+A, B, C, D = map(int, input().split())
+print(check_full_house(A, B, C, D))
+```"
+llama3.1:8b-instruct-fp16,2,3429,special-array-i,leetcode,easy,2024-05-18T00:00:00,function,2,3,20,25,22,28,78.6,False,public case 2: wrong answer; private case 1: wrong answer; private case 3: wrong answer; private case 11: wrong answer; private case 16: wrong answer; private case 23: wrong answer,13.774,284,0.202,69,1.06,65.09,15.037,stop,"```python
+from typing import List
+
+class Solution:
+    def isArraySpecial(self, nums: List[int]) -> bool:
+        odd = False
+        for num in nums:
+            if num % 2 == 0:
+                odd = not odd
+            else:
+                if odd:
+                    return False
+        return True
+```"
+llama3.1:8b-instruct-fp16,3,3312,number-of-changing-keys,leetcode,easy,2024-01-27T00:00:00,function,0,2,8,12,8,14,57.1,False,public case 1: wrong answer; public case 2: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer,13.87,463,0.223,122,1.873,65.14,15.969,stop,"```python
+class Solution:
+    def countKeyChanges(self, s: str) -> int:
+        n = len(s)
+        if n <= 1:
+            return 0
+        last_key = s[0].lower()
+        count = 0
+        for i in range(1, n):
+            current_char = s[i]
+            if (current_char.isupper() and last_key != 'A') or \
+               (current_char.islower() and last_key != 'a'):
+                count += 1
+            last_key = current_char.lower()
+        return count
+```"
+llama3.1:8b-instruct-fp16,4,abc336_b,CTZ,atcoder,easy,2024-01-14T00:00:00,stdio,3,3,12,12,15,15,100.0,True,,13.766,319,0.202,236,3.639,64.85,17.609,stop,"```python
+def count_trailing_zeros(N):
+    """"""
+    This function counts the number of consecutive zeros at the end of the binary notation of N.
+    
+    Args:
+        N (int): A positive integer.
+
+    Returns:
+        int: The maximum number of consecutive zeros at the end of the binary notation of N.
+    """"""
+
+    # Convert N to its binary representation and remove the '0b' prefix
+    binary_N = bin(N)[2:]
+
+    # Initialize a counter for trailing zeros
+    trailing_zeros = 0
+
+    # Iterate over the binary representation from right to left (i.e., from least significant bit to most)
+    for bit in reversed(binary_N):
+        # If we encounter a '1', stop counting and return the current count of trailing zeros
+        if bit == '1':
+            break
+        # Otherwise, increment the count of trailing zeros
+        else:
+            trailing_zeros += 1
+
+    # Return the count of trailing zeros
+    return trailing_zeros
+
+
+# Read an integer N from standard input
+N = int(input())
+
+# Print the result to standard output
+print(count_trailing_zeros(N))
+```"
+llama3.1:8b-instruct-fp16,5,3656,minimum-number-of-operations-to-make-elements-in-array-distinct,leetcode,easy,2024-12-21T18:30:00,function,0,3,0,31,0,34,0.0,False,public case 1: wrong answer; public case 2: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: timeout; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: timeout; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: timeout; private case 13: wrong answer; private case 14: timeout; private case 15: timeout; private case 16: wrong answer; private case 17: timeout; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: timeout; private case 22: wrong answer; private case 23: wrong answer; private case 24: timeout; private case 25: runtime error; private case 26: runtime error; private case 27: wrong answer; private case 28: wrong answer; private case 29: timeout; private case 30: timeout; private case 31: wrong answer,13.904,428,0.224,186,2.865,64.92,16.994,stop,"```python
+from typing import List
+import collections
+
+class Solution:
+    def minimumOperations(self, nums: List[int]) -> int:
+        n = len(nums)
+        count = collections.Counter(nums)
+
+        ops = 0
+        while True:
+            if max(count.values()) <= 1:
+                return ops
+            
+            remove_count = min(3, max(count.values()))
+            
+            for num in list(count.keys()):
+                if count[num] == remove_count:
+                    del count[num]
+                    
+            ops += 1
+
+# Test cases
+solution = Solution()
+
+print(solution.minimumOperations([1,2,3,4,2,3,3,5,7])) # Output: 2
+print(solution.minimumOperations([4,5,6,4,4])) # Output: 2
+print(solution.minimumOperations([6,7,8,9])) # Output: 0
+```"
+llama3.1:8b-instruct-fp16,6,3626,smallest-divisible-digit-product-i,leetcode,easy,2024-11-09T06:30:00,function,1,2,15,31,16,33,48.5,False,public case 2: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 14: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 29: wrong answer; private case 30: wrong answer,13.797,263,0.2,163,2.489,65.49,16.487,stop,"```python
+class Solution:
+    def smallestNumber(self, n: int, t: int) -> int:
+        import itertools
+        
+        if n % t == 0:
+            return n
+        
+        for p in range(len(str(n)), 1, -1):
+            for digits in itertools.product(range(10), repeat=p):
+                num = int(''.join(map(str, digits)))
+                if num >= n and self.is_divisible(num, t):
+                    return num
+        
+        return None
+    
+    def is_divisible(self, num: int, t: int) -> bool:
+        product = 1
+        while num > 0:
+            digit = num % 10
+            product *= digit
+            num //= 10
+        return product % t == 0
+```"
+llama3.1:8b-instruct-fp16,7,3471,minimum-average-of-smallest-and-largest-elements,leetcode,easy,2024-06-22T00:00:00,function,0,3,0,35,0,38,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error,13.729,529,0.247,80,1.226,65.25,15.204,stop,"```python
+from typing import List
+
+class Solution:
+    def minimumAverage(self, nums: List[int]) -> float:
+        for _ in range(len(nums) // 2):
+            nums.sort()
+            smallest = nums.pop(0)
+            largest = nums.pop(-1)
+            averages.append((smallest + largest) / 2)
+        
+        return min(averages)
+```"
+llama3.1:8b-instruct-fp16,8,3426,minimum-number-of-chairs-in-a-waiting-room,leetcode,easy,2024-06-01T00:00:00,function,3,3,35,35,38,38,100.0,True,,13.464,525,0.26,107,1.628,65.72,15.355,stop,"```python
+class Solution:
+    def minimumChairs(self, s: str) -> int:
+        n = len(s)
+        max_occupancy = 0
+        current_occupancy = 0
+        
+        for i in range(n):
+            if s[i] == 'E':
+                current_occupancy += 1
+                max_occupancy = max(max_occupancy, current_occupancy)
+            else:
+                current_occupancy -= 1
+                
+        return max_occupancy
+```"
+llama3.1:8b-instruct-fp16,9,abc373_a,September,atcoder,easy,2024-09-28T00:00:00,stdio,0,2,0,18,0,20,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error,13.709,403,0.22,37,0.569,65.03,14.5,stop,"```python
+for i in range(1, 13):
+    s = input()
+    if len(s) == i:
+        result += 1
+print(result)
+```"
+llama3.1:8b-instruct-fp16,10,3398,make-a-square-with-the-same-color,leetcode,easy,2024-04-27T00:00:00,function,3,3,25,25,28,28,100.0,True,,13.612,392,0.211,257,3.949,65.08,17.774,stop,"```python
+from typing import List
+
+class Solution:
+    def canMakeSquare(self, grid: List[List[str]]) -> bool:
+        m = len(grid)
+        n = len(grid[0])
+
+        # Check if a 2x2 square of the same color already exists in the grid.
+        for i in range(m-1):
+            for j in range(n-1):
+                if (grid[i][j] == grid[i][j+1] == grid[i+1][j] == grid[i+1][j+1]):
+                    return True
+
+        # If no 2x2 square of the same color exists, check if changing at most one cell can create a 2x2 square.
+        for i in range(m):
+            for j in range(n):
+                count = {'B': 0, 'W': 0}
+                for x in range(i, min(i+2, m)):
+                    for y in range(j, min(j+2, n)):
+                        count[grid[x][y]] += 1
+                if (count['B'] == 3 or count['W'] == 3):
+                    return True
+
+        # If no solution is found, return False.
+        return False
+```"
+llama3.1:8b-instruct-fp16,11,abc379_b,Strawberries,atcoder,easy,2024-11-09T00:00:00,stdio,3,3,40,40,43,43,100.0,True,,13.716,399,0.215,99,1.526,64.88,15.459,stop,"```python
+N, K = map(int, input().split())
+s = input()
+count = 0
+i = 0
+
+while i < N:
+    if s[i] == 'O':
+        j = i + 1
+        while j < N and s[j] == 'O':
+            j += 1
+        count += (j - i) // K
+        i = j
+    else:
+        i += 1
+
+print(count)
+```"
+llama3.1:8b-instruct-fp16,12,abc356_b,Nutrients,atcoder,easy,2024-06-01T00:00:00,stdio,2,2,20,20,22,22,100.0,True,,13.721,448,0.224,102,1.567,65.09,15.514,stop,"```python
+N, M = map(int, input().split())
+
+A = list(map(int, input().split()))
+
+X = []
+for _ in range(N):
+    row = list(map(int, input().split()))
+    X.append(row)
+
+sufficient = True
+for j in range(M):
+    total = sum(x[j] for x in X)
+    if A[j] > total:
+        sufficient = False
+
+if sufficient:
+    print(""Yes"")
+else:
+    print(""No"")
+```"
+llama3.1:8b-instruct-fp16,13,3324,split-the-array,leetcode,easy,2024-02-24T00:00:00,function,2,2,10,12,12,14,85.7,False,private case 10: wrong answer; private case 11: wrong answer,13.502,325,0.21,73,1.117,65.35,14.831,stop,"```python
+from typing import List
+from collections import Counter
+
+class Solution:
+    def isPossibleToSplit(self, nums: List[int]) -> bool:
+        n = len(nums) // 2
+        count = Counter(nums)
+        
+        for num in count:
+            if count[num] > n:
+                return False
+        
+        return True
+```"
+llama3.1:8b-instruct-fp16,14,3320,maximum-number-of-operations-with-the-same-score-i,leetcode,easy,2024-02-17T00:00:00,function,0,2,7,12,7,14,50.0,False,public case 1: wrong answer; public case 2: wrong answer; private case 2: wrong answer; private case 6: wrong answer; private case 9: wrong answer; private case 11: wrong answer; private case 12: wrong answer,13.56,384,0.212,127,1.944,65.33,15.718,stop,"```python
+from typing import List
+class Solution:
+    def maxOperations(self, nums: List[int]) -> int:
+        freq_dict = {}
+        
+        for num in nums:
+            if num not in freq_dict:
+                freq_dict[num] = 1
+            else:
+                freq_dict[num] += 1
+        
+        count = 0
+        min_freq = float('inf')
+        
+        for key, value in freq_dict.items():
+            count += value // 2
+            min_freq = min(min_freq, value)
+        
+        return count if min_freq >= 2 else count - 1
+```"
+llama3.1:8b-instruct-fp16,15,3408,count-the-number-of-special-characters-i,leetcode,easy,2024-04-20T00:00:00,function,1,3,22,25,23,28,82.1,False,public case 1: wrong answer; public case 3: wrong answer; private case 5: wrong answer; private case 11: wrong answer; private case 15: wrong answer,13.587,244,0.203,93,1.417,65.63,15.209,stop,"```python
+class Solution:
+    def numberOfSpecialChars(self, word: str) -> int:
+        from collections import Counter
+        
+        word_count = Counter(word)
+        
+        special_chars = 0
+        for char in word:
+            if char.islower() and char.upper() in word_count and word_count[char] > 0:
+                special_chars += 1
+                word_count[char.upper()] -= 1
+                
+        return special_chars
+```"
+llama3.1:8b-instruct-fp16,16,3621,minimum-operations-to-make-array-values-equal-to-k,leetcode,easy,2024-12-07T06:30:00,function,0,3,13,31,13,34,38.2,False,public case 1: wrong answer; public case 2: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 11: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 20: wrong answer; private case 22: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 27: wrong answer; private case 29: wrong answer; private case 30: wrong answer; private case 31: wrong answer,13.861,427,0.221,124,1.906,65.06,15.99,stop,"```python
+from typing import List
+
+class Solution:
+    def minOperations(self, nums: List[int], k: int) -> int:
+        sorted_nums = sorted(nums)
+        
+        prev_val = None
+        cnt = 0
+        
+        for val in sorted_nums:
+            if val > k and (val != prev_val or prev_val is not None):
+                if prev_val is not None and prev_val != val:
+                    return -1
+                cnt += 1
+                prev_val = val
+            
+            if val == k:
+                break
+        
+        return cnt + (k in nums)
+```"
+llama3.1:8b-instruct-fp16,17,3636,check-balanced-string,leetcode,easy,2024-11-02T19:30:00,function,2,2,31,31,33,33,100.0,True,,13.703,297,0.203,87,1.33,65.41,15.238,stop,"```python
+class Solution:
+    def isBalanced(self, num: str) -> bool:
+        n = len(num)
+        even_sum = 0
+        odd_sum = 0
+        
+        for i in range(n):
+            if i % 2 == 0:
+                even_sum += int(num[i])
+            else:
+                odd_sum += int(num[i])
+        
+        return even_sum == odd_sum
+```"
+llama3.1:8b-instruct-fp16,18,abc367_b,Cut .0,atcoder,easy,2024-08-17T00:00:00,stdio,0,4,0,18,0,22,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; public case 4: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error,13.705,309,0.209,68,1.042,65.26,14.957,stop,"```python
+input_str = input()
+dec_part = input_str.split('.')[1]
+
+if len(dec_part) > 3:
+    dec_part = dec_part[:3]
+else:
+    dec_part += '0' * (3 - len(dec_part))
+
+print(int(input_str.split('.')[0]) + '.' + dec_part)
+```"
+llama3.1:8b-instruct-fp16,19,abc385_b,Santa Claus 1,atcoder,easy,2024-12-21T00:00:00,stdio,0,3,0,40,0,43,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.44,1093,0.325,191,2.97,64.31,16.737,stop,"```python
+import sys
+input = lambda: sys.stdin.readline().rstrip()
+
+H, W = map(int, input().split())
+grid = [list(input()) for _ in range(H)]
+X, Y = map(int, input().split())
+T = input()
+
+dx = [-1, 1, 0, 0]
+dy = [0, 0, -1, 1]
+
+x, y = X-1, Y-1
+visited = set()
+for t in T:
+    nx, ny = x + dx[[""U"", ""D""].index(t)], y + dy[[""L"", ""R""].index(t)]
+    if 0 <= nx < H and 0 <= ny < W and grid[nx][ny] != ""#"":
+        visited.add((nx, ny))
+        x, y = nx, ny
+
+print(x+1, y+1, len(visited))
+```"
+llama3.1:8b-instruct-fp16,20,abc375_a,Seats,atcoder,easy,2024-10-12T00:00:00,stdio,2,3,15,20,17,23,73.9,False,public case 1: wrong answer; private case 1: wrong answer; private case 5: wrong answer; private case 7: wrong answer; private case 11: wrong answer; private case 17: wrong answer,13.892,329,0.22,87,1.33,65.41,15.444,stop,"```python
+def find_seats(s):
+    n = len(s)
+    count = 0
+    for i in range(1, n - 2):
+        if s[i] == '#' and s[i + 2] == '#' and s[i + 1] == '.':
+            count += 1
+    return count
+
+n = int(input())
+s = input()
+print(find_seats(s))
+```"
+llama3.1:8b-instruct-fp16,21,3606,minimum-element-after-replacement-with-digit-sum,leetcode,easy,2024-09-28T07:30:00,function,1,3,5,40,6,43,14.0,False,public case 1: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 28: wrong answer; private case 30: wrong answer; private case 31: wrong answer; private case 32: wrong answer; private case 33: wrong answer; private case 34: wrong answer; private case 35: wrong answer; private case 36: wrong answer; private case 37: wrong answer; private case 38: wrong answer; private case 40: wrong answer,13.797,289,0.211,59,0.901,65.48,14.912,stop,"```python
+from typing import List
+
+class Solution:
+    def minElement(self, nums: List[int]) -> int:
+        for num in nums:
+            digit_sum = sum(int(digit) for digit in str(num))
+            num = digit_sum
+        return min(nums)
+```"
+llama3.1:8b-instruct-fp16,22,abc382_a,Daily Cookie,atcoder,easy,2024-11-30T00:00:00,stdio,0,3,0,40,0,43,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.765,532,0.257,139,2.126,65.38,16.149,stop,"```python
+input_data = input()
+n, d, s = int(input_data.split(' ')[0]), int(input_data.split(' ')[1]), input_data.split(' ')[2]
+
+count = 0
+for char in s:
+    if char == '@':
+        count += 1
+
+print(count - d)
+```
+
+This Python script takes the number of boxes `n`, the number of days `d` and a string `s` as input. It then counts the total number of cookies (`@`) in the string, subtracts the number of days and prints this result. This is equivalent to finding how many boxes will be empty after `d` days have passed."
+llama3.1:8b-instruct-fp16,23,abc356_a,Subsegment Reverse,atcoder,easy,2024-06-01T00:00:00,stdio,3,3,15,15,18,18,100.0,True,,13.31,398,0.223,79,1.214,65.07,14.748,stop,"```python
+N, L, R = map(int, input().split())
+A = list(range(1, N+1))
+
+if L > R:
+    left, right = sorted([L, R])
+else:
+    left, right = L, R
+
+A[left-1:right] = reversed(A[left-1:right])
+
+print(' '.join(map(str, A)))
+```"
+llama3.1:8b-instruct-fp16,24,3625,stone-removal-game,leetcode,easy,2024-11-23T06:30:00,function,0,2,10,31,10,33,30.3,False,public case 1: wrong answer; public case 2: wrong answer; private case 1: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 14: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 23: wrong answer; private case 27: wrong answer; private case 28: wrong answer; private case 29: wrong answer; private case 30: wrong answer; private case 31: wrong answer,13.567,262,0.209,167,2.56,65.23,16.337,stop,"```python
+class Solution:
+    def canAliceWin(self, n: int) -> bool:
+        moves = 0
+        current_player = True
+        
+        while moves < n:
+            if current_player:
+                # Alice's move
+                stones_to_remove = max(10 - (n - moves), 1)
+                moves += stones_to_remove
+                
+                # Check if Bob can make a move after Alice's turn
+                if moves + 1 <= n and max(9 - (n - moves) + 1, 0) == 0:
+                    return False
+                
+            else:
+                # Bob's move
+                stones_to_remove = max(10 - (n - moves), 1)
+                moves += stones_to_remove
+            
+            current_player = not current_player
+        
+        return True
+```"
+llama3.1:8b-instruct-fp16,25,abc359_b,Couples,atcoder,easy,2024-06-22T00:00:00,stdio,1,3,3,10,4,13,30.8,False,public case 1: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer,13.709,398,0.228,100,1.544,64.77,15.483,stop,"```python
+N = int(input())
+A = [int(x) for x in input().split()]
+count = 0
+
+for i in range(1, N + 1):
+    a_count = A.count(i)
+    b_count = A.count(i) - 1 if (i - 1) % 2 == 0 else A.count(i)
+
+    if a_count == 2 and b_count == 0:
+        count += 1
+
+print(count)
+```"
+llama3.1:8b-instruct-fp16,26,abc337_a,Scoreboard,atcoder,easy,2024-01-20T00:00:00,stdio,3,3,10,10,13,13,100.0,True,,13.708,480,0.23,98,1.494,65.6,15.433,stop,"```python
+t = int(input())
+
+takashi_score = 0
+aoki_score = 0
+
+for _ in range(t):
+    takashi, aoki = map(int, input().split())
+    takashi_score += takashi
+    aoki_score += aoki
+
+if takashi_score > aoki_score:
+    print(""Takahashi"")
+elif takashi_score < aoki_score:
+    print(""Aoki"")
+else:
+    print(""Draw"")
+```"
+llama3.1:8b-instruct-fp16,27,3242,count-elements-with-maximum-frequency,leetcode,easy,2024-01-13T00:00:00,function,0,2,0,12,0,14,0.0,False,public case 1: wrong answer; public case 2: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer,13.554,287,0.209,151,2.314,65.25,16.079,stop,"```python
+from collections import Counter
+from typing import List
+
+class Solution:
+    def maxFrequencyElements(self, nums: List[int]) -> int:
+        counter = Counter(nums)
+        sorted_counter = sorted(counter.items(), key=lambda x: x[1], reverse=True)
+
+        total_freq = 0
+        max_freq = sorted_counter[0][1]
+        
+        for freq in range(len(sorted_counter)):
+            if freq < len(sorted_counter) - 1 and max_freq == sorted_counter[freq+1][1]:
+                total_freq += sorted_counter[freq][1] * (sorted_counter[freq+1][1] - sorted_counter[freq][1])
+            else:
+                break
+        
+        return total_freq
+```"
+llama3.1:8b-instruct-fp16,28,3515,find-if-digit-game-can-be-won,leetcode,easy,2024-07-27T00:00:00,function,3,3,35,35,38,38,100.0,True,,13.68,323,0.222,197,3.028,65.06,16.932,stop,"```python
+from typing import List
+
+class Solution:
+    def canAliceWin(self, nums: List[int]) -> bool:
+        """"""
+        Determines if Alice can win by choosing either single-digit or double-digit numbers.
+
+        Args:
+            nums (List[int]): A list of positive integers.
+
+        Returns:
+            bool: True if Alice can win, False otherwise.
+        """"""
+
+        # Calculate the sum of all numbers in the array
+        total_sum = sum(nums)
+
+        # Calculate the sum of all single-digit numbers
+        single_digit_sum = sum(num for num in nums if num < 10)
+
+        # Calculate the sum of all double-digit numbers
+        double_digit_sum = sum(num for num in nums if num >= 10)
+
+        # Check if Alice can win by choosing either single-digit or double-digit numbers
+        return (single_digit_sum > total_sum - single_digit_sum) or (double_digit_sum > total_sum - double_digit_sum)
+```"
+llama3.1:8b-instruct-fp16,29,abc380_b,Hurdle Parsing,atcoder,easy,2024-11-16T00:00:00,stdio,0,3,0,40,0,43,0.0,False,public case 1: wrong answer; public case 2: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 28: wrong answer; private case 29: wrong answer; private case 30: wrong answer; private case 31: wrong answer; private case 32: wrong answer; private case 33: wrong answer; private case 34: wrong answer; private case 35: wrong answer; private case 36: wrong answer; private case 37: wrong answer; private case 38: wrong answer; private case 39: wrong answer; private case 40: wrong answer,13.726,386,0.231,106,1.638,64.71,15.596,stop,"```python
+s = input()
+
+n = s.count('|')
+a = []
+cnt = 0
+for i in range(n):
+    cnt += len(s[s.index('|', i) + 1:s.index('|', i + 1)].replace('-', '')) - 1
+    a.append(cnt)
+    s = s.replace('-' * (len(s[s.index('|', i) + 1:s.index('|', i + 1)]) - 1), '', 1)
+
+print(*a)
+```"
+llama3.1:8b-instruct-fp16,30,abc346_a,Adjacent Product,atcoder,easy,2024-03-23T00:00:00,stdio,0,2,0,9,0,11,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error,13.713,340,0.219,127,1.966,64.6,15.9,stop,"```python
+def main():
+    n = int(input())
+    values = list(map(int, input().split()))
+
+    for i in range(n - 1):
+        product = values[i] * values[i + 1]
+        print(product, end=' ')
+
+if __name__ == ""__main__"":
+    main()
+```
+
+This code reads the number of integers and a sequence of integers from standard input. It then calculates the products of consecutive pairs of integers and prints them to standard output. The `end` argument in the `print` function is used to print all the products on the same line, separated by spaces."
+llama3.1:8b-instruct-fp16,31,abc376_a,Candy Button,atcoder,easy,2024-10-19T00:00:00,stdio,1,3,5,14,6,17,35.3,False,public case 1: wrong answer; public case 3: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer,13.558,577,0.263,82,1.25,65.6,15.073,stop,"```python
+def main():
+    n, c = map(int, input().split())
+    prev_time = 0
+    candies = 1
+
+    for time in map(int, input().split()):
+        if time - prev_time >= c:
+            candies += 1
+        prev_time = time
+
+    print(candies)
+
+if __name__ == ""__main__"":
+    main()
+```"
+llama3.1:8b-instruct-fp16,32,3511,find-the-winning-player-in-coin-game,leetcode,easy,2024-07-20T00:00:00,function,1,2,19,35,20,37,54.1,False,public case 1: wrong answer; private case 2: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 11: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 27: wrong answer; private case 29: wrong answer; private case 35: wrong answer,13.729,324,0.227,137,2.107,65.02,16.065,stop,"```python
+class Solution:
+    def losingPlayer(self, x: int, y: int) -> str:
+        turn = 1
+        while True:
+            if turn % 2 == 1:
+                if (y // 11 - ((x // 7 + (x % 7 > 0)) * 1)) >= 4:
+                    return ""Alice""
+                else:
+                    return ""Bob""
+            else:
+                if (y // 11 - ((x // 7 + (x % 7 > 0)) * 1)) < 4:
+                    return ""Bob""
+                else:
+                    y -= 11
+```"
+llama3.1:8b-instruct-fp16,33,abc378_b,Garbage Collection,atcoder,easy,2024-11-02T00:00:00,stdio,0,1,0,40,0,41,0.0,False,public case 1: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.718,523,0.274,150,2.296,65.33,16.29,stop,"```python
+from sys import stdin, stdout
+input = stdin.readline
+
+N, Q = map(int, input().split())
+garbage = {}
+for _ in range(N):
+    q, r = map(int, input().split())
+    garbage[(q, r)] = []
+
+for t, d in (map(int, line.split()) for line in stdin.read().splitlines()[1:]):
+    next_collection_day = (d + 1) % (garbage[(t, 0)][-1] - d + 1)
+    for q, r in garbage:
+        if ((next_collection_day - r) % q) == 0:
+            stdout.write(str(next_collection_day)\n)
+            break
+```"
+llama3.1:8b-instruct-fp16,34,abc345_b,Integer Division Returns,atcoder,easy,2024-03-16T00:00:00,stdio,5,5,17,17,22,22,100.0,True,,13.682,435,0.236,18,0.28,64.29,14.201,stop,"```python
+n = int(input())
+print(-(-n // 10))
+```"
+llama3.1:8b-instruct-fp16,35,abc382_b,Daily Cookie 2,atcoder,easy,2024-11-30T00:00:00,stdio,0,3,0,40,0,43,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.743,574,0.27,71,1.092,65.02,15.108,stop,"```python
+input_string = input()
+n, d = map(int, input().split())
+boxes = list(input_string)
+
+for i in range(n - 1, n - d - 1, -1):
+    if boxes[i] == '@':
+        boxes[i-d+1] = '@'
+
+print(''.join(boxes))
+```"
+llama3.1:8b-instruct-fp16,36,abc379_a,Cyclic,atcoder,easy,2024-11-09T00:00:00,stdio,2,2,40,40,42,42,100.0,True,,13.811,332,0.226,68,1.042,65.26,15.08,stop,"```python
+import sys
+
+N = int(input())
+a, b, c = N // 100, (N % 100) // 10, N % 10
+
+print(b * 100 + c * 10 + a, end=' ')
+print(c * 100 + a * 10 + b)
+```"
+llama3.1:8b-instruct-fp16,37,abc351_a,The bottom of the ninth,atcoder,easy,2024-04-27T00:00:00,stdio,0,2,0,10,0,12,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error,13.774,688,0.286,231,3.574,64.63,17.635,stop,"```python
+# Get the team scores for both teams, splitting them into two lists.
+takashi_scores = [int(score) for score in input().split()]
+aoki_scores = [int(score) for score in input().split()]
+
+# Calculate the total runs scored by Takahashi and Aoki at the end of the 8th inning.
+takahashi_total = sum(takashi_scores[:9])
+aoki_total = sum(aoki_scores)
+
+# Initialize a variable to store the minimum runs needed for Aoki to win.
+min_runs_needed = float('inf')
+
+# Iterate over each possible number of runs scored by Aoki in the 9th inning.
+for i in range(100):
+    # If the total runs scored by Takahashi plus the current run is less than or equal to
+    # the total runs scored by Aoki, then we have found a winning score for Aoki.
+    if takashi_total + i <= aoki_total:
+        min_runs_needed = min(min_runs_needed, i)
+
+# Print the minimum number of runs needed for Aoki to win.
+print(min_runs_needed)
+```"
+llama3.1:8b-instruct-fp16,38,3412,permutation-difference-between-two-strings,leetcode,easy,2024-05-11T00:00:00,function,2,2,25,25,27,27,100.0,True,,13.579,457,0.244,80,1.237,64.67,15.062,stop,"```python
+class Solution:
+    def findPermutationDifference(self, s: str, t: str) -> int:
+        t_index = {}
+        
+        for i in range(len(s)):
+            t_index[s[i]] = i
+        
+        result = 0
+        for c in t:
+            result += abs(t.index(c) - t_index[c])
+        
+        return result
+```"
+llama3.1:8b-instruct-fp16,39,3555,final-array-state-after-k-multiplication-operations-i,leetcode,easy,2024-08-24T19:30:00,function,2,2,40,40,42,42,100.0,True,,13.66,444,0.242,65,1.004,64.74,14.908,stop,"```python
+from typing import List
+
+class Solution:
+    def getFinalState(self, nums: List[int], k: int, multiplier: int) -> List[int]:
+        for _ in range(k):
+            min_index = nums.index(min(nums))
+            nums[min_index] *= multiplier
+        return nums
+```"
+llama3.1:8b-instruct-fp16,40,abc371_a,Jiro,atcoder,easy,2024-09-14T00:00:00,stdio,1,2,2,4,3,6,50.0,False,public case 2: wrong answer; private case 1: wrong answer; private case 2: wrong answer,13.847,422,0.247,62,0.965,64.25,15.061,stop,"```python
+x, y, z = input().split()
+if x == '<' and (y != '>' or z != '>'):
+    print('B')
+elif y == '<' and (x != '>' or z != '<'):
+    print('C')
+else:
+    print('A')
+```"
+llama3.1:8b-instruct-fp16,41,3553,check-if-two-chessboard-squares-have-the-same-color,leetcode,easy,2024-08-31T19:30:00,function,2,2,40,40,42,42,100.0,True,,13.655,312,0.226,89,1.371,64.92,15.253,stop,"```python
+class Solution:
+    def checkTwoChessboards(self, coordinate1: str, coordinate2: str) -> bool:
+        letters = 'abcdefgh'
+        is_black = lambda x, y: (letters.index(x) + int(y)) % 2 == 0
+        
+        return is_black(coordinate1[0], coordinate1[1]) == is_black(coordinate2[0], coordinate2[1])
+```"
+llama3.1:8b-instruct-fp16,42,abc340_b,Append,atcoder,easy,2024-02-10T00:00:00,stdio,1,1,12,12,13,13,100.0,True,,13.84,488,0.24,90,1.376,65.41,15.457,stop,"```python
+def main():
+    q = int(input())
+
+    A = []
+
+    for _ in range(q):
+        query_type, *args = input().split()
+
+        if query_type == '1':
+            x = int(args[0])
+            A.append(x)
+        elif query_type == '2':
+            k = int(args[0])
+            print(A[-k])
+
+if __name__ == '__main__':
+    main()
+```"
+llama3.1:8b-instruct-fp16,43,3468,find-the-encrypted-string,leetcode,easy,2024-07-06T00:00:00,function,1,2,4,35,5,37,13.5,False,public case 1: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 27: wrong answer; private case 28: wrong answer; private case 29: wrong answer; private case 30: wrong answer; private case 31: wrong answer; private case 32: wrong answer; private case 33: wrong answer; private case 34: wrong answer; private case 35: wrong answer,13.607,327,0.233,220,3.386,64.97,17.228,stop,"```python
+class Solution:
+    def getEncryptedString(self, s: str, k: int) -> str:
+        """"""
+        Encrypts a string using a cyclic manner based on a given integer k.
+
+        Args:
+            s (str): The input string to be encrypted.
+            k (int): The number of characters to shift in the cyclic manner.
+
+        Returns:
+            str: The encrypted string.
+        """"""
+        
+        # Initialize an empty list to store the encrypted characters
+        encrypted_chars = []
+        
+        # Iterate over each character in the input string
+        for char in s:
+            # Calculate the index of the k-th character after the current character
+            # using the modulo operator to ensure it stays within the bounds of the string
+            idx = (s.index(char) + k - 1) % len(s)
+            
+            # Append the character at the calculated index to the encrypted characters list
+            encrypted_chars.append(s[idx])
+        
+        # Join the encrypted characters into a single string and return it
+        return """".join(encrypted_chars)
+```"
+llama3.1:8b-instruct-fp16,44,abc354_a,Exponential Plant,atcoder,easy,2024-05-18T00:00:00,stdio,2,3,15,20,17,23,73.9,False,public case 2: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 13: wrong answer; private case 18: wrong answer; private case 20: wrong answer,13.706,486,0.251,50,0.77,64.94,14.729,stop,"```python
+h = int(input())
+
+day = 1
+while True:
+    plant_height = (2 ** day) - 1
+    if h <= plant_height:
+        break
+    day += 1
+
+print(day)
+```"
+llama3.1:8b-instruct-fp16,45,3311,ant-on-the-boundary,leetcode,easy,2024-02-03T00:00:00,function,1,2,8,12,9,14,64.3,False,public case 1: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer,13.678,473,0.254,105,1.613,65.1,15.547,stop,"```python
+from typing import List
+
+class Solution:
+    def returnToBoundaryCount(self, nums: List[int]) -> int:
+        curr_position = 0
+        num_returns = 0
+        
+        for i in range(len(nums)):
+            if nums[i] < 0:
+                curr_position -= nums[i]
+            else:
+                curr_position += nums[i]
+            
+            if abs(curr_position) <= i and curr_position == 0:
+                num_returns += 1
+                
+        return num_returns
+```"
+llama3.1:8b-instruct-fp16,46,abc349_a,Zero Sum Game,atcoder,easy,2024-04-13T00:00:00,stdio,0,3,0,7,0,10,0.0,False,public case 1: wrong answer; public case 2: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer,13.835,600,0.294,67,1.031,64.99,15.161,stop,"```python
+def get_final_score(N, scores):
+    total = sum(scores)
+    return N + total - 1 if total > 0 else N - 1
+
+
+N = int(input())
+scores = list(map(int, input().split()))
+
+final_score = get_final_score(N, scores)
+
+print(final_score)
+```"
+llama3.1:8b-instruct-fp16,47,3632,button-with-longest-push-time,leetcode,easy,2024-12-14T18:30:00,function,1,2,8,31,9,33,27.3,False,public case 2: wrong answer; private case 1: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 18: wrong answer; private case 20: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 28: wrong answer; private case 30: wrong answer; private case 31: wrong answer,13.555,473,0.251,131,2.011,65.14,15.819,stop,"```python
+from typing import List
+
+class Solution:
+    def buttonWithLongestTime(self, events: List[List[int]]) -> int:
+        buttons = {}
+        
+        for event in events:
+            index, time = event
+            
+            if index not in buttons:
+                buttons[index] = []
+            
+            buttons[index].append(time)
+        
+        max_time = 0
+        result_index = None
+        
+        for index, times in buttons.items():
+            time_diff = max(times) - min(times)
+            
+            if time_diff > max_time:
+                max_time = time_diff
+                result_index = index
+        
+        return result_index
+```"
+llama3.1:8b-instruct-fp16,48,abc335_b,Tetrahedral Number,atcoder,easy,2024-01-06T00:00:00,stdio,0,2,0,11,0,13,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error,13.807,633,0.284,122,1.875,65.07,15.968,stop,"```python
+for x in range(23):
+    for y in range(23 - x):
+        z = 23 - x - y
+        if z >= 0:
+            print(x, y, z)
+```
+
+This script will print all triples of non-negative integers (x,y,z) such that x+y+z <= N in ascending lexicographical order. The outer loop iterates over possible values for `x`, the middle loop iterates over possible values for `y` given a fixed value of `x`, and the inner condition checks if `z` is non-negative."
+llama3.1:8b-instruct-fp16,49,3367,find-the-sum-of-encrypted-integers,leetcode,easy,2024-03-16T00:00:00,function,2,2,25,25,27,27,100.0,True,,13.582,285,0.229,229,3.531,64.85,17.344,stop,"```python
+from typing import List
+
+class Solution:
+    def sumOfEncryptedInt(self, nums: List[int]) -> int:
+        """"""
+        This function calculates the sum of encrypted elements in a given list of integers.
+        
+        Args:
+            nums (List[int]): A list of positive integers.
+        
+        Returns:
+            int: The sum of encrypted elements.
+        """"""
+        
+        # Initialize an empty list to store encrypted numbers
+        encrypted_nums = []
+        
+        # Iterate over each number in the input list
+        for num in nums:
+            # Convert the number into a string to easily access its digits
+            str_num = str(num)
+            
+            # Find the maximum digit in the current number
+            max_digit = max(int(digit) for digit in str_num)
+            
+            # Replace every digit with the maximum digit and convert back to integer
+            encrypted_num = int(str(max_digit) * len(str_num))
+            
+            # Append the encrypted number to the list
+            encrypted_nums.append(encrypted_num)
+        
+        # Return the sum of all encrypted numbers
+        return sum(encrypted_nums)
+```"
+llama3.1:8b-instruct-fp16,50,3600,find-the-k-th-character-in-string-game-i,leetcode,easy,2024-09-28T19:30:00,function,0,2,0,40,0,42,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: wrong answer; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.747,334,0.242,100,1.545,64.72,15.535,stop,"```python
+class Solution:
+    def kthCharacter(self, k: int) -> str:
+        a = 'a'
+        cur_len = 1
+        while True:
+            next_char = chr(ord(a[-1]) + 1)
+            if len(next_char * (cur_len - 1)) >= k:
+                return next_char[(k - cur_len) % (cur_len - 1)]
+            a += next_char
+            cur_len += 1
+```"
+llama3.1:8b-instruct-fp16,51,3334,apple-redistribution-into-boxes,leetcode,easy,2024-03-09T00:00:00,function,0,2,1,25,1,27,3.7,False,public case 1: wrong answer; public case 2: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: runtime error; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: runtime error,13.719,356,0.245,235,3.616,64.99,17.581,stop,"```python
+from typing import List
+class Solution:
+    def minimumBoxes(self, apple: List[int], capacity: List[int]) -> int:
+        n, m = len(apple), len(capacity)
+        boxes = [0] * (m + 1)
+        
+        for i in range(1, m+1):
+            boxes[i] += i
+            
+        for i in range(1, m+1):
+            while boxes[i] < apple[0]:
+                boxes[i] += i
+            if boxes[i] >= apple[0]:
+                break
+        
+        remaining_apples = [apple[0]]
+        
+        for i in range(1, n):
+            diff = apple[i] - (boxes[-1] - boxes[i])
+            if diff > 0:
+                remaining_apples.append(diff)
+            
+            while len(remaining_apples) > 1 and sum(remaining_apples[:-1]) + boxes[-1] >= remaining_apples[-1]:
+                remaining_apples.pop()
+        
+        return m - (boxes.index(max(boxes[:m+1])) if remaining_apples else float('inf'))
+```"
+llama3.1:8b-instruct-fp16,52,abc385_a,Equally,atcoder,easy,2024-12-21T00:00:00,stdio,2,3,34,40,36,43,83.7,False,public case 1: wrong answer; private case 2: wrong answer; private case 5: wrong answer; private case 12: wrong answer; private case 20: wrong answer; private case 32: wrong answer; private case 39: wrong answer,13.738,311,0.223,141,2.16,65.28,16.124,stop,"```python
+a, b, c = map(int, input().split())
+s = a + b + c
+
+if s % 2 == 1:
+    print('No')
+elif (a % 2 == 0 and b % 2 == 0) or (b % 2 == 0 and c % 2 == 0) or (c % 2 == 0 and a % 2 == 0):
+    print('Yes')
+else:
+    if a != b != c:
+        print('No')
+    elif s // 2 in [a, b, c]:
+        print('Yes')
+    else:
+        print('No')
+```"
+llama3.1:8b-instruct-fp16,53,3484,lexicographically-smallest-string-after-a-swap,leetcode,easy,2024-07-13T00:00:00,function,0,2,1,35,1,37,2.7,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error,13.84,288,0.237,164,2.519,65.11,16.598,stop,"```python
+class Solution:
+    def getSmallestString(self, s: str) -> str:
+        result = list(s)
+        for i in range(len(result)-1):
+            if result[i] == result[i+1]:
+                continue
+            elif (result[i] - '0') % 2 != (result[i+1] - '0') % 2:
+                continue
+            else:
+                min_digit = min(result[i], result[i+1])
+                max_index = result.index(max_digit)
+                for j in range(i, max_index):
+                    if result[j] == max_digit and result[j+1] != min_digit:
+                        result[j], result[j+1] = result[j+1], result[j]
+                break
+        return ''.join(result)
+```"
+llama3.1:8b-instruct-fp16,54,abc355_b,Piano 2,atcoder,easy,2024-05-25T00:00:00,stdio,3,3,17,17,20,20,100.0,True,,13.702,439,0.264,139,2.144,64.83,16.112,stop,"```python
+def has_consecutive_elements(N, M, A, B):
+    # Combine lists and sort them
+    C = sorted(A + B)
+
+    # Check if each element is consecutive with the next one in the list
+    for i in range(len(C) - 1):
+        if C[i] in A and C[i+1] in A:
+            return ""Yes""
+
+    return ""No""
+
+
+# Read input from standard input
+N, M = map(int, input().split())
+A = list(map(int, input().split()))
+B = list(map(int, input().split()))
+
+print(has_consecutive_elements(N, M, A, B))
+```"
+llama3.1:8b-instruct-fp16,55,abc342_a,Yay!,atcoder,easy,2024-02-24T00:00:00,stdio,0,3,0,10,0,13,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error,13.702,255,0.242,124,1.91,64.92,15.855,stop,"```python
+S = input()
+
+for i, c in enumerate(S):
+    if S.count(c) == 1:
+        print(i+1)
+        break
+```
+
+This script works by iterating over each character `c` and its index `i` in the string `S`. The `count()` method is then used to count how many times `c` appears in `S`. If it appears only once, that means all other characters are different from `c`, so we print the index of `c` (plus one because Python uses zero-based indexing) and break out of the loop."
+llama3.1:8b-instruct-fp16,56,abc341_b,Foreign Exchange,atcoder,easy,2024-02-17T00:00:00,stdio,0,2,0,12,0,14,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error,13.576,744,0.309,228,3.528,64.63,17.414,stop,"```python
+n = int(input())
+a = [0] + list(map(int, input().split()))
+s = []
+t = []
+
+for _ in range(n - 1):
+    s_i, t_i = map(int, input().split())
+    s.append(s_i)
+    t.append(t_i)
+
+dp = [[-1 for _ in range(3)] for _ in range(n + 1)]
+
+def solve(i, c, d):
+    if i == n:
+        return max(a[n], d)
+    
+    if dp[i][c] != -1:
+        return dp[i][c]
+    
+    ans = solve(i + 1, c, d)
+    if a[i] >= s[i]:
+        if c == 0 or c == 2 and t[i-1] <= d:
+            ans = max(ans, solve(i + 1, 1, d + t[i - 1]) + (a[i] - s[i]))
+    
+    dp[i][c] = ans
+    return ans
+
+print(solve(1, 0, 0))
+```"
+llama3.1:8b-instruct-fp16,57,3639,zero-array-transformation-i,leetcode,medium,2024-11-16T18:30:00,function,0,2,0,40,0,42,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.465,476,0.259,128,1.957,65.41,15.683,stop,"```python
+from sortedcontainers import SortedList
+
+class Solution:
+    def isZeroArray(self, nums: list[int], queries: list[list[int]]) -> bool:
+        pos = SortedList((i + v, i) for i, v in enumerate(nums))
+        
+        for l, r in queries:
+            while pos and pos[0][0] <= r:
+                _, idx = pos.pop(0)
+                if nums[idx] > 0:
+                    nums[idx] -= 1
+                    pos.add((idx + nums[idx], idx))
+        
+        return all(v == 0 for v in nums)
+```"
+llama3.1:8b-instruct-fp16,58,abc361_b,Intersection of Cuboids,atcoder,medium,2024-07-06T00:00:00,stdio,3,3,19,19,22,22,100.0,True,,13.72,504,0.27,289,4.415,65.46,18.407,stop,"```python
+def get_intersection_cube(a, b, c, d, e, f, g, h, i, j, k, l):
+    ax = max(a, g)
+    ay = max(b, h)
+    az = max(c, i)
+
+    bx = min(d, j) - ax if (d > g and j > g) else 0
+    by = min(e, k) - ay if (e > h and k > h) else 0
+    bz = min(f, l) - az if (f > i and l > i) else 0
+
+    return ax, ay, az, bx, by, bz
+
+
+def check_intersection_cube(ax, ay, az, bx, by, bz):
+    if bx <= 0 or by <= 0 or bz <= 0:
+        return False
+    return True
+
+
+a, b, c, d, e, f = map(int, input().split())
+g, h, i, j, k, l = map(int, input().split())
+
+ax, ay, az, bx, by, bz = get_intersection_cube(a, b, c, d, e, f, g, h, i, j, k, l)
+
+if check_intersection_cube(ax, ay, az, bx, by, bz):
+    print(""Yes"")
+else:
+    print(""No"")
+```"
+llama3.1:8b-instruct-fp16,59,3462,vowels-game-in-a-string,leetcode,medium,2024-07-20T00:00:00,function,1,2,11,35,12,37,32.4,False,public case 1: wrong answer; private case 1: timeout; private case 2: timeout; private case 3: timeout; private case 5: timeout; private case 6: wrong answer; private case 7: wrong answer; private case 8: timeout; private case 10: timeout; private case 12: wrong answer; private case 13: timeout; private case 14: wrong answer; private case 15: timeout; private case 17: timeout; private case 21: timeout; private case 22: wrong answer; private case 24: wrong answer; private case 25: timeout; private case 26: wrong answer; private case 27: wrong answer; private case 28: timeout; private case 29: timeout; private case 30: timeout; private case 31: timeout; private case 32: wrong answer,13.587,426,0.259,151,2.321,65.06,16.169,stop,"```python
+class Solution:
+    def doesAliceWin(self, s: str) -> bool:
+        def is_valid_char(c):
+            return c in 'aeiou'
+        
+        n = len(s)
+        dp = [[0] * 2 for _ in range(n + 1)]
+        for i in range(1, n + 1):
+            count = sum(is_valid_char(c) for c in s[i - 1:])
+            if count % 2 == 0:
+                dp[i][0] = max(dp[i - 1])
+            else:
+                dp[i][1] = max(dp[i - 1]) + 1
+        return dp[n][0] < dp[n][1]
+```"
+llama3.1:8b-instruct-fp16,60,abc379_d,Home Garden,atcoder,medium,2024-11-09T00:00:00,stdio,0,2,0,40,0,42,0.0,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.711,671,0.304,676,10.472,64.55,24.489,stop,"```python
+from collections import defaultdict
+
+class SegmentTree:
+    def __init__(self, n):
+        self.n = n
+        self.size = 1 << (n - 1).bit_length()
+        self.tree = [0] * (2 * self.size)
+        self.lazy = [0] * (2 * self.size)
+
+    def _propagate(self, node, l, r):
+        if not self.lazy[node]:
+            return
+        mid = (l + r) // 2
+        self.lazy[2 * node] += self.lazy[node]
+        self.tree[2 * node] += self.lazy[node]
+        self.lazy[2 * node + 1] += self.lazy[node]
+        self.tree[2 * node + 1] += self.lazy[node]
+        self.lazy[node] = 0
+
+    def _update(self, node, l, r):
+        if not (l < r):
+            return
+        self._propagate(node, l, r)
+        if l == r:
+            self.tree[node] += 1
+            return
+        mid = (l + r) // 2
+        self._update(2 * node, l, mid)
+        self._update(2 * node + 1, mid + 1, r)
+        self.tree[node] = min(self.tree[2 * node], self.tree[2 * node + 1])
+
+    def _query(self, node, l, r):
+        if not (l <= r):
+            return float('inf')
+        self._propagate(node, l, r)
+        if l == r:
+            return self.tree[node]
+        mid = (l + r) // 2
+        return min(self._query(2 * node, l, mid), self._query(2 * node + 1, mid + 1, r))
+
+    def update(self, l, r):
+        self._update(1, 0, self.n - 1)
+        self._update(l, 0, self.n - 1)
+        self._update(r, 0, self.n - 1)
+
+    def query(self, l, r):
+        return self._query(1, l, r)
+
+def solve():
+    q = int(input())
+    queries = []
+    for _ in range(q):
+        line = input().split()
+        if len(line) == 2:
+            queries.append([int(line[0]), 0])
+        else:
+            queries.append([int(line[0]), int(line[1])])
+
+    plants = defaultdict(int)
+    st = SegmentTree(10**5 + 100)
+
+    ans = []
+    for query in queries:
+        if query[0] == 1:
+            plants[len(plants)] = 0
+        elif query[0] == 2:
+            days = query[1]
+            keys_to_remove = set()
+            for k, v in list(plants.items()):
+                plants[k] += days
+                if plants[k] >= days:
+                    del plants[k]
+        else:
+            h = query[1]
+            cnt = st.query(0, h - 1)
+            ans.append(cnt)
+
+    print('\n'.join(map(str, ans)))
+
+solve()
+```"
+llama3.1:8b-instruct-fp16,61,3328,apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k,leetcode,medium,2024-03-23T00:00:00,function,1,2,0,25,1,27,3.7,False,public case 1: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: wrong answer,13.855,355,0.251,101,1.547,65.29,15.655,stop,"```python
+class Solution:
+    def minOperations(self, k: int) -> int:
+        total_sum = 1
+        current_sum = 1
+        operations = 0
+        i = 2
+        
+        while True:
+            if current_sum < k:
+                current_sum += i
+                total_sum += i
+                operations += 1
+            else:
+                break
+            i += 1
+            
+        return operations + (k - current_sum) // i
+```"
+llama3.1:8b-instruct-fp16,62,3292,earliest-second-to-mark-indices-i,leetcode,medium,2024-02-24T00:00:00,function,1,3,11,12,12,15,80.0,False,public case 1: wrong answer; public case 2: wrong answer; private case 7: wrong answer,13.649,921,0.326,158,2.45,64.49,16.427,stop,"```python
+from collections import Counter
+from bisect import bisect_left
+
+class Solution:
+    def earliestSecondToMarkIndices(self, nums: list[int], changeIndices: list[int]) -> int:
+        n = len(nums)
+        freqs = Counter(changeIndices)
+
+        min_time = 0
+        for num in nums:
+            if not freqs[num]:
+                return -1
+
+            min_time += num
+            idx = bisect_left(sorted(freqs.keys()), num)
+            freqs[list(freqs.keys())[idx]] -= 1
+            if not freqs[list(freqs.keys())[idx]]:
+                del freqs[list(freqs.keys())[idx]]
+
+        return min_time + len(changeIndices) - max(freqs.values(), default=0)
+```"
+llama3.1:8b-instruct-fp16,63,abc374_c,Separated Lunch,atcoder,medium,2024-10-05T00:00:00,stdio,0,3,0,27,0,30,0.0,False,public case 1: wrong answer; public case 2: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 27: wrong answer,13.54,562,0.298,155,2.374,65.29,16.214,stop,"```python
+from collections import deque
+import sys
+
+input = sys.stdin.readline
+
+def solve():
+    n = int(input())
+    k = list(map(int, input().split()))
+    
+    dp = [0] * (n + 1)
+    for i in range(n):
+        for j in range(i, -1, -1):
+            dp[i+1] = max(dp[i+1], dp[j] + k[i])
+    
+    ans = float('inf')
+    for i in range(n+1):
+        ans = min(ans, dp[i])
+        
+    print(ans)
+
+if __name__ == '__main__':
+    T = 1
+    #T = int(input())
+    for _ in range(T):
+        solve()
+```"
+llama3.1:8b-instruct-fp16,64,3494,minimum-cost-for-cutting-cake-i,leetcode,medium,2024-07-13T00:00:00,function,0,2,2,35,2,37,5.4,False,public case 1: runtime error; public case 2: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error,13.744,627,0.299,290,4.473,64.83,18.517,stop,"```python
+import heapq
+from typing import List
+
+class Solution:
+    def minimumCost(self, m: int, n: int, horizontalCut: List[int], verticalCut: List[int]) -> int:
+        min_heap = []
+        
+        # Initialize the heap with the costs of the cuts
+        for i in range(len(horizontalCut)):
+            heapq.heappush(min_heap, (horizontalCut[i], i))
+        for j in range(len(verticalCut)):
+            heapq.heappush(min_heap, (verticalCut[j], m + j))
+        
+        total_cost = 0
+        visited = set()
+        
+        while min_heap:
+            cost, row = heapq.heappop(min_heap)
+            
+            # If the cell is already visited or it's a corner of the grid, skip it
+            if row in visited or (row == m and n - 1 in visited) or (n - 1 in visited and row == m):
+                continue
+            
+            total_cost += cost
+            visited.add(row)
+            
+            # If this is not a corner cell, add its neighbors to the heap
+            if row != m:
+                heapq.heappush(min_heap, (horizontalCut[row], row))
+            if n - 1 not in visited and row != m:
+                heapq.heappush(min_heap, (verticalCut[n - 1], row + 1))
+        
+        return total_cost
+```"
+llama3.1:8b-instruct-fp16,65,3558,find-a-safe-walk-through-a-grid,leetcode,medium,2024-09-14T07:30:00,function,1,3,13,40,14,43,32.6,False,public case 1: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 24: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 29: wrong answer; private case 32: wrong answer; private case 33: wrong answer; private case 34: wrong answer; private case 35: wrong answer; private case 37: wrong answer; private case 40: wrong answer,13.771,512,0.262,347,5.324,65.18,19.359,stop,"```python
+from collections import deque
+from typing import List
+
+class Solution:
+    def findSafeWalk(self, grid: List[List[int]], health: int) -> bool:
+        m = len(grid)
+        n = len(grid[0])
+        
+        # Create a queue for BFS and add the starting point (0, 0) to it
+        queue = deque([(0, 0, health)])
+        
+        # Create a set to store visited cells
+        visited = {(0, 0)}
+        
+        while queue:
+            x, y, curr_health = queue.popleft()
+            
+            # If the current cell is the destination and has enough health, return True
+            if (x == m - 1) and (y == n - 1):
+                return curr_health >= 1
+            
+            # Explore all possible directions from the current cell
+            for dx, dy in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+                nx, ny = x + dx, y + dy
+                
+                # Check if the new position is within bounds and has not been visited before
+                if (0 <= nx < m) and (0 <= ny < n) and ((nx, ny) not in visited):
+                    # If the cell at the new position is safe, add it to the queue and mark as visited
+                    if grid[nx][ny] == 0:
+                        queue.append((nx, ny, curr_health - 1))
+                        visited.add((nx, ny))
+                    
+        # If there's no path to reach the destination with sufficient health, return False
+        return False
+```"
+llama3.1:8b-instruct-fp16,66,3346,lexicographically-smallest-string-after-operations-with-constraint,leetcode,medium,2024-04-06T00:00:00,function,0,3,17,25,17,28,60.7,False,public case 1: wrong answer; public case 2: wrong answer; public case 3: wrong answer; private case 5: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 17: wrong answer; private case 20: wrong answer; private case 24: wrong answer,13.769,434,0.26,155,2.389,64.88,16.42,stop,"```python
+from collections import Counter, defaultdict
+
+class Solution:
+    def getSmallestString(self, s: str, k: int) -> str:
+        cnt = Counter(s)
+        
+        if k >= sum(min(26 - ord(c) for c in 'abcdefghijklmnopqrstuvwxyz') for c in cnt):
+            return 'a' * len(s)
+        
+        res = list(s)
+        for i, c in enumerate(res):
+            while k > 0 and c != 'a':
+                k -= min(25 - ord(c), 25 - ord('a'))
+                if k >= 0:
+                    c = chr(ord(c) + 1)
+                    res[i] = c
+                else:
+                    break
+        
+        return ''.join(res)
+```"
+llama3.1:8b-instruct-fp16,67,3495,k-th-nearest-obstacle-queries,leetcode,medium,2024-08-31T19:30:00,function,1,2,15,40,16,42,38.1,False,public case 1: wrong answer; private case 1: timeout; private case 2: wrong answer; private case 3: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: timeout; private case 9: wrong answer; private case 11: wrong answer; private case 14: wrong answer; private case 16: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 21: wrong answer; private case 25: wrong answer; private case 27: wrong answer; private case 28: wrong answer; private case 29: timeout; private case 30: wrong answer; private case 31: wrong answer; private case 32: wrong answer; private case 33: wrong answer; private case 35: wrong answer; private case 36: wrong answer; private case 38: wrong answer; private case 40: timeout,13.472,530,0.288,188,2.893,64.98,16.654,stop,"```python
+from collections import deque, defaultdict
+import heapq
+import math
+from typing import List
+
+class Solution:
+    def resultsArray(self, queries: List[List[int]], k: int) -> List[int]:
+        obstacles = []
+        res = []
+
+        for i, (x, y) in enumerate(queries):
+            obstacles.append((abs(x) + abs(y), x, y))
+            heapq.heapify(obstacles)
+            if len(obstacles) < k:
+                res.append(-1)
+            else:
+                d = -obstacles[0][0]
+                count = 0
+                while obstacles and -obstacles[0][0] == d:
+                    _, x, y = heapq.heappop(obstacles)
+                    count += 1
+                if count >= k:
+                    res.append(abs(x) + abs(y))
+                else:
+                    res.append(-1)
+
+        return res
+```"
+llama3.1:8b-instruct-fp16,68,3360,minimum-deletions-to-make-string-k-special,leetcode,medium,2024-03-16T00:00:00,function,0,3,16,25,16,28,57.1,False,public case 1: timeout; public case 2: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 22: timeout,13.789,442,0.261,191,2.921,65.39,16.974,stop,"```python
+class Solution:
+    def minimumDeletions(self, word: str, k: int) -> int:
+        char_freq = {}
+        for c in word:
+            if c not in char_freq:
+                char_freq[c] = 0
+            char_freq[c] += 1
+        
+        max_freq = max(char_freq.values())
+        min_freq = min(char_freq.values())
+        
+        if abs(max_freq - min_freq) <= k:
+            return 0
+        
+        deletions = 0
+        while abs(max_freq - min_freq) > k:
+            mid_freq = (max_freq + min_freq) // 2
+            count = sum(1 for freq in char_freq.values() if freq >= mid_freq)
+            
+            if count <= k:
+                max_freq = mid_freq
+            else:
+                deletions += (count - k)
+                min_freq = mid_freq
+        
+        return deletions
+```"
+llama3.1:8b-instruct-fp16,69,3655,digit-operations-to-make-two-integers-equal,leetcode,medium,2024-12-07T06:30:00,function,0,3,0,40,0,43,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: runtime error; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: runtime error; private case 8: runtime error; private case 9: runtime error; private case 10: runtime error; private case 11: runtime error; private case 12: runtime error; private case 13: runtime error; private case 14: runtime error; private case 15: runtime error; private case 16: runtime error; private case 17: runtime error; private case 18: runtime error; private case 19: runtime error; private case 20: runtime error; private case 21: runtime error; private case 22: runtime error; private case 23: runtime error; private case 24: runtime error; private case 25: runtime error; private case 26: runtime error; private case 27: runtime error; private case 28: runtime error; private case 29: runtime error; private case 30: runtime error; private case 31: runtime error; private case 32: runtime error; private case 33: runtime error; private case 34: runtime error; private case 35: runtime error; private case 36: runtime error; private case 37: runtime error; private case 38: runtime error; private case 39: runtime error; private case 40: runtime error,13.711,395,0.262,153,2.354,65.0,16.329,stop,"```python
+from sympy import isprime
+
+class Solution:
+    def minOperations(self, n: int, m: int) -> int:
+        s1 = str(n)
+        s2 = str(m)
+
+        if len(s1) != len(s2):
+            return -1
+
+        cost = 0
+        for i in range(len(s1)):
+            if s1[i] == '9' or s2[i] == '0':
+                return -1
+            if s1[i] > s2[i]:
+                return -1
+            elif s1[i] < s2[i]:
+                cost += (int(s2[i]) - int(s1[i])) * 10**i
+
+        return cost
+```"
+llama3.1:8b-instruct-fp16,70,3534,count-almost-equal-pairs-i,leetcode,medium,2024-08-24T19:30:00,function,2,3,7,40,9,43,20.9,False,public case 1: wrong answer; private case 1: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 26: wrong answer; private case 28: wrong answer; private case 29: wrong answer; private case 30: wrong answer; private case 31: wrong answer; private case 34: wrong answer; private case 36: wrong answer; private case 37: wrong answer; private case 38: wrong answer; private case 39: wrong answer; private case 40: wrong answer,13.749,365,0.25,119,1.844,64.53,15.845,stop,"```python
+from collections import Counter
+from itertools import permutations
+
+class Solution:
+    def countPairs(self, nums: list[int]) -> int:
+        num_counts = Counter()
+        
+        for num in nums:
+            num_sorted = ''.join(sorted(str(num)))
+            
+            for perm in permutations(str(num)):
+                if num_sorted == ''.join(perm):
+                    num_counts[num] += 1
+        
+        pairs_count = 0
+        for count in num_counts.values():
+            pairs_count += count * (count - 1) // 2
+        
+        return pairs_count
+```"
+llama3.1:8b-instruct-fp16,71,abc340_c,Divide and Divide,atcoder,medium,2024-02-10T00:00:00,stdio,0,3,0,8,0,11,0.0,False,public case 1: runtime error; public case 2: runtime error; public case 3: runtime error; private case 1: wrong answer; private case 2: runtime error; private case 3: runtime error; private case 4: runtime error; private case 5: runtime error; private case 6: runtime error; private case 7: timeout; private case 8: timeout,13.774,642,0.308,51,0.783,65.13,14.867,stop,"```python
+N = int(input())
+
+def cal(x):
+    if x == 2:
+        return 0
+    else:
+        return x + cal((x+1)//2) + cal(x//2)
+
+print(cal(N))
+```"
+llama3.1:8b-instruct-fp16,72,abc370_c,Word Ladder,atcoder,medium,2024-09-07T00:00:00,stdio,1,3,0,18,1,21,4.8,False,public case 1: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer,13.823,724,0.307,120,1.85,64.86,15.981,stop,"```python
+def transform(s, t):
+    steps = []
+    for i in range(len(s)):
+        if s[i] != t[i]:
+            for j in range(i + 1, len(s) + 1):
+                steps.append(''.join([c if k < i else chr(ord(c) + 1) if k == i else c for k, c in enumerate(s[:j])]))
+    return sorted(steps)
+
+s = input()
+t = input()
+
+steps = transform(s, t)
+print(len(steps))
+for step in steps:
+    print(step)
+```"
+llama3.1:8b-instruct-fp16,73,3647,zero-array-transformation-iii,leetcode,medium,2024-11-23T06:30:00,function,1,3,11,40,12,43,27.9,False,public case 1: wrong answer; public case 3: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: timeout; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 14: timeout; private case 15: wrong answer; private case 16: timeout; private case 17: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 23: wrong answer; private case 25: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 29: wrong answer; private case 31: wrong answer; private case 32: timeout; private case 33: wrong answer; private case 34: wrong answer; private case 36: wrong answer; private case 38: wrong answer; private case 40: wrong answer,13.783,509,0.263,227,3.477,65.29,17.525,stop,"```python
+from bisect import bisect_left
+from typing import List
+
+class Solution:
+    def maxRemoval(self, nums: List[int], queries: List[List[int]]) -> int:
+        n = len(nums)
+        queries.sort()
+        prefix_sum = [0] * (n + 1)
+        
+        for i in range(n):
+            prefix_sum[i + 1] = prefix_sum[i] + nums[i]
+        
+        total = sum(nums)
+        max_removal = 0
+        
+        for l, r in queries:
+            index = bisect_left(queries, [l, r])
+            
+            while index < len(queries) and queries[index][0] == l:
+                left_sum = prefix_sum[l]
+                right_sum = prefix_sum[r + 1] - prefix_sum[l]
+                
+                if total - (right_sum - left_sum) >= 0:
+                    total -= (right_sum - left_sum)
+                    max_removal += 1
+                
+                index += 1
+        
+        return max_removal if total == 0 else -1
+```"
+llama3.1:8b-instruct-fp16,74,3430,count-days-without-meetings,leetcode,medium,2024-06-01T00:00:00,function,2,3,10,35,12,38,31.6,False,public case 1: wrong answer; private case 1: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 7: wrong answer; private case 8: wrong answer; private case 9: wrong answer; private case 10: wrong answer; private case 11: wrong answer; private case 12: wrong answer; private case 15: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 18: wrong answer; private case 19: wrong answer; private case 20: wrong answer; private case 22: wrong answer; private case 23: wrong answer; private case 24: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 29: wrong answer; private case 31: wrong answer; private case 32: wrong answer,13.498,365,0.251,128,1.972,64.91,15.723,stop,"```python
+from typing import List
+
+class Solution:
+    def countDays(self, days: int, meetings: List[List[int]]) -> int:
+        intervals = sorted((i[0], 1) for i in meetings) + sorted((i[1]+1, -1) for i in meetings)
+        
+        available_days = 0
+        curr_meetings = 0
+        
+        for day, delta in intervals:
+            curr_meetings += delta
+            if curr_meetings == 0 and 1 <= day <= days:
+                available_days += 1
+                
+        return available_days
+```"
+llama3.1:8b-instruct-fp16,75,3649,minimum-time-to-break-locks-i,leetcode,medium,2024-12-07T06:30:00,function,0,2,18,40,18,42,42.9,False,public case 1: wrong answer; public case 2: wrong answer; private case 1: wrong answer; private case 2: wrong answer; private case 3: wrong answer; private case 4: wrong answer; private case 5: wrong answer; private case 6: wrong answer; private case 11: wrong answer; private case 13: wrong answer; private case 14: wrong answer; private case 16: wrong answer; private case 17: wrong answer; private case 20: wrong answer; private case 21: wrong answer; private case 22: wrong answer; private case 24: wrong answer; private case 26: wrong answer; private case 27: wrong answer; private case 29: wrong answer; private case 31: wrong answer; private case 33: wrong answer; private case 36: wrong answer; private case 39: wrong answer,13.814,582,0.293,152,2.332,65.18,16.441,stop,"```python
+from math import inf
+from functools import lru_cache
+from typing import List
+
+class Solution:
+    def findMinimumTime(self, strength: List[int], K: int) -> int:
+        @lru_cache(None)
+        def dp(i, x):
+            if i == len(strength): 
+                return 0
+            min_time = inf
+            for j in range(1, len(strength)+1):
+                time = (strength[i] - 1) // (x * K**(j-1)) + 1
+                min_time = min(min_time, dp(i+1, x*K**j) + time)
+            return min_time
+
+        return dp(0, 1)
+```"
