@@ -30,3 +30,21 @@ def timing_fields(response) -> dict:
         # "length" means the answer was cut off at num_predict
         "done_reason": response.done_reason,
     }
+
+
+def generate_with_retry(client, attempts: int = 3, **kwargs):
+    # Ollama starts a new runner process on a random local port each time a model loads. On a
+    # shared node that port is occasionally taken ("llama runner process has terminated"), which
+    # killed two sampled coding jobs. The model is reloaded on the retry, as on any cold request,
+    # so a retried answer is generated the same way.
+    import time
+    import ollama
+
+    for attempt in range(1, attempts + 1):
+        try:
+            return client.generate(**kwargs)
+        except ollama.ResponseError as e:
+            if attempt == attempts or "runner process has terminated" not in str(e):
+                raise
+            print(f"   Ollama runner failed to start ({e}); retrying ({attempt}/{attempts - 1})")
+            time.sleep(5)

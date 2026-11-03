@@ -6,7 +6,7 @@ from pathlib import Path
 from datasets import load_dataset
 import ollama
 
-from ollamaTiming import TIMING_FIELDS, timing_fields
+from ollamaTiming import TIMING_FIELDS, generate_with_retry, timing_fields
 from samplingConfig import apply_sampling
 
 # --- Problem selection ---
@@ -194,7 +194,8 @@ if __name__ == "__main__":
 
                 # Unload the model so every request starts cold, as in the code benchmark
                 client.generate(model=model_name, prompt="", keep_alive=0)
-                response = client.generate(
+                response = generate_with_retry(
+                    client,
                     model=model_name,
                     prompt=build_prompt(item),
                     options=GENERATION_OPTIONS,

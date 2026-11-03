@@ -13,7 +13,7 @@ from pathlib import Path
 from datasets import load_dataset
 import ollama
 
-from ollamaTiming import TIMING_FIELDS, timing_fields
+from ollamaTiming import TIMING_FIELDS, generate_with_retry, timing_fields
 from samplingConfig import SAMPLING_SEED, apply_sampling
 
 # --- Problem selection ---
@@ -413,7 +413,8 @@ for model_name in models_to_run:
             # prompt prefix from the previous problem, which changes the floating-point path
             # and therefore the "deterministic" temperature-0 output.
             client.generate(model=model_name, prompt="", keep_alive=0)
-            response = client.generate(
+            response = generate_with_retry(
+                client,
                 model=model_name,
                 prompt=build_prompt(problem, func_name),
                 options=GENERATION_OPTIONS,
