@@ -11,7 +11,7 @@ from deepeval.metrics import AnswerRelevancyMetric, FaithfulnessMetric, GEval
 from deepeval.models import OllamaModel
 from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-from readingCompTestScript import DATASET_NAME, DATASET_SPLIT, NOT_FOUND_ANSWER, RESULTS_DIR, is_refusal
+from readingCompTestScript import DATASET_NAME, DATASET_SPLIT, NOT_FOUND_ANSWER, RESULTS_DIR, is_refusal, refusal_kind
 
 # Uncompressed flagship judge, as specified in the proposal. Override with READCOMP_JUDGE_MODEL
 # (e.g. a small local model) only to smoke-test the pipeline, never for reported results.
@@ -133,16 +133,23 @@ def token_overlap(prediction: str, reference: str) -> tuple[float, float]:
     return 2 * precision * recall / (precision + recall), recall
 
 
-def answer_behavior(answerable: bool, refused: bool) -> str:
+def answer_behavior(answerable: bool, kind: str) -> str:
+    # kind is refusal_kind() of the answer. On an unanswerable question, a hedged answer (says the
+    # document lacks the answer, then answers anyway) is reported apart from a made-up answer, but
+    # neither is a refusal, so both score 0.
+    refused = kind in ("exact", "reworded")
     if answerable:
         return "wrong_refusal" if refused else "answered"
-    return "correct_refusal" if refused else "hallucinated"
+    if refused:
+        return "correct_refusal"
+    return "hedged_refusal" if kind == "hedged" else "hallucinated"
 
 
 def score_row(row, reference: str, document: str, metrics) -> dict:
     answerable = reference != NOT_FOUND_ANSWER
+    kind = refusal_kind(row["actual_output"])
     refused = is_refusal(row["actual_output"])
-    behavior = answer_behavior(answerable, refused)
+    behavior = answer_behavior(answerable, kind)
     scores = {
         "reference_answer": reference,
         "answerable": answerable,

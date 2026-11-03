@@ -35,9 +35,9 @@ Local Sports and Activities,correctness,q4_k_m,8,0.775,0.525,0.95,0.0,-0.0749999
 Local Technology and Innovation,correctness,fp16,3,0.6666666666666666,0.0,1.0,,,
 Local Technology and Innovation,correctness,q8_0,3,0.6666666666666666,0.0,1.0,0.0,0.0,0.0
 Local Technology and Innovation,correctness,q4_k_m,3,0.6666666666666666,0.0,1.0,0.0,0.0,0.0
-Neighborhood Stories,correctness,fp16,6,0.7666666666666666,0.43333333333333335,0.9666666666666667,,,
-Neighborhood Stories,correctness,q8_0,6,0.7666666666666666,0.43333333333333335,0.9666666666666667,0.0,0.0,0.0
-Neighborhood Stories,correctness,q4_k_m,6,0.7666666666666666,0.43333333333333335,0.9666666666666667,0.0,0.0,0.0
+Neighborhood Stories,correctness,fp16,6,0.9333333333333332,0.8666666666666666,1.0,,,
+Neighborhood Stories,correctness,q8_0,6,0.9333333333333332,0.8666666666666666,1.0,0.0,0.0,0.0
+Neighborhood Stories,correctness,q4_k_m,6,0.9333333333333332,0.8666666666666666,1.0,0.0,0.0,0.0
 News Stories,correctness,fp16,5,0.36,0.0,0.76,,,
 News Stories,correctness,q8_0,5,0.36,0.0,0.76,0.0,0.0,0.0
 News Stories,correctness,q4_k_m,5,0.36,0.0,0.76,0.0,0.0,0.0

@@ -1,4 +1,4 @@
 quant,claims_total,claims_correct,claims_incorrect,claims_unsupported
-fp16,195.0,161.0,0.0,34.0
-q8_0,196.0,164.0,0.0,32.0
-q4_k_m,190.0,159.0,0.0,31.0
+fp16,194.0,160.0,0.0,34.0
+q8_0,195.0,163.0,0.0,32.0
+q4_k_m,189.0,158.0,0.0,31.0

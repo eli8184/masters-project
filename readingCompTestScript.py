@@ -1,6 +1,7 @@
 import csv
 import json
 import random
+import re
 import sys
 from pathlib import Path
 from datasets import load_dataset
@@ -87,10 +88,36 @@ def expected_output(item) -> str:
     return item["answer"]
 
 
+# A first sentence saying the document does not contain the answer, in the model's own words
+# (e.g. "The document does not mention specific measures for ...")
+REWORDED_REFUSAL = re.compile(
+    r"\b(document|text|article|passage)\b[^.]{0,150}\b(does not|doesn't|did not|is not|isn't)\b[^.]{0,20}"
+    r"\b(mention|state|stated|provide|specify|specified|say|contain|include|discuss|address|describe|explain)"
+    r"|\bnot (explicitly )?(mentioned|stated|provided|specified|discussed|addressed) in the (document|text)",
+    re.IGNORECASE,
+)
+# A refusal followed by an answer anyway ("..., but it notes ...", "However, it can be inferred ...")
+HEDGE = re.compile(r"\b(however|but|although|it can be inferred|this implies|suggest)", re.IGNORECASE)
+
+
+def refusal_kind(answer: str) -> str:
+    # "exact": the instructed reply (matched loosely: case, quotes, punctuation)
+    # "reworded": only the first sentence, saying the document does not contain the answer
+    # "hedged": says so in the first sentence, then answers anyway
+    # "": an answer
+    if "answer is not found in the document" in answer.lower():
+        return "exact"
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", answer.strip()) if s]
+    if not sentences or not REWORDED_REFUSAL.search(sentences[0]):
+        return ""
+    if len(sentences) == 1 and not HEDGE.search(sentences[0].split(",", 1)[-1] if "," in sentences[0] else ""):
+        return "reworded"
+    return "hedged"
+
+
 def is_refusal(answer: str) -> bool:
-    # True if the model said the answer is not in the document. Matches the instructed reply
-    # loosely (case, quotes, trailing punctuation) so formatting slips still count as refusals.
-    return "answer is not found in the document" in answer.lower()
+    # A clear refusal, in the instructed words or the model's own. Hedged answers count as answers.
+    return refusal_kind(answer) in ("exact", "reworded")
 
 
 # The quantization levels under comparison. Models that are not pulled locally are skipped.

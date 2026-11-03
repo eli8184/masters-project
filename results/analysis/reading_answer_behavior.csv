@@ -1,4 +1,4 @@
-quant,answered,hallucinated,wrong_refusal
-fp16,60,14,1
-q8_0,60,14,1
-q4_k_m,60,14,1
+quant,answered,correct_refusal,hallucinated,hedged_refusal,wrong_refusal
+fp16,60,1,12,1,1
+q8_0,60,1,12,1,1
+q4_k_m,60,1,12,1,1

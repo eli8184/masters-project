@@ -7,7 +7,7 @@ import ollama
 from datasets import load_dataset
 
 from readingCompJudge import JUDGE_MODEL, JUDGE_OPTIONS, answer_behavior
-from readingCompTestScript import DATASET_NAME, DATASET_SPLIT, NOT_FOUND_ANSWER, RESULTS_DIR, is_refusal
+from readingCompTestScript import DATASET_NAME, DATASET_SPLIT, NOT_FOUND_ANSWER, RESULTS_DIR, refusal_kind
 
 # Fact-level grading, run after readingCompJudge.py:
 #   accuracy:  X of Y, where Y are the key facts a fully correct answer must state
@@ -147,7 +147,7 @@ def load_key_facts(client, items: dict) -> dict:
 def grade_row(client, row, item, facts: list[str]) -> dict:
     reference = item["answer"]
     answerable = reference != NOT_FOUND_ANSWER
-    behavior = answer_behavior(answerable, is_refusal(row["actual_output"]))
+    behavior = answer_behavior(answerable, refusal_kind(row["actual_output"]))
     result = dict.fromkeys(FACT_FIELDS, "")
     result.update(reference_answer=reference, answer_behavior=behavior, key_facts_total=len(facts))
 
