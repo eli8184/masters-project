@@ -266,6 +266,22 @@ q4_k_m              9.457               10.727                0.320             
 
 # Run-to-run variance (sampled runs, temperature 0.6)
 
-   metric quant  runs  mean  sd   min   max
-pass_rate  fp16     1 0.733 NaN 0.733 0.733
-   solved  fp16     1 0.000 NaN 0.000 0.000
+       metric  quant  runs  mean    sd   min   max
+  correctness   fp16    10 0.715 0.009 0.700 0.725
+  correctness   q8_0    10 0.711 0.008 0.697 0.721
+  correctness q4_k_m    10 0.719 0.016 0.677 0.735
+fact_accuracy   fp16    10 0.743 0.009 0.729 0.756
+fact_accuracy   q8_0    10 0.742 0.013 0.720 0.762
+fact_accuracy q4_k_m    10 0.741 0.014 0.707 0.756
+    pass_rate   fp16    10 0.463 0.028 0.422 0.504
+    pass_rate   q8_0    10 0.465 0.024 0.442 0.507
+    pass_rate q4_k_m    10 0.488 0.030 0.440 0.537
+       solved   fp16    10 0.240 0.024 0.200 0.280
+       solved   q8_0    10 0.247 0.030 0.200 0.293
+       solved q4_k_m    10 0.257 0.043 0.160 0.307
+    soundness   fp16    10 0.866 0.014 0.834 0.882
+    soundness   q8_0    10 0.862 0.013 0.834 0.882
+    soundness q4_k_m    10 0.863 0.017 0.841 0.886
+     token_f1   fp16    10 0.340 0.006 0.328 0.347
+     token_f1   q8_0    10 0.342 0.009 0.325 0.357
+     token_f1 q4_k_m    10 0.348 0.016 0.308 0.366
