@@ -96,25 +96,33 @@ def latency_table(data: pd.DataFrame) -> pd.DataFrame:
     return table.reset_index()
 
 
-def variance_table(sampled_dir: Path) -> pd.DataFrame:
-    # Each sampled run's mean per quantization, then the spread of those means across runs
-    per_run = []
-    for run_dir in sorted(sampled_dir.glob("seed_*")):
-        for pattern, metrics in VARIANCE_METRICS.items():
+def variance_table(sampled_dir: Path) -> tuple[pd.DataFrame, list[str]]:
+    # Each sampled run's mean per quantization, then the spread of those means across runs.
+    # A run's file counts only if it has every item of the main (greedy) run: an interrupted or
+    # still-running file would average over a different subset of items. Skipped files are returned.
+    per_run, skipped = [], []
+    for pattern, metrics in VARIANCE_METRICS.items():
+        main = load(pattern)
+        expected = main.groupby("quant", observed=True).size() if not main.empty else pd.Series(dtype=int)
+        for run_dir in sorted(sampled_dir.glob("seed_*")):
             data = load(pattern, run_dir)
-            for metric in metrics:
-                if data.empty or metric not in data:
+            if data.empty:
+                continue
+            for quant, rows in data.groupby("quant", observed=True):
+                if quant not in expected or len(rows) != expected[quant]:
+                    skipped.append(f"{run_dir.name} {pattern} [{quant}]: {len(rows)}/{expected.get(quant, '?')} items")
                     continue
-                values = pd.to_numeric(data[metric], errors="coerce")
-                for quant, mean in values.groupby(data["quant"], observed=True).mean().items():
-                    per_run.append({"run": run_dir.name, "metric": metric, "quant": quant, "mean": mean})
+                for metric in metrics:
+                    if metric in rows:
+                        per_run.append({"run": run_dir.name, "metric": metric, "quant": quant,
+                                        "mean": pd.to_numeric(rows[metric], errors="coerce").mean()})
     if not per_run:
-        return pd.DataFrame()
+        return pd.DataFrame(), skipped
     per_run = pd.DataFrame(per_run)
     per_run["quant"] = pd.Categorical(per_run["quant"], QUANT_ORDER, ordered=True)
     table = per_run.groupby(["metric", "quant"], observed=True)["mean"].agg(
         runs="count", mean="mean", sd="std", min="min", max="max").reset_index()
-    return table
+    return table, skipped
 
 
 def fmt(frame: pd.DataFrame) -> str:
@@ -186,10 +194,12 @@ if __name__ == "__main__":
             table.to_csv(OUT_DIR / f"{name}.csv", index=False)
             report += [f"## {name} (seconds)", "", fmt(table), ""]
 
-    variance = variance_table(RESULTS_DIR / "sampled")
+    variance, skipped = variance_table(RESULTS_DIR / "sampled")
     if not variance.empty:
         variance.to_csv(OUT_DIR / "variance_across_sampled_runs.csv", index=False)
         report += ["# Run-to-run variance (sampled runs, temperature 0.6)", "", fmt(variance), ""]
+    if skipped:
+        report += ["Incomplete sampled runs left out of the variance table:", *[f"  {s}" for s in skipped], ""]
 
     (OUT_DIR / "summary.txt").write_text("\n".join(report), encoding="utf-8")
     print("\n".join(report))
