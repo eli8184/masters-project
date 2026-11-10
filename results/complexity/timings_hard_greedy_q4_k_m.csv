@@ -1,0 +1,840 @@
+run,quant,question_id,question_title,difficulty,mode,case,kind,input_n,input_max_log10,status,seconds,repeats,error
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,1,public,8,0.6,passed,9.167008101940155e-06,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,2,public,8,0.48,passed,9.292038157582283e-06,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,3,public,34,1.26,passed,5.3625088185071945e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,4,private,8,1.0,passed,1.0124873369932175e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,5,private,9,1.3,passed,9.084120392799377e-06,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,6,private,149,0.7,passed,0.0009177499450743198,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,7,private,10,0.3,wrong_answer,7.999828085303307e-06,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,8,private,944,1.04,passed,0.044754874892532825,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,9,private,15,0.78,wrong_answer,1.5666941180825233e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,10,private,8,0.78,wrong_answer,8.00006091594696e-06,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,11,private,116,1.0,passed,0.0005661249160766602,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,12,private,942,1.04,passed,0.04450729093514383,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,13,private,877,0.85,passed,0.04460562509484589,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,14,private,152,1.15,passed,0.001317499903962016,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,15,private,866,0.48,passed,0.060676584020256996,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,16,private,19,1.2,passed,3.6708079278469086e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,17,private,7,0.3,passed,1.4875084161758423e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,18,private,12,0.85,wrong_answer,1.837499439716339e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,19,private,7,0.48,passed,1.5208031982183456e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,20,private,13,1.23,passed,2.2582942619919777e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,21,private,16,1.26,passed,3.179209306836128e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,22,private,908,1.11,passed,0.06637070793658495,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,23,private,4,0.95,passed,1.191580668091774e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,24,private,166,1.18,passed,0.001962000038474798,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,25,private,3,0.3,passed,1.154094934463501e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,26,private,13,1.08,passed,2.204091288149357e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,27,private,6,0.3,passed,2.2249994799494743e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,28,private,5,0.6,passed,1.2459000572562218e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,29,private,154,1.18,passed,0.001444375142455101,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,30,private,4,1.23,passed,1.7333077266812325e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,31,private,12,1.3,passed,2.195918932557106e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,32,private,10,0.6,wrong_answer,2.1792016923427582e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,33,private,7,1.28,passed,1.3625016435980797e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,34,private,9,1.3,passed,1.3292068615555763e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,35,private,15,0.95,passed,2.7999980375170708e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,36,private,159,0.3,passed,0.0014682919718325138,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,37,private,146,1.28,passed,0.001436042133718729,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,38,private,13,1.2,passed,2.3209024220705032e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,39,private,17,1.0,wrong_answer,2.987496554851532e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,40,private,838,0.48,passed,0.057610583025962114,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,41,private,6,0.3,passed,1.3625016435980797e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,42,private,4,1.11,passed,1.1458992958068848e-05,5,
+greedy,q4_k_m,abc386_f,Operate K,hard,stdio,43,private,19,0.85,passed,3.541610203683376e-05,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,1,public,4,0.48,wrong_answer,2.1669548004865646e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,2,public,2,0.3,wrong_answer,1.9171275198459625e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,3,public,8,0.7,wrong_answer,2.6670750230550766e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,4,private,10,0.78,wrong_answer,2.9581133276224136e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,5,private,198,2.0,wrong_answer,2.9292190447449684e-05,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,6,private,190756,4.98,wrong_answer,0.033792875008657575,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,7,private,18,1.0,wrong_answer,4.292000085115433e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,8,private,18,1.0,wrong_answer,4.749977961182594e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,9,private,196848,4.99,wrong_answer,0.05696162488311529,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,10,private,1450,2.86,wrong_answer,0.000277083832770586,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,11,private,576,2.46,wrong_answer,0.00012341700494289398,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,12,private,1096,2.74,wrong_answer,0.00021399999968707561,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,13,private,8,0.7,wrong_answer,4.292000085115433e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,14,private,1998,3.0,wrong_answer,0.00040641683153808117,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,15,private,198,2.0,wrong_answer,3.800005652010441e-05,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,16,private,510,2.41,wrong_answer,9.562494233250618e-05,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,17,private,12,0.85,wrong_answer,5.084089934825897e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,18,private,199998,5.0,wrong_answer,0.06110808299854398,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,19,private,8,0.7,wrong_answer,7.00005330145359e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,20,private,700,2.55,wrong_answer,0.0001497080083936453,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,21,private,18,1.0,wrong_answer,6.833113729953766e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,22,private,8,0.7,wrong_answer,7.916940376162529e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,23,private,99998,4.7,wrong_answer,0.034940583165735006,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,24,private,8,0.7,wrong_answer,4.749977961182594e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,25,private,199998,5.0,wrong_answer,0.06426883302628994,3,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,26,private,16,0.95,wrong_answer,6.2498729676008224e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,27,private,16,0.95,wrong_answer,6.832880899310112e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,28,private,12,0.85,wrong_answer,7.58306123316288e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,29,private,2,0.3,wrong_answer,3.62517312169075e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,30,private,8,0.7,wrong_answer,4.582805559039116e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,31,private,1642,2.91,wrong_answer,0.00031516607850790024,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,32,private,1998,3.0,wrong_answer,0.000436166999861598,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,33,private,14,0.9,wrong_answer,5.95790334045887e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,34,private,1702,2.93,wrong_answer,0.0003115828149020672,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,35,private,19998,4.0,wrong_answer,0.004438749980181456,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,36,private,198,2.0,wrong_answer,3.8624973967671394e-05,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,37,private,12,0.85,wrong_answer,6.333924829959869e-06,5,
+greedy,q4_k_m,3532,time-taken-to-mark-all-nodes,hard,function,38,private,7846,3.59,wrong_answer,0.0017107089515775442,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,1,public,12,0.6,wrong_answer,2.6042107492685318e-05,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,2,public,6,0.6,wrong_answer,5.830079317092896e-07,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,3,private,53530,3.02,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,4,private,10002,4.0,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,5,private,1002,2.62,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,6,private,100002,4.11,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,7,private,10002,3.0,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,8,private,100002,4.38,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,9,private,1002,2.58,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,10,private,100002,0.78,wrong_answer,0.23010458308272064,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,11,private,1002,2.64,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,12,private,1002,1.83,wrong_answer,1.6940802501048893,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,13,private,102,1.04,wrong_answer,0.0009313330519944429,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,14,private,100002,4.7,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,15,private,100002,5.0,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,16,private,12,0.78,wrong_answer,0.00014525000005960464,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,17,private,100002,0.78,wrong_answer,0.2414740000385791,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,18,private,100002,5.0,wrong_answer,0.0005405000410974026,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,19,private,12,2.0,wrong_answer,0.0025972919538617134,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,20,private,5002,3.7,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,21,private,100002,4.7,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,22,private,7,0.6,wrong_answer,1.4541903510689735e-05,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,23,private,12,1.71,wrong_answer,1.1669471859931946e-06,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,24,private,87,1.52,wrong_answer,0.01109116687439382,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,25,private,546,1.58,wrong_answer,0.17797300009988248,5,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,26,private,100002,3.58,timeout,6,1,
+greedy,q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,function,27,private,1002,2.62,timeout,6,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,1,public,11,0.6,wrong_answer,1.650000922381878e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,2,public,20,0.85,wrong_answer,2.1958956494927406e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,3,public,2,0.6,wrong_answer,1.695798709988594e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,4,private,59,1.3,wrong_answer,4.3042004108428955e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,5,private,29,1.0,wrong_answer,2.5582965463399887e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,6,private,17,0.78,wrong_answer,2.1042069420218468e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,7,private,35,1.08,wrong_answer,3.179209306836128e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,8,private,3290,3.04,wrong_answer,0.001732582924887538,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,9,private,2771,2.97,wrong_answer,0.0015350407920777798,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,10,private,2,0.6,wrong_answer,1.6333069652318954e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,11,private,35,1.08,wrong_answer,3.258301876485348e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,12,private,563087,5.27,wrong_answer,0.6036642920225859,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,13,private,556067,5.27,wrong_answer,0.31078279204666615,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,14,private,565025,5.27,wrong_answer,0.7969596670009196,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,15,private,23,0.9,wrong_answer,2.3582950234413147e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,16,private,23,0.9,wrong_answer,2.133287489414215e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,17,private,53,1.26,wrong_answer,4.687486216425896e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,18,private,1577,2.72,wrong_answer,0.0009357498493045568,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,19,private,2,0.78,wrong_answer,2.0792009308934212e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,20,private,23,0.9,wrong_answer,2.4707987904548645e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,21,private,77,1.41,wrong_answer,6.0125021263957024e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,22,private,23,0.9,wrong_answer,2.3083994165062904e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,23,private,596339,5.3,wrong_answer,1.52323929220438,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,24,private,74,1.4,wrong_answer,5.27920201420784e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,25,private,17,0.78,wrong_answer,2.1791085600852966e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,26,private,35,1.08,wrong_answer,3.191712312400341e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,27,private,3260,3.04,wrong_answer,0.0018794999923557043,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,28,private,53,1.26,wrong_answer,4.0041981264948845e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,29,private,38,1.11,wrong_answer,3.179209306836128e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,30,private,23,0.9,wrong_answer,2.5124987587332726e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,31,private,35,1.08,wrong_answer,2.8749927878379822e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,32,private,17,0.78,wrong_answer,4.491605795919895e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,33,private,3959,3.12,wrong_answer,0.0020927919540554285,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,34,private,8,0.48,wrong_answer,1.4999881386756897e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,35,private,152,1.88,wrong_answer,0.0004876670427620411,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,36,private,587315,5.29,wrong_answer,0.5700408751145005,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,37,private,5,0.78,wrong_answer,1.9707949832081795e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,38,private,3662,3.09,wrong_answer,0.0018909159116446972,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,39,private,5036,3.23,wrong_answer,0.002146083163097501,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,40,private,17,0.78,wrong_answer,2.0042061805725098e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,41,private,540614,5.26,wrong_answer,0.8007370000705123,1,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,42,private,8,0.48,wrong_answer,1.574982888996601e-05,5,
+greedy,q4_k_m,arc188_c,Honest or Liar or Confused,hard,stdio,43,private,47,1.2,wrong_answer,3.1499890610575676e-05,5,
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,1,public,15,0.78,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,2,public,18,4.0,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,3,public,33,1.04,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,4,private,592167,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,5,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,6,private,586503,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,7,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,8,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,9,private,571119,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,10,private,584334,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,11,private,559215,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,12,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,13,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,14,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,15,private,559701,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,16,private,566274,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,17,private,545331,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,18,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,19,private,568896,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,20,private,558636,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,21,private,589719,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,22,private,597621,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,23,private,573765,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,24,private,592275,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,25,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,26,private,543246,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,27,private,551895,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc346_e,Paint,hard,stdio,28,private,600003,5.3,runtime_error,,1,KeyError: 0
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,1,public,10,0.78,wrong_answer,1.7582904547452927e-05,5,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,2,public,15,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,3,public,7,0.7,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,4,private,4,8.75,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,5,private,5,8.92,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,6,private,6482,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,7,private,22266,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,8,private,66157,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,9,private,136137,8.98,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,10,private,137715,8.99,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,11,private,130716,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,12,private,400002,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,13,private,400002,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,14,private,400002,9.0,timeout,6,1,
+greedy,q4_k_m,abc340_e,Mancala 2,hard,stdio,15,private,400002,9.0,timeout,6,1,
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,1,public,2,0.6,runtime_error,,1,ValueError: invalid literal for int() with base 10: '3 1'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,2,private,2,0.48,runtime_error,,1,ValueError: invalid literal for int() with base 10: '2 1'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,3,private,2,0.48,runtime_error,,1,ValueError: invalid literal for int() with base 10: '2 2'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,4,private,2,0.6,runtime_error,,1,ValueError: invalid literal for int() with base 10: '3 1'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,5,private,2,0.6,runtime_error,,1,ValueError: invalid literal for int() with base 10: '3 3'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,6,private,2,0.7,runtime_error,,1,ValueError: invalid literal for int() with base 10: '4 1'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,7,private,2,0.7,runtime_error,,1,ValueError: invalid literal for int() with base 10: '4 2'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,8,private,2,0.7,runtime_error,,1,ValueError: invalid literal for int() with base 10: '4 3'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,9,private,2,0.7,runtime_error,,1,ValueError: invalid literal for int() with base 10: '4 4'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,10,private,2,2.0,runtime_error,,1,ValueError: invalid literal for int() with base 10: '100 30'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,11,private,2,2.0,runtime_error,,1,ValueError: invalid literal for int() with base 10: '100 93'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,12,private,2,2.0,runtime_error,,1,ValueError: invalid literal for int() with base 10: '100 89'
+greedy,q4_k_m,abc337_e,Bad Juice,hard,stdio,13,private,2,2.0,runtime_error,,1,ValueError: invalid literal for int() with base 10: '100 100'
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,1,public,18,1.0,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,2,public,21,1.18,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,3,private,6,1.41,wrong_answer,6.58305361866951e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,4,private,18,1.52,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,5,private,18,1.64,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,6,private,21,1.71,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,7,private,24,1.71,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,8,private,150000,4.7,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,9,private,27,1.7,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,10,private,9,0.78,wrong_answer,7.166992872953415e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,11,private,34746,9.0,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,12,private,12,9.0,wrong_answer,1.2458069249987602e-05,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,13,private,12,1.65,wrong_answer,1.0791933164000511e-05,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,14,private,30,1.69,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,15,private,6,9.0,wrong_answer,4.834029823541641e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,16,private,6,1.64,wrong_answer,4.624947905540466e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,17,private,6,9.0,wrong_answer,5.292007699608803e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,18,private,6,1.04,wrong_answer,5.791895091533661e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,19,private,20574,5.03,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,20,private,150000,4.7,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,21,private,15,1.7,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,22,private,18,1.52,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,23,private,21,1.69,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,24,private,30,1.71,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,25,private,24,1.66,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,26,private,15,1.56,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,27,private,12,1.49,wrong_answer,9.58307646214962e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,28,private,9,1.65,wrong_answer,7.457798346877098e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,29,private,21408,9.0,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,30,private,79257,9.0,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,31,private,30,1.71,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,32,private,6,1.34,wrong_answer,4.958827048540115e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,33,private,27,1.7,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,34,private,12,1.7,wrong_answer,1.0750023648142815e-05,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,35,private,6,9.0,wrong_answer,5.458015948534012e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,36,private,30,1.71,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,37,private,42072,9.0,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,38,private,22497,9.0,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,39,private,6,0.3,wrong_answer,6.166053935885429e-06,5,
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,40,private,24,1.61,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,41,private,19398,5.03,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,function,42,private,27,1.71,runtime_error,,1,IndexError: list assignment index out of range
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,1,public,10,0.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,2,public,13,0.78,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,3,private,50002,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,4,private,112497,4.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,5,private,137536,4.61,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,6,private,18,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,7,private,17,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,8,private,166939,4.65,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,9,private,77434,4.4,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,10,private,134,1.59,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,11,private,301,2.43,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,12,private,160,1.86,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,13,private,715,2.75,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,14,private,15,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,15,private,39127,4.58,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,16,private,16,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,17,private,183328,4.4,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,18,private,100986,4.09,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,19,private,18,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,20,private,8,0.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,21,private,120632,4.3,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,22,private,13,0.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,23,private,15,0.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,24,private,127530,4.59,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,25,private,86196,4.45,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,26,private,133709,4.17,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,27,private,22583,4.34,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,28,private,150000,4.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,29,private,200000,4.7,passed,0.013648583088070154,5,
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,30,private,175000,4.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,31,private,63,1.41,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,32,private,55826,4.49,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,33,private,14,0.7,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,34,private,105995,4.4,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,35,private,306,1.79,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,36,private,15,0.6,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,3527,alternating-groups-iii,hard,function,37,private,253,1.56,runtime_error,,1,"ValueError: not enough values to unpack (expected 3, got 2)"
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,1,public,7,0.7,wrong_answer,1.5083933249115944e-05,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,2,public,15,0.95,wrong_answer,2.5499844923615456e-05,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,3,public,27,1.18,wrong_answer,3.966689109802246e-05,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,4,public,39,1.32,wrong_answer,8.204206824302673e-05,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,5,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,6,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,7,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,8,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,9,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,10,private,223,2.05,wrong_answer,0.0015111658722162247,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,11,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,12,private,499995,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,13,private,407,2.31,wrong_answer,0.004640666069462895,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,14,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,15,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,16,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,17,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,18,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,19,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,20,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,21,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,22,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,23,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,24,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,25,private,499995,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,26,private,499995,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,27,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,28,private,795,2.6,wrong_answer,0.028790291864424944,5,
+greedy,q4_k_m,arc183_d,Keep Perfectly Matched,hard,stdio,29,private,499999,5.4,timeout,6,1,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,1,public,7,0.48,wrong_answer,1.4999881386756897e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,2,public,9,0.6,passed,1.7625046893954277e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,3,public,103,1.08,wrong_answer,0.00013287505134940147,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,4,private,75,1.08,wrong_answer,0.00012083305045962334,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,5,private,12,1.08,passed,2.4292152374982834e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,6,private,83,1.04,wrong_answer,8.312496356666088e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,7,private,23,0.78,wrong_answer,3.6624958738684654e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,8,private,33,0.85,wrong_answer,4.691700451076031e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,9,private,9,0.6,passed,1.8875114619731903e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,10,private,7,0.95,passed,1.6999896615743637e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,11,private,5,0.7,passed,1.1999858543276787e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,12,private,9,0.6,wrong_answer,2.1750107407569885e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,13,private,28,0.78,wrong_answer,4.512513987720013e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,14,private,52,0.9,wrong_answer,8.558295667171478e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,15,private,45,0.9,wrong_answer,5.050003528594971e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,16,private,4,0.85,passed,1.795799471437931e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,17,private,6,0.7,passed,1.4416873455047607e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,18,private,93,1.04,wrong_answer,9.516719728708267e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,19,private,6,0.6,wrong_answer,1.595797948539257e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,20,private,9,0.7,wrong_answer,2.3167114704847336e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,21,private,5,0.9,passed,1.670815981924534e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,22,private,5,0.48,passed,1.3958895578980446e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,23,private,7,0.48,wrong_answer,2.1625077351927757e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,24,private,33,1.08,passed,3.800005652010441e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,25,private,75,1.08,wrong_answer,7.808301597833633e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,26,private,13,1.08,passed,2.2958964109420776e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,27,private,39,1.04,passed,4.966696724295616e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,28,private,13,1.08,passed,3.88328917324543e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,29,private,28,0.78,passed,2.9916875064373016e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,30,private,6,0.95,passed,1.5666941180825233e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,31,private,9,1.08,passed,2.237502485513687e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,32,private,6,1.04,passed,1.5333062037825584e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,33,private,39,0.85,wrong_answer,5.212496034801006e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,34,private,9,0.95,passed,2.2167107090353966e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,35,private,5,0.85,passed,1.8208986148238182e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,36,private,103,1.04,wrong_answer,0.0001237092074006796,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,37,private,6,0.95,passed,1.737498678267002e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,38,private,9,0.85,passed,2.0999927073717117e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,39,private,6,1.08,passed,2.1750107407569885e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,40,private,6,0.6,passed,2.174987457692623e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,41,private,9,0.85,passed,2.0042061805725098e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,42,private,7,0.48,passed,1.9790837541222572e-05,5,
+greedy,q4_k_m,abc378_d,Count Simple Paths,hard,stdio,43,private,93,1.04,wrong_answer,0.00011783302761614323,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,1,public,5,0.6,passed,7.082941010594368e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,2,public,7,0.6,wrong_answer,8.958159014582634e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,3,public,5,0.48,passed,4.333211109042168e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,4,private,139,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,5,private,5,0.48,passed,4.624947905540466e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,6,private,205,2.01,passed,0.002647707937285304,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,7,private,61,2.58,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,8,private,105,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,9,private,67,2.58,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,10,private,3,0.48,passed,3.6249402910470963e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,11,private,3,0.48,passed,3.6670826375484467e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,12,private,65,2.59,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,13,private,601,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,14,private,7,0.6,wrong_answer,9.334180504083633e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,15,private,205,2.59,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,16,private,305,4.04,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,17,private,193,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,18,private,9,0.7,wrong_answer,1.2041069567203522e-05,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,19,private,5,0.48,passed,4.041008651256561e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,20,private,205,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,21,private,5,0.6,passed,5.792127922177315e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,22,private,601,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,23,private,601,2.48,wrong_answer,5.447074125055224,1,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,24,private,5,0.6,passed,6.3749030232429504e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,25,private,175,2.58,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,26,private,5,0.6,passed,7.709022611379623e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,27,private,61,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,28,private,29,1.97,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,29,private,7,0.6,wrong_answer,7.792143151164055e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,30,private,5,0.48,wrong_answer,6.624963134527206e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,31,private,3,0.48,passed,4.667090252041817e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,32,private,3,0.48,passed,4.250090569257736e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,33,private,55,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,34,private,5,0.85,wrong_answer,2.174987457692623e-05,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,35,private,7,0.6,wrong_answer,9.292038157582283e-06,5,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,36,private,105,3.04,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,37,private,145,2.0,wrong_answer,0.11271162517368793,3,
+greedy,q4_k_m,3460,count-the-number-of-inversions,hard,function,38,private,387,2.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,1,public,2,1.38,passed,0.0053468330297619104,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,2,private,2,1.36,passed,0.004819459049031138,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,3,private,2,1.41,passed,0.007508416892960668,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,4,private,2,1.59,passed,1.1092615409288555,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,5,private,2,1.52,passed,0.4699488750193268,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,6,private,2,1.81,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,7,private,2,1.62,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,8,private,2,1.67,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,9,private,2,1.9,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,10,private,2,1.98,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,11,private,2,1.6,passed,0.9078129171393812,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,12,private,2,1.68,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,13,private,2,1.72,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,14,private,2,1.9,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,15,private,2,1.71,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,16,private,2,1.48,passed,0.015397833194583654,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,17,private,2,1.32,passed,0.0002457501832395792,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,18,private,2,1.59,passed,1.167335833888501,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,19,private,2,2.02,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,20,private,2,2.05,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,21,private,2,1.11,passed,8.64171888679266e-05,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,22,private,2,1.96,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,23,private,2,1.72,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,24,private,2,1.43,passed,0.008450415916740894,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,25,private,2,1.98,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,26,private,2,2.03,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,27,private,2,1.6,passed,1.5421388330869377,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,28,private,2,2.05,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,29,private,2,2.08,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,30,private,2,1.67,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,31,private,2,1.6,passed,1.323080041911453,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,32,private,2,1.79,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,33,private,2,1.95,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,34,private,2,1.32,passed,0.00026220898143947124,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,35,private,2,1.4,passed,0.006045292131602764,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,36,private,2,1.68,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,37,private,2,1.63,timeout,6,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,38,private,2,1.51,passed,0.5800437920261174,1,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,39,private,2,1.2,passed,0.00014233402907848358,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,40,private,2,1.08,passed,7.15828500688076e-05,5,
+greedy,q4_k_m,abc382_d,Keep Distance,hard,stdio,41,private,2,1.34,passed,0.0037698340602219105,5,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,1,public,6,0.6,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,2,public,13,2.0,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,3,public,19,3.98,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,4,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,5,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,6,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,7,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,8,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,9,private,108155,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,10,private,192932,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,11,private,193181,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,12,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,13,private,134257,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,14,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,15,private,4,5.2,passed,1.3082986697554588e-05,5,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,16,private,129174,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,17,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,18,private,200003,5.3,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,19,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,20,private,161317,6.02,timeout,6,1,
+greedy,q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,stdio,21,private,200003,6.02,timeout,6,1,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,1,public,4,0.6,wrong_answer,4.749977961182594e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,2,public,4,0.78,wrong_answer,4.334142431616783e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,3,public,4,0.9,wrong_answer,6.417045369744301e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,4,private,101,1.11,wrong_answer,2.704095095396042e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,5,private,101,2.0,wrong_answer,0.0012021251022815704,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,6,private,101,3.99,wrong_answer,0.0003243330866098404,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,7,private,60,3.98,passed,0.000248083146288991,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,8,private,8,1.04,wrong_answer,5.166977643966675e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,9,private,101,1.04,wrong_answer,2.154218964278698e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,10,private,10,1.04,wrong_answer,5.082925781607628e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,11,private,95,3.98,passed,0.000223665963858366,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,12,private,5,0.95,wrong_answer,3.2088719308376312e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,13,private,4,0.95,passed,3.1669624149799347e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,14,private,3,0.78,wrong_answer,4.540896043181419e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,15,private,101,4.0,passed,4.1041988879442215e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,16,private,101,1.04,wrong_answer,2.2750115022063255e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,17,private,6,0.95,wrong_answer,3.3748801797628403e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,18,private,5,1.26,wrong_answer,1.6666948795318604e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,19,private,101,1.18,wrong_answer,1.5042023733258247e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,20,private,101,3.99,passed,0.00017066695727407932,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,21,private,18,1.96,wrong_answer,0.0001105419360101223,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,22,private,46,4.0,passed,1.4249933883547783e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,23,private,2,0.3,wrong_answer,2.375105395913124e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,24,private,6,1.0,wrong_answer,6.666174158453941e-06,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,25,private,101,2.0,wrong_answer,4.5625027269124985e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,26,private,101,1.48,wrong_answer,7.087504491209984e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,27,private,101,1.04,wrong_answer,1.591700129210949e-05,5,
+greedy,q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,function,28,private,6,0.85,wrong_answer,5.790963768959045e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,1,public,8,1.2,wrong_answer,4.58303838968277e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,2,public,6,0.3,passed,3.3329706639051437e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,3,private,20,2.0,wrong_answer,1.254095695912838e-05,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,4,private,68,4.0,wrong_answer,0.0001451659481972456,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,5,private,58412,8.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,6,private,20,8.0,wrong_answer,1.4040851965546608e-05,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,7,private,20000,2.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,8,private,20,8.0,passed,1.1458061635494232e-05,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,9,private,20000,4.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,10,private,12,1.04,wrong_answer,6.041955202817917e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,11,private,131700,3.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,12,private,200000,8.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,13,private,65678,3.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,14,private,90,4.0,wrong_answer,0.00024383305571973324,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,15,private,6,0.48,passed,2.5830231606960297e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,16,private,22748,3.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,17,private,73566,3.0,timeout,6,1,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,18,private,20,1.98,wrong_answer,1.195794902741909e-05,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,19,private,20,0.3,passed,1.1167023330926895e-05,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,20,private,2,0.0,runtime_error,,1,TypeError: cannot unpack non-iterable int object
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,21,private,8,3.11,wrong_answer,5.832873284816742e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,22,private,6,6.0,passed,3.125052899122238e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,23,private,200,8.0,wrong_answer,0.0008351248688995838,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,24,private,6,5.97,passed,3.00002284348011e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,25,private,14,1.97,wrong_answer,7.3749106377363205e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,26,private,6,4.0,passed,3.4170225262641907e-06,5,
+greedy,q4_k_m,3344,minimize-manhattan-distances,hard,function,27,private,138452,3.0,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,1,public,4,0.3,passed,3.209104761481285e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,2,public,4,0.48,wrong_answer,4.125060513615608e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,3,public,4,0.6,wrong_answer,3.1669624149799347e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,4,private,100001,0.48,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,5,private,6,1.04,passed,4.166038706898689e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,6,private,15351,9.0,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,7,private,6,0.7,wrong_answer,4.332978278398514e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,8,private,6,1.93,passed,6.207963451743126e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,9,private,10001,9.0,timeout,8.034983959048986,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,10,private,6,0.78,passed,4.20818105340004e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,11,private,39701,9.0,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,12,private,6,1.0,wrong_answer,4.083849489688873e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,13,private,6,1.93,passed,5.916925147175789e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,14,private,100001,1.7,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,15,private,6,1.0,passed,4.959059879183769e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,16,private,6,1.04,wrong_answer,3.999797627329826e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,17,private,6,1.04,wrong_answer,4.417030140757561e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,18,private,6,2.0,passed,4.37488779425621e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,19,private,6,1.87,passed,4.166038706898689e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,20,private,63761,9.0,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,21,private,6,0.95,wrong_answer,4.792120307683945e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,22,private,55401,9.0,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,23,private,6,0.85,wrong_answer,3.3748801797628403e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,24,private,6,1.0,wrong_answer,3.5830307751893997e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,25,private,6,1.04,wrong_answer,3.0829105526208878e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,26,private,100001,0.48,timeout,6,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,27,private,6,1.0,passed,3.915978595614433e-06,5,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,28,private,10001,0.48,wrong_answer,5.23110116715543,1,
+greedy,q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,function,29,private,79041,9.0,timeout,6,1,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,1,public,7,0.3,wrong_answer,8.5409265011549e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,2,public,5,0.48,wrong_answer,7.832888513803482e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,3,public,5,2.01,wrong_answer,5.916925147175789e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,4,private,501,inf,wrong_answer,0.032244083005934954,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,5,private,3,0.3,passed,5.667097866535187e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,6,private,3,0.3,wrong_answer,4.166038706898689e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,7,private,4,0.3,wrong_answer,4.749977961182594e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,8,private,1001,0.48,wrong_answer,0.0013564580585807562,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,9,private,4,0.0,passed,4.250090569257736e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,10,private,101,99.05,wrong_answer,0.0011690000537782907,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,11,private,1001,0.0,passed,0.0007087502162903547,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,12,private,4,0.3,wrong_answer,6.708083674311638e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,13,private,4,0.3,wrong_answer,6.20819628238678e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,14,private,3,0.3,wrong_answer,4.833098500967026e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,15,private,4,0.3,wrong_answer,4.542060196399689e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,16,private,3,1.08,passed,5.624955520033836e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,17,private,501,inf,wrong_answer,0.022805666783824563,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,18,private,3,1.08,passed,5.042180418968201e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,19,private,1001,inf,wrong_answer,0.0016661249101161957,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,20,private,3,0.3,wrong_answer,4.084082320332527e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,21,private,3,1.04,wrong_answer,3.00002284348011e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,22,private,3,0.48,passed,4.332978278398514e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,23,private,501,2.56,wrong_answer,0.0379468749742955,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,24,private,2,0.3,passed,4.499917849898338e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,25,private,2,0.3,passed,2.959044650197029e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,26,private,4,0.3,wrong_answer,5.624955520033836e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,27,private,1001,0.3,wrong_answer,0.0010318330023437738,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,28,private,3,1.04,wrong_answer,4.833098500967026e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,29,private,1001,inf,wrong_answer,0.1475799169857055,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,30,private,1001,inf,wrong_answer,0.02098849997855723,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,31,private,4,0.48,wrong_answer,7.875030860304832e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,32,private,3,1.04,wrong_answer,5.041016265749931e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,33,private,101,99.05,wrong_answer,0.0002683328930288553,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,34,private,3,1.08,passed,5.166046321392059e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,35,private,1001,2.82,wrong_answer,0.16972387512214482,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,36,private,1001,inf,wrong_answer,0.10700483387336135,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,37,private,4,0.3,wrong_answer,4.666158929467201e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,38,private,3,0.48,passed,6.416114047169685e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,39,private,4,0.48,wrong_answer,5.833106115460396e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,40,private,2,0.0,passed,3.0419323593378067e-06,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,41,private,1001,inf,wrong_answer,0.0010971250012516975,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,42,private,501,inf,wrong_answer,0.03905679192394018,5,
+greedy,q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,function,43,private,3,0.0,passed,4.249857738614082e-06,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,1,public,7,0.85,passed,1.4167046174407005e-05,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,2,public,7,0.85,wrong_answer,1.71661376953125e-05,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,3,public,9,0.95,passed,1.654098741710186e-05,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,4,private,5,0.7,wrong_answer,1.2124888598918915e-05,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,5,private,5,0.7,passed,1.2167030945420265e-05,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,6,private,29859,4.48,wrong_answer,0.03520062495954335,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,7,private,34643,4.54,wrong_answer,0.03777062497101724,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,8,private,64855,4.81,passed,0.08385070785880089,5,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,9,private,140751,5.15,passed,0.14463029196485877,2,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,10,private,267885,5.43,wrong_answer,0.36234441702254117,1,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,11,private,394263,5.6,passed,0.5707997910212725,1,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,12,private,400001,5.6,passed,0.5245887089986354,1,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,13,private,400001,5.6,passed,0.7166330001782626,1,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,14,private,400001,5.6,passed,0.8129197501111776,1,
+greedy,q4_k_m,abc338_e,Chords,hard,stdio,15,private,400001,5.6,passed,0.6269535419996828,1,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,1,public,15,0.9,wrong_answer,3.729085437953472e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,2,public,11,0.78,wrong_answer,2.3582950234413147e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,3,public,13,0.85,wrong_answer,1.7208047211170197e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,4,private,99,1.7,wrong_answer,0.00015333294868469238,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,5,private,25,1.11,wrong_answer,2.7209054678678513e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,6,private,11,0.78,wrong_answer,1.5750061720609665e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,7,private,25,1.11,passed,2.983282320201397e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,8,private,689,2.54,wrong_answer,0.004308250034227967,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,9,private,681,2.53,wrong_answer,0.004377624951303005,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,10,private,87,1.64,wrong_answer,0.00012062489986419678,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,11,private,749,2.57,wrong_answer,0.00518145808018744,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,12,private,23,1.08,passed,3.4708064049482346e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,13,private,35,1.26,wrong_answer,4.866695962846279e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,14,private,619,2.49,wrong_answer,0.004595249891281128,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,15,private,51,1.41,wrong_answer,7.104105316102505e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,16,private,7,0.6,wrong_answer,1.2791948392987251e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,17,private,691,2.54,wrong_answer,0.0049473748076707125,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,18,private,51,1.41,wrong_answer,5.837506614625454e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,19,private,675,2.53,wrong_answer,0.004487915895879269,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,20,private,51,1.41,wrong_answer,6.633298471570015e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,21,private,571,2.46,wrong_answer,0.0038518330547958612,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,22,private,35,1.26,wrong_answer,4.383292980492115e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,23,private,51,1.41,wrong_answer,6.149988621473312e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,24,private,141,1.85,wrong_answer,0.00025383406318724155,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,25,private,933,2.67,wrong_answer,0.0087376250885427,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,26,private,3,0.3,passed,1.3042008504271507e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,27,private,51,1.41,wrong_answer,5.937507376074791e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,28,private,35,1.26,wrong_answer,4.21660952270031e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,29,private,391,2.29,wrong_answer,0.0015002500731498003,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,30,private,107,1.73,wrong_answer,0.0001554158516228199,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,31,private,51,1.41,wrong_answer,7.095909677445889e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,32,private,157,1.9,wrong_answer,0.0003185418900102377,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,33,private,373,2.27,wrong_answer,0.0016982080414891243,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,34,private,55,1.45,wrong_answer,7.033301517367363e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,35,private,647,2.51,wrong_answer,0.004385416163131595,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,36,private,53,1.43,passed,5.991593934595585e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,37,private,43,1.34,wrong_answer,5.149981006979942e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,38,private,55,1.45,wrong_answer,7.516611367464066e-05,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,39,private,101,1.71,wrong_answer,0.00017091608606278896,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,40,private,91,1.66,wrong_answer,0.00014670798555016518,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,41,private,111,1.75,wrong_answer,0.00017004203982651234,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,42,private,103,1.72,wrong_answer,0.00017870799638330936,5,
+greedy,q4_k_m,abc374_g,Only One Product Name,hard,stdio,43,private,51,1.41,wrong_answer,6.391690112650394e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,1,public,21,0.78,wrong_answer,3.195810131728649e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,2,public,16,0.78,wrong_answer,3.0250055715441704e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,3,private,19,8.89,wrong_answer,3.079092130064964e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,4,private,75,9.0,wrong_answer,8.016685023903847e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,5,private,22,8.89,wrong_answer,3.38749960064888e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,6,private,19,8.64,wrong_answer,3.1041912734508514e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,7,private,479,9.0,wrong_answer,0.0004541249945759773,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,8,private,54,8.94,wrong_answer,6.879097782075405e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,9,private,675,9.0,wrong_answer,0.0005905830767005682,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,10,private,14,8.99,wrong_answer,2.8084032237529755e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,11,private,40,9.0,wrong_answer,4.316680133342743e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,12,private,64,8.99,wrong_answer,6.920890882611275e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,13,private,536,9.0,wrong_answer,0.0004706250037997961,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,14,private,71,8.99,wrong_answer,0.00010479218326508999,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,15,private,24,8.89,wrong_answer,3.333296626806259e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,16,private,40,1.04,wrong_answer,3.883405588567257e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,17,private,34,9.0,wrong_answer,4.6084169298410416e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,18,private,35,8.97,wrong_answer,5.9125013649463654e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,19,private,72,8.97,wrong_answer,8.129188790917397e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,20,private,20,8.98,wrong_answer,3.379094414412975e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,21,private,445,9.0,wrong_answer,0.0004249161574989557,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,22,private,23,8.95,wrong_answer,3.320816904306412e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,23,private,92,8.96,wrong_answer,8.899997919797897e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,24,private,25,8.98,wrong_answer,4.020915366709232e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,25,private,82,8.97,wrong_answer,7.26659782230854e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,26,private,86,8.99,wrong_answer,8.012494072318077e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,27,private,771,9.0,wrong_answer,0.0007332079112529755,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,28,private,59,8.93,wrong_answer,5.8625126257538795e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,29,private,48,8.88,wrong_answer,4.916684702038765e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,30,private,144,9.0,passed,0.00015316600911319256,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,31,private,163,9.0,wrong_answer,0.00017333310097455978,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,32,private,110,8.9,wrong_answer,0.0001099160872399807,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,33,private,8,8.59,wrong_answer,2.295803278684616e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,34,private,27,8.92,wrong_answer,3.6624958738684654e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,35,private,25,9.0,wrong_answer,3.395811654627323e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,36,private,72,8.98,wrong_answer,8.366699330508709e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,37,private,42,8.98,wrong_answer,5.5333832278847694e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,38,private,8,8.78,wrong_answer,2.2541964426636696e-05,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,39,private,103,9.0,wrong_answer,0.00011066696606576443,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,40,private,94,9.0,wrong_answer,0.00010683317668735981,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,41,private,179,8.99,wrong_answer,0.0001621670089662075,5,
+greedy,q4_k_m,abc383_e,Sum of Max Matching,hard,stdio,42,private,169,8.99,wrong_answer,0.0001674580853432417,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,1,public,5,1.04,wrong_answer,1.0165851563215256e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,2,public,7,1.23,wrong_answer,1.3750046491622925e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,3,private,20001,11.52,wrong_answer,0.045441708993166685,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,4,private,15,3.29,wrong_answer,2.5165965780615807e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,5,private,5001,11.45,wrong_answer,0.008697459008544683,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,6,private,8,3.3,wrong_answer,2.0124949514865875e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,7,private,15,3.28,wrong_answer,3.454182296991348e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,8,private,543,6.0,wrong_answer,0.0006682500243186951,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,9,private,13,3.3,wrong_answer,2.145790494978428e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,10,private,50001,11.83,wrong_answer,0.09266483294777572,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,11,private,461,6.0,wrong_answer,0.0005806251429021358,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,12,private,120001,11.55,wrong_answer,0.26292733289301395,1,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,13,private,6,3.27,wrong_answer,1.1124880984425545e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,14,private,284,6.0,wrong_answer,0.0002613749820739031,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,15,private,12,3.29,wrong_answer,2.033286727964878e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,16,private,10001,11.99,wrong_answer,0.015507499920204282,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,17,private,30001,11.92,wrong_answer,0.05241420795209706,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,18,private,9,12.0,wrong_answer,1.991703175008297e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,19,private,13,3.18,wrong_answer,2.4124979972839355e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,20,private,7,12.0,wrong_answer,1.595797948539257e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,21,private,14,3.3,wrong_answer,2.5707995519042015e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,22,private,9,3.27,wrong_answer,1.6709091141819954e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,23,private,5,12.0,passed,1.0666903108358383e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,24,private,16,3.28,wrong_answer,2.7125002816319466e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,25,private,80001,11.25,wrong_answer,0.13274524989537895,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,26,private,6,3.1,wrong_answer,1.2667151167988777e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,27,private,10,3.27,wrong_answer,1.874985173344612e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,28,private,11,3.3,wrong_answer,1.8458813428878784e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,29,private,5,12.0,passed,1.1167023330926895e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,30,private,418,6.0,wrong_answer,0.0005317500326782465,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,31,private,6,0.78,wrong_answer,1.191697083413601e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,32,private,15,3.28,wrong_answer,2.6624882593750954e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,33,private,100001,11.95,wrong_answer,0.17124933283776045,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,34,private,56,6.0,wrong_answer,6.679212674498558e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,35,private,947,6.0,wrong_answer,0.0012304589617997408,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,36,private,9,3.3,wrong_answer,1.7750076949596405e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,37,private,10,3.23,wrong_answer,1.9167084246873856e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,38,private,507,6.0,wrong_answer,0.0007157919462770224,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,39,private,300,6.0,wrong_answer,0.0003286660648882389,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,40,private,200001,11.48,wrong_answer,0.3542375830002129,1,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,41,private,8,12.0,wrong_answer,1.9040890038013458e-05,5,
+greedy,q4_k_m,arc189_b,Minimize Sum,hard,stdio,42,private,11,3.24,wrong_answer,1.9833212718367577e-05,5,
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,1,public,2,2.58,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,2,public,2,29.5,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,3,private,2,5.0,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,4,private,2,49.05,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,5,private,2,15.0,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,6,private,2,0.95,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,7,private,2,19.09,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,8,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,9,private,2,26.09,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,10,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,11,private,2,12.96,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,12,private,2,1.0,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,13,private,2,12.76,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,14,private,2,1.93,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,15,private,2,11.84,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,16,private,2,14.86,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,17,private,2,13.87,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,18,private,2,15.56,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,19,private,2,7.0,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,20,private,2,15.89,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,21,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,22,private,2,7.95,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,23,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,24,private,2,9.8,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,25,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,26,private,2,40.28,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,27,private,2,10.57,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,28,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,29,private,2,4.75,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,30,private,2,7.79,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,31,private,2,2.97,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,32,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,33,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,34,private,2,inf,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,35,private,2,10.67,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,36,private,2,1.97,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,37,private,2,2.23,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,38,private,2,15.87,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,39,private,2,10.39,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,40,private,2,15.76,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,41,private,2,14.05,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,abc379_e,Sum of All Substrings,hard,stdio,42,private,2,11.95,runtime_error,,1,TypeError: unsupported operand type(s) for -: 'str' and 'str'
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,1,public,5,1.04,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,2,public,3,0.3,passed,1.458916813135147e-06,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,3,public,4,1.04,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,4,private,3,1.41,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,5,private,2,1.28,passed,5.830079317092896e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,6,private,100000,9.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,7,private,100000,4.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,8,private,3,1.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,9,private,3,1.34,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,10,private,2,1.11,passed,7.499475032091141e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,11,private,2,1.11,wrong_answer,6.249174475669861e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,12,private,2,9.0,wrong_answer,6.66128471493721e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,13,private,100000,9.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,14,private,1000,3.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,15,private,2,0.95,wrong_answer,4.169996827840805e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,16,private,10000,6.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,17,private,2,1.26,wrong_answer,5.83939254283905e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,18,private,5000,5.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,19,private,3,1.41,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,20,private,3,1.36,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,21,private,3,1.45,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,22,private,2,1.2,wrong_answer,6.249174475669861e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,23,private,5000,5.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,24,private,2,0.85,wrong_answer,5.830079317092896e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,25,private,100000,9.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,26,private,1000,3.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,27,private,10000,6.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,28,private,1000,3.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,29,private,6,0.85,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,30,private,100000,4.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,31,private,1500,6.35,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,32,private,3,1.4,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,33,private,3,1.51,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,34,private,2,1.18,passed,2.9103830456733704e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,35,private,2,0.3,passed,3.7509016692638397e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,36,private,2,1.2,wrong_answer,3.7509016692638397e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,37,private,3,1.48,passed,1.62515789270401e-06,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,38,private,2,1.18,passed,6.668269634246826e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,39,private,2,1.15,passed,9.171199053525925e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,40,private,1000,3.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,41,private,100000,4.0,runtime_error,,1,TypeError: object of type 'int' has no len()
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,42,private,2,1.18,wrong_answer,4.998873919248581e-07,5,
+greedy,q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,function,43,private,2,1.28,wrong_answer,6.668269634246826e-07,5,
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,1,public,10,0.85,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,2,public,37,1.32,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,3,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,4,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,5,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,6,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,7,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,8,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,9,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,10,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,11,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,12,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,13,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,14,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,15,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,16,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,17,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,18,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,19,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,20,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,21,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,22,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,23,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,24,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,25,private,400002,5.3,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,26,private,308197,5.24,runtime_error,,1,IndexError: list index out of range
+greedy,q4_k_m,arc181_d,Prefix Bubble Sort,hard,stdio,27,private,400002,5.3,runtime_error,,1,IndexError: list index out of range

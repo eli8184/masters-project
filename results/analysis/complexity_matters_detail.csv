@@ -1,0 +1,17 @@
+question_id,question_title,optimal,exponent_fp16,exponent_q4_k_m,exponent_q8_0,timeouts_fp16,timeouts_q4_k_m,timeouts_q8_0
+3292,earliest-second-to-mark-indices-i,O((n + m) log m),,,,0,11,0
+3328,apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k,O(sqrt k),,,,0,0,0
+3360,minimum-deletions-to-make-string-k-special,O(n),,,,0,0,0
+3430,count-days-without-meetings,O(n log n),0.9246459572935386,0.7153846626692374,0.7324770816651917,0,0,0
+3462,vowels-game-in-a-string,O(n),,,,1,0,0
+3495,k-th-nearest-obstacle-queries,O(q log k),1.0620495716978036,,1.2632208852011668,0,1,0
+3639,zero-array-transformation-i,O(n + q),,,,0,11,0
+3647,zero-array-transformation-iii,O((n + q) log q),1.1046141944947767,,1.089971502832009,0,16,0
+3655,digit-operations-to-make-two-integers-equal,O(V log V),,,,0,0,0
+abc340_c,Divide and Divide,O(log N),,,,0,0,0
+abc341_b,Foreign Exchange,O(N),,,,0,11,0
+abc374_c,Separated Lunch,O(2^N),,,,0,0,0
+abc375_a,Seats,O(N),,,,0,0,0
+abc378_b,Garbage Collection,O(N + Q),,,,0,0,10
+abc379_d,Home Garden,O(Q),1.0945445173347768,1.100075150774506,1.1020746227875984,0,0,0
+abc385_b,Santa Claus 1,O(HW + |T|),,,,0,0,0

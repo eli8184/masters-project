@@ -1,0 +1,226 @@
+quant,question_id,question_title,difficulty,tests,passed,timeouts,runtime_errors,total_seconds,max_seconds,optimal,optimal_exponent,complexity_matters,solved,exponent,fit_points,exponent_low,exponent_high,slower_than_optimal,timeout_cause,timeout_note,complexity_static,max_loop_depth,recursive,sorts
+fp16,3242,count-elements-with-maximum-frequency,easy,14,14,0,0,8.774898014962673e-05,2.237502485513687e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3292,earliest-second-to-mark-indices-i,medium,15,3,0,0,0.11973008350469161,0.0421682500746101,O((n + m) log m),1.0,True,False,,3,,,False,,,O(n),1.0,False,0.0
+fp16,3311,ant-on-the-boundary,easy,14,9,0,0,0.00013020681217312813,7.77500681579113e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3312,number-of-changing-keys,easy,14,6,0,8,4.6228524297475815e-06,1.0828953236341476e-06,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3320,maximum-number-of-operations-with-the-same-score-i,easy,14,8,0,0,7.212627679109573e-05,2.1707965061068535e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3324,split-the-array,easy,14,7,0,0,0.00011754082515835762,3.625010140240192e-05,O(n),1.0,False,False,,0,,,False,,,O(n^2),1.0,True,0.0
+fp16,3328,apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k,medium,27,2,0,0,0.00010741758160293102,5.834037438035011e-06,O(sqrt k),0.5,True,False,,0,,,False,,,O(n log n),1.0,False,0.0
+fp16,3334,apple-redistribution-into-boxes,easy,27,1,0,0,0.0001369565725326538,1.1541880667209624e-05,O(n + m log m),1.0,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+fp16,3346,lexicographically-smallest-string-after-operations-with-constraint,medium,28,6,0,0,0.00027024815790355206,1.9666971638798714e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3360,minimum-deletions-to-make-string-k-special,medium,28,2,0,0,0.6906584170646957,0.11211962508969,O(n),1.0,True,False,,12,,,False,,,O(n^2 log n),2.0,False,1.0
+fp16,3367,find-the-sum-of-encrypted-integers,easy,27,4,0,0,0.0006592501886188984,4.475004971027374e-05,O(n log V),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3398,make-a-square-with-the-same-color,easy,28,28,0,0,9.074993431568146e-05,1.391698606312275e-05,O(1),0.0,False,True,,0,,,False,,,O(n^4+),4.0,False,0.0
+fp16,3408,count-the-number-of-special-characters-i,easy,28,25,0,0,0.00020153820514678955,1.3250159099698068e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3412,permutation-difference-between-two-strings,easy,27,27,0,0,0.00012287520803511143,7.457798346877098e-06,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3426,minimum-number-of-chairs-in-a-waiting-room,easy,38,33,0,0,0.00013999990187585354,7.791910320520401e-06,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3429,special-array-i,easy,28,28,0,0,0.00013520848006010056,2.704188227653503e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3430,count-days-without-meetings,medium,38,17,0,0,0.20218887808732636,0.0612855411600321,O(n log n),1.0,True,False,0.9246459572935386,8,-0.2797971601229928,1.4476986032468127,False,,,O(n log n),1.0,False,1.0
+fp16,3462,vowels-game-in-a-string,medium,37,21,1,0,6.061831207247451,6.0,O(n),1.0,True,False,,14,,,True,too_slow,"re-sums s[i:] for every i, O(n^2) vs O(n)",O(n^2),2.0,False,0.0
+fp16,3468,find-the-encrypted-string,easy,37,5,0,0,0.00020362110808491707,2.329098060727119e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3471,minimum-average-of-smallest-and-largest-elements,easy,38,36,0,2,0.0005732502322643995,5.0083035603165627e-05,O(n log n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3484,lexicographically-smallest-string-after-a-swap,easy,37,0,0,37,0.0,,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3494,minimum-cost-for-cutting-cake-i,medium,37,2,0,0,0.0006472470704466105,6.458302959799767e-05,O((m+n) log(m+n)),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,2.0
+fp16,3495,k-th-nearest-obstacle-queries,medium,42,13,0,0,1.8225442462135097,0.4613886668812483,O(q log k),1.0,True,False,1.0620495716978036,12,0.8684367549860976,1.3225828339021348,False,,,O(n log n),1.0,False,0.0
+fp16,3511,find-the-winning-player-in-coin-game,easy,37,17,0,0,3.712601028382778e-05,2.125045284628868e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+fp16,3515,find-if-digit-game-can-be-won,easy,38,1,0,0,0.0003093751147389412,1.945788972079754e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3534,count-almost-equal-pairs-i,medium,43,26,0,0,0.0018368300516158342,9.770900942385195e-05,O(n^2 d^2),2.0,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+fp16,3553,check-if-two-chessboard-squares-have-the-same-color,easy,42,42,0,0,6.058020517230034e-05,2.3748725652694702e-06,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+fp16,3555,final-array-state-after-k-multiplication-operations-i,easy,42,42,0,0,0.000264627393335104,2.2416934370994568e-05,O(n + k log n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3558,find-a-safe-walk-through-a-grid,medium,43,13,0,9,0.0004263734444975853,3.858283162117005e-05,O(mn),1.0,False,False,,0,,,False,,,O(n^2),1.0,True,0.0
+fp16,3600,find-the-k-th-character-in-string-game-i,easy,42,42,0,0,0.0011212490499019623,7.262500002980232e-05,O(log k),0.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+fp16,3606,minimum-element-after-replacement-with-digit-sum,easy,43,43,0,0,0.0017490419559179834,0.0001002501230686,O(n log V),1.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+fp16,3621,minimum-operations-to-make-array-values-equal-to-k,easy,34,4,0,16,9.620958007872105e-05,1.1625001206994057e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3625,stone-removal-game,easy,33,17,0,0,3.304216079413891e-05,3.125052899122238e-06,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3626,smallest-divisible-digit-product-i,easy,33,33,0,0,9.89595428109169e-05,5.832873284816742e-06,O(1),0.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+fp16,3632,button-with-longest-push-time,easy,33,20,0,0,0.0004362489562481079,0.0001190409529954,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3636,check-balanced-string,easy,33,33,0,0,0.00021170731633901596,1.595797948539257e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,3639,zero-array-transformation-i,medium,42,12,0,0,0.05354350223205938,0.0141566670499742,O(n + q),1.0,True,False,,6,,,False,,,O(n),1.0,False,0.0
+fp16,3647,zero-array-transformation-iii,medium,43,5,0,0,0.5809339622501278,0.2732081669382751,O((n + q) log q),1.0,True,False,1.1046141944947767,12,0.7452210052435766,1.3604504838404043,False,,,O(n log n),1.0,False,1.0
+fp16,3649,minimum-time-to-break-locks-i,medium,42,16,0,0,0.0008795440662652254,7.979199290275574e-05,O(n! n),,False,False,,0,,,False,,,O(n^3),3.0,False,0.0
+fp16,3655,digit-operations-to-make-two-integers-equal,medium,43,0,0,0,0.0032018756028260173,0.0004126660060137,O(V log V),1.0,True,False,,0,,,False,,,O(2^n),1.0,True,0.0
+fp16,3656,minimum-number-of-operations-to-make-elements-in-array-distinct,easy,34,20,0,4,0.0004205454606562853,4.349998198449612e-05,O(n),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+fp16,abc335_b,Tetrahedral Number,easy,13,0,0,13,0.0,,O(N^3),3.0,False,False,,0,,,False,,,unparsable,,,
+fp16,abc336_b,CTZ,easy,15,15,0,0,0.00012762448750436306,1.4207791537046432e-05,O(log N),0.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc337_a,Scoreboard,easy,13,13,0,0,0.0013142498210067884,0.0001767498906701,O(N),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc340_b,Append,easy,13,13,0,0,0.0013904159422962001,0.0002694581635296,O(Q),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc340_c,Divide and Divide,medium,11,2,0,0,0.0001766677014529705,2.879183739423752e-05,O(log N),0.0,True,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc341_b,Foreign Exchange,easy,14,2,0,0,5.701317372266203,0.9587644159328192,O(N),1.0,True,False,,11,,,False,,,O(n),1.0,False,0.0
+fp16,abc342_a,Yay!,easy,13,13,0,0,0.000329750357195735,5.100015550851822e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc345_b,Integer Division Returns,easy,22,12,0,0,0.00022191531024873257,2.1582935005426407e-05,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc346_a,Adjacent Product,easy,11,0,0,11,0.0,,O(N),1.0,False,False,,0,,,False,,,unparsable,,,
+fp16,abc349_a,Zero Sum Game,easy,10,0,0,0,0.00018629105761647224,2.645794302225113e-05,O(N),1.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc351_a,The bottom of the ninth,easy,12,6,0,0,0.0002012068871408701,2.4458160623908043e-05,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc354_a,Exponential Plant,easy,23,0,0,23,0.0,,O(log H),0.0,False,False,,0,,,False,,,unparsable,,,
+fp16,abc355_b,Piano 2,easy,20,20,0,0,0.002464749617501639,0.0003550827968865,O((N+M) log(N+M)),1.0,False,True,,0,,,False,,,O(n log n),1.0,False,1.0
+fp16,abc356_a,Subsegment Reverse,easy,18,18,0,0,0.0009172488935291767,8.904188871383667e-05,O(N),1.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc356_b,Nutrients,easy,22,22,0,0,0.038244667695834185,0.0043268748559057,O(NM),1.0,False,True,,14,,,False,,,O(n^2),2.0,False,0.0
+fp16,abc359_b,Couples,easy,13,4,0,0,0.01585803972557142,0.0022087080869823,O(N),1.0,False,False,,9,,,False,,,O(n^2),2.0,False,0.0
+fp16,abc361_b,Intersection of Cuboids,medium,22,16,0,0,0.00035858433693647385,7.808301597833633e-05,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc367_b,Cut .0,easy,22,0,0,22,0.0,,O(1),0.0,False,False,,0,,,False,,,unparsable,,,
+fp16,abc370_c,Word Ladder,medium,21,1,0,0,0.0003973764833062887,5.708308890461922e-05,O(n^2),2.0,False,False,,0,,,False,,,O(n^2),2.0,False,1.0
+fp16,abc371_a,Jiro,easy,6,4,0,0,3.554299473762512e-05,7.458962500095368e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc373_a,September,easy,20,20,0,0,0.00037033576518297195,2.3541972041130063e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc374_c,Separated Lunch,medium,30,4,0,0,0.0011241694446653128,5.520903505384922e-05,O(2^N),,True,False,,0,,,False,,,O(n^2),2.0,False,0.0
+fp16,abc375_a,Seats,easy,23,23,0,0,0.35089441412128436,0.0457204999402165,O(N),1.0,True,True,,12,,,False,,,O(n),1.0,False,0.0
+fp16,abc376_a,Candy Button,easy,17,3,0,0,0.0005557085387408733,5.812500603497029e-05,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc378_b,Garbage Collection,easy,41,1,0,0,0.012170044472440508,0.001619332935661,O(N + Q),1.0,True,False,,7,,,False,,,O(n^2),2.0,False,0.0
+fp16,abc379_a,Cyclic,easy,42,42,0,0,0.00039270753040909767,1.808302477002144e-05,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc379_b,Strawberries,easy,43,43,0,0,0.0007973345927894115,4.045804962515831e-05,O(N),1.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+fp16,abc379_d,Home Garden,medium,42,3,0,0,10.551310709910467,3.086666166782379,O(Q),1.0,True,False,1.0945445173347768,16,0.7698999362967424,2.2256736958613415,False,,,O(2^n),2.0,True,0.0
+fp16,abc380_b,Hurdle Parsing,easy,43,5,0,18,0.0005111673381179571,3.6833109334111214e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc382_a,Daily Cookie,easy,43,0,0,43,0.0,,O(N),1.0,False,False,,0,,,False,,,unparsable,,,
+fp16,abc382_b,Daily Cookie 2,easy,43,0,0,0,0.0005849970038980246,3.816699609160423e-05,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc385_a,Equally,easy,43,39,0,0,0.0004198772367089987,2.487492747604847e-05,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+fp16,abc385_b,Santa Claus 1,easy,43,0,0,43,0.0,,O(HW + |T|),1.0,True,False,,0,,,False,,,O(n),1.0,False,0.0
+fp16,abc386_a,Full House 2,easy,45,0,0,45,0.0,,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3242,count-elements-with-maximum-frequency,easy,14,14,0,0,8.857902139425278e-05,2.170819789171219e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3292,earliest-second-to-mark-indices-i,medium,15,3,0,0,0.14132266747765232,0.047933833906427,O((n + m) log m),1.0,True,False,,3,,,False,,,O(n),1.0,False,0.0
+q8_0,3311,ant-on-the-boundary,easy,14,9,0,0,0.00012554158456623554,8.033285848796368e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3312,number-of-changing-keys,easy,14,6,0,8,4.458706825971603e-06,9.580980986356735e-07,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3320,maximum-number-of-operations-with-the-same-score-i,easy,14,8,0,0,6.941915489733219e-05,2.0124949514865875e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3324,split-the-array,easy,14,9,0,0,8.466583676636219e-05,2.504093572497368e-05,O(n),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3328,apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k,medium,27,2,0,0,0.00011350284330546856,7.291790097951889e-06,O(sqrt k),0.5,True,False,,0,,,False,,,O(n log n),1.0,False,0.0
+q8_0,3334,apple-redistribution-into-boxes,easy,27,1,0,0,0.00014795875176787376,1.3750046491622925e-05,O(n + m log m),1.0,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+q8_0,3346,lexicographically-smallest-string-after-operations-with-constraint,medium,28,6,0,0,0.00025358167476952076,1.9167084246873856e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3360,minimum-deletions-to-make-string-k-special,medium,28,3,0,0,0.5492392492014908,0.1050061250571161,O(n),1.0,True,False,,12,,,False,,,O(n^2 log n),2.0,False,1.0
+q8_0,3367,find-the-sum-of-encrypted-integers,easy,27,4,0,0,0.0006435827817767859,4.645786248147488e-05,O(n log V),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3398,make-a-square-with-the-same-color,easy,28,20,0,8,3.1542498618364334e-05,2.3329630494117737e-06,O(1),0.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3408,count-the-number-of-special-characters-i,easy,28,25,0,0,0.0001959970686584711,1.3458076864480972e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3412,permutation-difference-between-two-strings,easy,27,27,0,0,0.00013124896213412285,8.624978363513947e-06,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3426,minimum-number-of-chairs-in-a-waiting-room,easy,38,33,0,0,0.00013670697808265686,7.832888513803482e-06,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3429,special-array-i,easy,28,28,0,0,0.0001255837269127369,2.5582965463399887e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3430,count-days-without-meetings,medium,38,4,0,0,0.23756616772152445,0.0643714999314397,O(n log n),1.0,True,False,0.7324770816651917,8,0.06593254464376216,1.2124244713146368,False,,,O(n log n),1.0,False,1.0
+q8_0,3462,vowels-game-in-a-string,medium,37,23,0,0,0.05715979216620268,0.0082323339302092,O(n),1.0,True,False,,15,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3468,find-the-encrypted-string,easy,37,5,0,0,0.000216418644413352,2.4250010028481483e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3471,minimum-average-of-smallest-and-largest-elements,easy,38,36,0,2,0.0005452926270663738,5.075009539723396e-05,O(n log n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3484,lexicographically-smallest-string-after-a-swap,easy,37,12,0,25,1.8123304471373558e-05,2.00001522898674e-06,O(n),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3494,minimum-cost-for-cutting-cake-i,medium,37,2,0,0,0.0006854147650301456,6.566592492163181e-05,O((m+n) log(m+n)),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,2.0
+q8_0,3495,k-th-nearest-obstacle-queries,medium,42,13,0,0,1.786770418053492,0.4228291250765323,O(q log k),1.0,True,False,1.2632208852011668,10,1.0005337193050465,1.4509006902346664,False,,,O(n log n),1.0,False,0.0
+q8_0,3511,find-the-winning-player-in-coin-game,easy,37,16,0,0,2.8915470466017723e-05,1.915963366627693e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,3515,find-if-digit-game-can-be-won,easy,38,1,0,0,0.00033337250351905823,2.2083986550569538e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3534,count-almost-equal-pairs-i,medium,43,26,0,0,0.0018298313952981537,0.000104583101347,O(n^2 d^2),2.0,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+q8_0,3553,check-if-two-chessboard-squares-have-the-same-color,easy,42,42,0,0,6.721029058098793e-05,2.6670750230550766e-06,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,3555,final-array-state-after-k-multiplication-operations-i,easy,42,42,0,0,0.00025770789943635464,1.8124934285879135e-05,O(n + k log n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3558,find-a-safe-walk-through-a-grid,medium,43,13,0,9,0.00042808311991393566,4.66248020529747e-05,O(mn),1.0,False,False,,0,,,False,,,O(n^2),1.0,True,0.0
+q8_0,3600,find-the-k-th-character-in-string-game-i,easy,42,42,0,0,0.0010814156848937273,7.366598583757877e-05,O(log k),0.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3606,minimum-element-after-replacement-with-digit-sum,easy,43,43,0,0,0.0017352942377328873,9.933393448591232e-05,O(n log V),1.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3621,minimum-operations-to-make-array-values-equal-to-k,easy,34,4,0,16,9.54607967287302e-05,1.0458985343575478e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3625,stone-removal-game,easy,33,19,0,0,2.0669307559728622e-05,1.084059476852417e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,3626,smallest-divisible-digit-product-i,easy,33,33,0,0,9.066425263881683e-05,5.833106115460396e-06,O(1),0.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,3632,button-with-longest-push-time,easy,33,4,0,0,0.000428084051236417,0.0001245411112904,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3636,check-balanced-string,easy,33,33,0,0,0.00022137537598609924,1.729186624288559e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,3639,zero-array-transformation-i,medium,42,12,0,0,0.05440307967364742,0.0149652911350131,O(n + q),1.0,True,False,,6,,,False,,,O(n),1.0,False,0.0
+q8_0,3647,zero-array-transformation-iii,medium,43,5,0,0,0.1436125452164553,0.0378205839078873,O((n + q) log q),1.0,True,False,1.089971502832009,10,1.0266106002950568,1.1206840142615218,False,,,O(n),1.0,False,0.0
+q8_0,3649,minimum-time-to-break-locks-i,medium,42,27,0,0,7.895263843238354e-05,4.540896043181419e-06,O(n! n),,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+q8_0,3655,digit-operations-to-make-two-integers-equal,medium,43,0,0,0,0.0031795811373734753,0.0004043329972773,O(V log V),1.0,True,False,,0,,,False,,,O(2^n),1.0,True,0.0
+q8_0,3656,minimum-number-of-operations-to-make-elements-in-array-distinct,easy,34,24,0,0,0.0001442523207515478,1.3499986380338669e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc335_b,Tetrahedral Number,easy,13,0,0,13,0.0,,O(N^3),3.0,False,False,,0,,,False,,,unparsable,,,
+q8_0,abc336_b,CTZ,easy,15,0,0,0,0.00010362290777266026,7.499940693378448e-06,O(log N),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc337_a,Scoreboard,easy,13,13,0,0,0.001331376144662108,0.0001838749740272,O(N),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc340_b,Append,easy,13,13,0,0,0.0013967093545941489,0.000278583029285,O(Q),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc340_c,Divide and Divide,medium,11,2,0,0,0.0001583760604262352,2.074986696243286e-05,O(log N),0.0,True,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc341_b,Foreign Exchange,easy,14,2,0,0,5.239516541594639,0.6084155831485987,O(N),1.0,True,False,,11,,,False,,,O(n),1.0,False,0.0
+q8_0,abc342_a,Yay!,easy,13,13,0,0,0.00028762430883944035,4.054093733429909e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc345_b,Integer Division Returns,easy,22,12,0,0,0.00015404424630105495,9.207986295223236e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc346_a,Adjacent Product,easy,11,11,0,0,0.0007535852491852702,0.0001258340198546,O(N),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc349_a,Zero Sum Game,easy,10,0,0,0,0.00020024925470352173,3.150012344121933e-05,O(N),1.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc351_a,The bottom of the ninth,easy,12,0,0,0,0.00019725109450519085,2.60830856859684e-05,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc354_a,Exponential Plant,easy,23,0,0,23,0.0,,O(log H),0.0,False,False,,0,,,False,,,unparsable,,,
+q8_0,abc355_b,Piano 2,easy,20,20,0,0,0.0022164587862785906,0.0003253340255469,O((N+M) log(N+M)),1.0,False,True,,0,,,False,,,O(n log n),1.0,False,1.0
+q8_0,abc356_a,Subsegment Reverse,easy,18,18,0,0,0.0008969171904027462,7.987511344254017e-05,O(N),1.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc356_b,Nutrients,easy,22,22,0,0,0.03736325097270214,0.003882999997586,O(NM),1.0,False,True,,14,,,False,,,O(n^2),2.0,False,0.0
+q8_0,abc359_b,Couples,easy,13,4,0,0,0.016351459315046123,0.0023153750225901,O(N),1.0,False,False,,9,,,False,,,O(n^2),2.0,False,0.0
+q8_0,abc361_b,Intersection of Cuboids,medium,22,14,0,0,0.000301585765555501,2.5999965146183968e-05,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc367_b,Cut .0,easy,22,0,0,22,0.0,,O(1),0.0,False,False,,0,,,False,,,unparsable,,,
+q8_0,abc370_c,Word Ladder,medium,21,2,0,0,0.00028662453405559063,5.137501284480095e-05,O(n^2),2.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc371_a,Jiro,easy,6,1,0,0,3.7209829315543175e-05,7.916940376162529e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc373_a,September,easy,20,20,0,0,0.0003700423985719681,2.050003968179226e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc374_c,Separated Lunch,medium,30,4,0,0,0.0011135421227663755,4.916684702038765e-05,O(2^N),,True,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,abc375_a,Seats,easy,23,23,0,0,0.3715530841145659,0.0426369169726967,O(N),1.0,True,True,,12,,,False,,,O(n),1.0,False,0.0
+q8_0,abc376_a,Candy Button,easy,17,3,0,0,0.000523208174854517,4.9625057727098465e-05,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc378_b,Garbage Collection,easy,41,5,10,0,74.2399439997971,6.0,O(N + Q),1.0,True,False,,7,,,True,too_slow,steps day by day up to 10^9 instead of modular arithmetic,O(n^3),3.0,False,0.0
+q8_0,abc379_a,Cyclic,easy,42,42,0,0,0.0004170788452029228,2.0124949514865875e-05,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q8_0,abc379_b,Strawberries,easy,43,43,0,0,0.000808333046734333,4.487507976591587e-05,O(N),1.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q8_0,abc379_d,Home Garden,medium,42,3,0,0,12.058477211976424,2.9193453749176115,O(Q),1.0,True,False,1.1020746227875984,16,-0.04532660735226553,1.4741645393126819,False,,,O(2^n),2.0,True,0.0
+q8_0,abc380_b,Hurdle Parsing,easy,43,0,0,43,0.0,,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc382_a,Daily Cookie,easy,43,0,0,43,0.0,,O(N),1.0,False,False,,0,,,False,,,unparsable,,,
+q8_0,abc382_b,Daily Cookie 2,easy,43,0,0,0,0.0006087908986955881,3.958307206630707e-05,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q8_0,abc385_a,Equally,easy,43,40,0,0,0.8790176708716897,0.273565957788378,O(1),0.0,False,False,,8,,,False,,,O(n^2),2.0,False,0.0
+q8_0,abc385_b,Santa Claus 1,easy,43,0,0,43,0.0,,O(HW + |T|),1.0,True,False,,0,,,False,,,O(n^3),3.0,False,0.0
+q8_0,abc386_a,Full House 2,easy,45,0,0,45,0.0,,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3242,count-elements-with-maximum-frequency,easy,14,7,0,0,9.079114533960819e-05,2.150004729628563e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3292,earliest-second-to-mark-indices-i,medium,15,0,11,0,66.00001258193515,6.0,O((n + m) log m),1.0,True,False,,0,,,False,non_terminating,while True whose exit condition can never become true,O(n),1.0,False,0.0
+q4_k_m,3311,ant-on-the-boundary,easy,14,3,0,0,0.00021616928279394033,0.0001478749327361,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3312,number-of-changing-keys,easy,14,7,0,0,4.7287438064813614e-05,1.1665979400277138e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3320,maximum-number-of-operations-with-the-same-score-i,easy,14,0,0,0,6.675021722912788e-05,1.7750076949596405e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3324,split-the-array,easy,14,4,0,0,5.270680412650108e-05,1.4707911759614944e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3328,apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k,medium,27,3,0,0,0.0008928333409130573,6.729201413691044e-05,O(sqrt k),0.5,True,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3334,apple-redistribution-into-boxes,easy,27,0,0,0,0.00033725076355040073,3.38749960064888e-05,O(n + m log m),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3346,lexicographically-smallest-string-after-operations-with-constraint,medium,28,0,0,0,0.00035812356509268284,2.095801755785942e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3360,minimum-deletions-to-make-string-k-special,medium,28,15,0,0,0.4956610423978409,0.1051261248067021,O(n),1.0,True,False,,12,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3367,find-the-sum-of-encrypted-integers,easy,27,4,0,0,0.00041558616794645786,3.4624943509697914e-05,O(n log V),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3398,make-a-square-with-the-same-color,easy,28,27,0,0,4.529138095676899e-05,2.874992787837982e-06,O(1),0.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3408,count-the-number-of-special-characters-i,easy,28,3,0,0,0.00019454420544207096,1.312512904405594e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3412,permutation-difference-between-two-strings,easy,27,27,0,0,0.00016366527415812016,1.0375166311860085e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3426,minimum-number-of-chairs-in-a-waiting-room,easy,38,38,0,0,0.00010395585559308529,5.416106432676315e-06,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3429,special-array-i,easy,28,28,0,0,0.00012566428631544113,2.7209054678678513e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3430,count-days-without-meetings,medium,38,1,0,0,0.2773670426104212,0.0906169170048087,O(n log n),1.0,True,False,0.7153846626692374,8,0.061449627356229566,1.3124647422217706,False,,,O(n log n),1.0,False,1.0
+q4_k_m,3462,vowels-game-in-a-string,medium,37,24,0,0,0.0811999593861394,0.0113297079224139,O(n),1.0,True,False,,15,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3468,find-the-encrypted-string,easy,37,20,0,0,0.0001870428677648306,2.050003968179226e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3471,minimum-average-of-smallest-and-largest-elements,easy,38,0,0,38,0.0,,O(n log n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3484,lexicographically-smallest-string-after-a-swap,easy,37,0,37,0,222.0,6.0,O(n),1.0,False,False,,0,,,False,non_terminating,while loop that never advances i (times out even at n <= 100),O(n^2),2.0,False,0.0
+q4_k_m,3494,minimum-cost-for-cutting-cake-i,medium,37,7,0,0,5.187094211578369e-05,2.7909409254789352e-06,O((m+n) log(m+n)),1.0,False,False,,0,,,False,,,O(n log n),0.0,False,2.0
+q4_k_m,3495,k-th-nearest-obstacle-queries,medium,42,1,1,36,6.000017206883058,6.0,O(q log k),1.0,True,False,,0,,,True,too_slow,"list.index() inside a loop, O(q^2) vs O(q log k)",O(n log n),1.0,False,0.0
+q4_k_m,3511,find-the-winning-player-in-coin-game,easy,37,18,0,0,3.3332500606775284e-05,1.2919772416353226e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,3515,find-if-digit-game-can-be-won,easy,38,0,0,0,0.0001849168911576271,1.2416858226060867e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3534,count-almost-equal-pairs-i,medium,43,26,0,0,0.0019368745852261782,9.704194962978364e-05,O(n^2 d^2),2.0,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+q4_k_m,3553,check-if-two-chessboard-squares-have-the-same-color,easy,42,42,0,0,6.399676203727722e-05,2.00001522898674e-06,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,3555,final-array-state-after-k-multiplication-operations-i,easy,42,42,0,0,0.00027361931279301643,2.2458145394921303e-05,O(n + k log n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3558,find-a-safe-walk-through-a-grid,medium,43,29,0,0,0.017177209723739987,0.0018006670288741,O(mn),1.0,False,False,,9,,,False,,,O(n^2),1.0,True,0.0
+q4_k_m,3600,find-the-k-th-character-in-string-game-i,easy,42,42,0,0,0.0010859966278076172,7.041613571345806e-05,O(log k),0.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3606,minimum-element-after-replacement-with-digit-sum,easy,43,43,0,0,0.0017357927281408613,0.0001003749202936,O(n log V),1.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3621,minimum-operations-to-make-array-values-equal-to-k,easy,34,6,0,0,6.296299397945404e-05,1.2042000889778136e-05,O(n),1.0,False,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3625,stone-removal-game,easy,33,16,0,0,3.079185262322426e-05,2.0419247448444366e-06,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3626,smallest-divisible-digit-product-i,easy,33,33,0,0,8.675013668835163e-05,4.542060196399689e-06,O(1),0.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3632,button-with-longest-push-time,easy,33,21,0,0,0.0005123333539811276,0.0001491669099777,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3636,check-balanced-string,easy,33,33,0,0,0.00022916728630661964,1.9249971956014633e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3639,zero-array-transformation-i,medium,42,23,11,2,68.11018375097774,6.0,O(n + q),1.0,True,False,,2,,,True,too_slow,inner loop over values for every query: O(q*V) ~ 10^10 vs O(n+q),O(n^2),2.0,False,0.0
+q4_k_m,3647,zero-array-transformation-iii,medium,43,0,16,27,96.0,6.0,O((n + q) log q),1.0,True,False,,0,,,True,too_slow,builds an n x V table (10^5 x 10^5) vs O((n+q) log q),O(n),1.0,False,0.0
+q4_k_m,3649,minimum-time-to-break-locks-i,medium,42,9,0,0,0.2360377092845716,0.013056166935712,O(n! n),,False,False,,42,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,3655,digit-operations-to-make-two-integers-equal,medium,43,19,0,0,0.00016508880071341991,1.0541873052716255e-05,O(V log V),1.0,True,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,3656,minimum-number-of-operations-to-make-elements-in-array-distinct,easy,34,24,0,0,0.00014620833098888397,1.2666918337345123e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc335_b,Tetrahedral Number,easy,13,0,0,13,0.0,,O(N^3),3.0,False,False,,0,,,False,,,unparsable,,,
+q4_k_m,abc336_b,CTZ,easy,15,15,0,0,0.00013316352851688862,1.7207814380526543e-05,O(log N),0.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc337_a,Scoreboard,easy,13,13,0,0,0.001293958164751152,0.0001745000481605,O(N),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc340_b,Append,easy,13,13,0,0,0.0013301232829688117,0.0002522920258343,O(Q),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc340_c,Divide and Divide,medium,11,2,0,0,0.0001489983405917883,1.6999896615743637e-05,O(log N),0.0,True,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc341_b,Foreign Exchange,easy,14,0,11,3,66.0,6.0,O(N),1.0,True,False,,0,,,True,too_slow,"N x N dynamic programming table, O(N^2) with N = 2*10^5 vs O(N)",O(n^2),2.0,False,0.0
+q4_k_m,abc342_a,Yay!,easy,13,11,0,0,0.00012083188630640507,1.754099503159523e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc345_b,Integer Division Returns,easy,22,12,0,0,0.000143751734867692,7.709022611379623e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc346_a,Adjacent Product,easy,11,11,0,0,0.000743873650207879,0.0001274158712476,O(N),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc349_a,Zero Sum Game,easy,10,0,0,0,0.00021133385598659515,3.374996595084667e-05,O(N),1.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc351_a,The bottom of the ninth,easy,12,0,0,0,0.0001751247327774763,1.6415957361459732e-05,O(1),0.0,False,False,,0,,,False,,,O(n log n),1.0,False,1.0
+q4_k_m,abc354_a,Exponential Plant,easy,23,0,0,23,0.0,,O(log H),0.0,False,False,,0,,,False,,,unparsable,,,
+q4_k_m,abc355_b,Piano 2,easy,20,20,0,0,0.0023576680105176057,0.0003324998542666,O((N+M) log(N+M)),1.0,False,True,,0,,,False,,,O(n log n),1.0,False,1.0
+q4_k_m,abc356_a,Subsegment Reverse,easy,18,18,0,0,0.000908122630789876,8.108397014439106e-05,O(N),1.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc356_b,Nutrients,easy,22,22,0,0,0.02038445789366871,0.0019848328083753,O(NM),1.0,False,True,,10,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc359_b,Couples,easy,13,2,0,0,0.0065859581809487,0.0009154160507023,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc361_b,Intersection of Cuboids,medium,22,16,0,0,0.00032879295758903027,2.487492747604847e-05,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc367_b,Cut .0,easy,22,22,0,0,0.00015241652727127075,7.790978997945786e-06,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc370_c,Word Ladder,medium,21,1,0,20,8.666887879371643e-06,8.666887879371643e-06,O(n^2),2.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc371_a,Jiro,easy,6,0,0,0,2.4999259039759636e-05,4.624947905540466e-06,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc373_a,September,easy,20,20,0,0,0.00036391662433743477,1.941598020493984e-05,O(n),1.0,False,True,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc374_c,Separated Lunch,medium,30,0,0,0,0.0023569972254335447,0.0001114581245929,O(2^N),,True,False,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,abc375_a,Seats,easy,23,23,0,0,0.39142079418525044,0.0572281659115105,O(N),1.0,True,True,,12,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc376_a,Candy Button,easy,17,3,0,0,0.000489500816911459,4.470907151699066e-05,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc378_b,Garbage Collection,easy,41,3,0,0,0.008632373530417143,0.0010700419079512,O(N + Q),1.0,True,False,,1,,,False,,,O(n^2),2.0,False,2.0
+q4_k_m,abc379_a,Cyclic,easy,42,42,0,0,0.00039370940066874027,1.4458084478974342e-05,O(1),0.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc379_b,Strawberries,easy,43,43,0,0,0.0008088755421340466,4.029087722301483e-05,O(N),1.0,False,True,,0,,,False,,,O(n^2),2.0,False,0.0
+q4_k_m,abc379_d,Home Garden,medium,42,42,0,0,5.871966788545251,1.4285594171378762,O(Q),1.0,True,True,1.100075150774506,16,0.9849531163740053,1.8892925994053387,False,,,O(n log n),1.0,False,1.0
+q4_k_m,abc380_b,Hurdle Parsing,easy,43,0,0,0,0.0006814994849264622,3.0208146199584007e-05,O(n),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc382_a,Daily Cookie,easy,43,43,0,0,0.0004075870383530855,1.2707896530628204e-05,O(N),1.0,False,True,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc382_b,Daily Cookie 2,easy,43,0,0,0,0.0011496248189359903,9.887502528727056e-05,O(N),1.0,False,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc385_a,Equally,easy,43,39,0,0,0.00038499850779771805,1.2459000572562218e-05,O(1),0.0,False,False,,0,,,False,,,O(1),0.0,False,0.0
+q4_k_m,abc385_b,Santa Claus 1,easy,43,0,0,43,0.0,,O(HW + |T|),1.0,True,False,,0,,,False,,,O(n),1.0,False,0.0
+q4_k_m,abc386_a,Full House 2,easy,45,33,0,0,0.0006001682486385107,2.529192715883255e-05,O(1),0.0,False,False,,0,,,False,,,O(n),1.0,False,0.0

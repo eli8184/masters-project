@@ -1,0 +1,76 @@
+quant,question_id,question_title,difficulty,tests,passed,timeouts,runtime_errors,total_seconds,max_seconds,optimal,optimal_exponent,complexity_matters,solved,exponent,exponent_low,exponent_high,fit_points,slower_than_optimal
+fp16,3327,minimum-moves-to-pick-k-ones,hard,27,1,4,0,24.86172075010836,6.0,,,,False,0.44633587175610157,0.09280876099674433,1.060196815036166,10,True
+fp16,3344,minimize-manhattan-distances,hard,27,6,9,1,54.20247679390013,6.0,,,,False,,,,3,True
+fp16,3345,find-the-sum-of-the-power-of-all-subsequences,hard,28,1,0,0,0.021384293911978054,0.0113068341743201,,,,False,,,,5,False
+fp16,3460,count-the-number-of-inversions,hard,38,0,0,18,0.05531254014931567,0.016576207941398,,,,False,,,,6,False
+fp16,3466,number-of-subarrays-with-and-value-of-k,hard,29,8,8,0,57.32610762445256,6.0,,,,False,,,,2,True
+fp16,3527,alternating-groups-iii,hard,37,1,0,36,0.0289735419210046,0.0289735419210046,,,,False,,,,1,False
+fp16,3532,time-taken-to-mark-all-nodes,hard,38,0,0,38,0.0,,,,,False,,,,0,False
+fp16,3562,maximum-score-of-non-overlapping-intervals,hard,42,0,0,0,0.48926432919688473,0.1389727499336004,,,,False,,,,9,False
+fp16,3658,minimize-the-maximum-adjacent-element-difference,hard,43,9,0,16,1.615961082279682e-05,1.8328428268432615e-06,,,,False,,,,0,False
+fp16,3690,smallest-substring-with-identical-characters-i,hard,43,5,0,0,0.5575920436531298,0.2261077091097831,,,,False,,,,9,False
+fp16,abc337_e,Bad Juice,hard,13,0,0,13,0.0,,,,,False,,,,0,False
+fp16,abc338_e,Chords,hard,15,10,0,0,3.6048540838528425,1.0078804998192936,,,,False,1.1363457475333685,1.0619315468614177,1.3850333587847539,10,False
+fp16,abc340_e,Mancala 2,hard,15,0,15,0,90.0,6.0,,,,False,,,,0,True
+fp16,abc346_e,Paint,hard,28,0,4,21,24.000059334095567,6.0,,,,False,,,,0,True
+fp16,abc367_g,Sum of (XOR^K or 0),hard,21,3,17,0,102.25535008194856,6.0,,,,False,,,,2,True
+fp16,abc374_g,Only One Product Name,hard,43,5,0,0,0.0052112520206711605,0.0005019169766455,,,,False,,,,0,False
+fp16,abc378_d,Count Simple Paths,hard,43,0,0,0,0.0015655434690413483,0.0001217920798808,,,,False,,,,0,False
+fp16,abc379_e,Sum of All Substrings,hard,42,6,5,0,30.220119749894366,6.0,,,,False,,,,4,True
+fp16,abc382_d,Keep Distance,hard,41,0,11,0,79.12938591768034,6.0,,,,False,,,,18,True
+fp16,abc383_e,Sum of Max Matching,hard,42,7,0,0,0.06082800426520276,0.0140284579247236,,,,False,,,,5,False
+fp16,abc386_f,Operate K,hard,43,37,0,0,0.17519671050831623,0.0314687078353017,,,,False,,,,6,False
+fp16,arc181_d,Prefix Bubble Sort,hard,27,0,18,9,108.0,6.0,,,,False,,,,0,True
+fp16,arc183_d,Keep Perfectly Matched,hard,29,0,22,0,132.01717650028877,6.0,,,,False,,,,3,True
+fp16,arc188_c,Honest or Liar or Confused,hard,43,24,0,0,4.369363536359742,1.3510840840172025,,,,False,1.1359787851686824,0.9484850492198994,1.3285560629984983,11,False
+fp16,arc189_b,Minimize Sum,hard,42,2,0,0,0.42491741525009186,0.1395125000271946,,,,False,1.0195315957952027,0.9899919954038515,1.0372737639582785,9,False
+q8_0,3327,minimum-moves-to-pick-k-ones,hard,27,1,4,0,24.757079291390255,6.0,,,,False,0.5361058403630251,0.07715600735356995,1.128183200017886,10,True
+q8_0,3344,minimize-manhattan-distances,hard,27,9,9,1,54.10651362524368,6.0,,,,False,,,,3,True
+q8_0,3345,find-the-sum-of-the-power-of-all-subsequences,hard,28,1,0,0,0.026136998087166984,0.0152821249794214,,,,False,,,,5,False
+q8_0,3460,count-the-number-of-inversions,hard,38,0,0,18,0.05441291793249491,0.0163207079749554,,,,False,,,,6,False
+q8_0,3466,number-of-subarrays-with-and-value-of-k,hard,29,8,9,0,59.298427793662995,6.0,,,,False,,,,1,True
+q8_0,3527,alternating-groups-iii,hard,37,0,0,33,0.02653416711837042,0.0232967499177902,,,,False,,,,2,False
+q8_0,3532,time-taken-to-mark-all-nodes,hard,38,0,0,38,0.0,,,,,False,,,,0,False
+q8_0,3562,maximum-score-of-non-overlapping-intervals,hard,42,0,9,0,54.00080228690058,6.0,,,,False,,,,0,True
+q8_0,3658,minimize-the-maximum-adjacent-element-difference,hard,43,9,0,0,0.612113000126555,0.1494372501038015,,,,False,1.0039635900120074,0.9418874510243382,1.3370561724709855,10,False
+q8_0,3690,smallest-substring-with-identical-characters-i,hard,43,1,0,10,0.834005084121599,0.2892983329948038,,,,False,,,,11,False
+q8_0,abc337_e,Bad Juice,hard,13,0,0,13,0.0,,,,,False,,,,0,False
+q8_0,abc338_e,Chords,hard,15,10,0,0,4.245031918864697,1.2150050830096006,,,,False,1.0941061944755752,1.0206384408860703,1.49693819291412,10,False
+q8_0,abc340_e,Mancala 2,hard,15,0,14,0,84.00002058292739,6.0,,,,False,,,,0,True
+q8_0,abc346_e,Paint,hard,28,0,4,21,24.00009520770982,6.0,,,,False,,,,0,True
+q8_0,abc367_g,Sum of (XOR^K or 0),hard,21,1,17,0,102.23163316585124,6.0,,,,False,,,,2,True
+q8_0,abc374_g,Only One Product Name,hard,43,11,0,0,0.005587622057645625,0.0004767079371958,,,,False,,,,0,False
+q8_0,abc378_d,Count Simple Paths,hard,43,0,0,0,0.0014343366492539245,0.0001056250184774,,,,False,,,,0,False
+q8_0,abc379_e,Sum of All Substrings,hard,42,6,5,0,30.191644876962528,6.0,,,,False,,,,4,True
+q8_0,abc382_d,Keep Distance,hard,41,0,13,0,79.76992850005627,6.0,,,,False,,,,16,True
+q8_0,abc383_e,Sum of Max Matching,hard,42,0,0,42,0.0,,,,,False,,,,0,False
+q8_0,abc386_f,Operate K,hard,43,37,0,0,0.17401787801645618,0.031431125011295,,,,False,,,,6,False
+q8_0,arc181_d,Prefix Bubble Sort,hard,27,0,0,27,0.0,,,,,False,,,,0,False
+q8_0,arc183_d,Keep Perfectly Matched,hard,29,0,0,29,0.0,,,,,False,,,,0,False
+q8_0,arc188_c,Honest or Liar or Confused,hard,43,21,0,0,3.2338227059226474,0.7216152918990701,,,,False,1.1411180104697674,1.0883888132611785,1.2101833337729884,10,False
+q8_0,arc189_b,Minimize Sum,hard,42,3,0,0,0.2515358787495637,0.07723716692999,,,,False,1.0560590303084338,1.0100664110862538,1.2254194342811853,9,False
+q4_k_m,3327,minimum-moves-to-pick-k-ones,hard,27,0,14,0,86.3589797092136,6.0,,,,False,0.49935302751580624,-0.42321357934473336,2.0577188395365758,6,True
+q4_k_m,3344,minimize-manhattan-distances,hard,27,7,9,1,54.001324579585344,6.0,,,,False,,,,0,True
+q4_k_m,3345,find-the-sum-of-the-power-of-all-subsequences,hard,28,6,0,0,0.0026250423397865177,0.0012021251022815,,,,False,,,,1,False
+q4_k_m,3460,count-the-number-of-inversions,hard,38,12,0,17,5.562565417960286,5.447074125055224,,,,False,,,,3,False
+q4_k_m,3466,number-of-subarrays-with-and-value-of-k,hard,29,9,9,0,59.231181249953806,6.0,,,,False,,,,1,True
+q4_k_m,3527,alternating-groups-iii,hard,37,1,0,36,0.0136485830880701,0.0136485830880701,,,,False,,,,1,False
+q4_k_m,3532,time-taken-to-mark-all-nodes,hard,38,0,0,0,0.25975233479402865,0.0642688330262899,,,,False,1.1178729702065242,0.8792029048509256,7.60271730804929,7,False
+q4_k_m,3562,maximum-score-of-non-overlapping-intervals,hard,42,0,0,28,0.0001019167248159647,1.2458069249987602e-05,,,,False,,,,0,False
+q4_k_m,3658,minimize-the-maximum-adjacent-element-difference,hard,43,8,0,26,1.170882023870945e-05,1.62515789270401e-06,,,,False,,,,0,False
+q4_k_m,3690,smallest-substring-with-identical-characters-i,hard,43,12,0,0,0.584793872665613,0.1697238751221448,,,,False,,,,13,False
+q4_k_m,abc337_e,Bad Juice,hard,13,0,0,13,0.0,,,,,False,,,,0,False
+q4_k_m,abc338_e,Chords,hard,15,10,0,0,3.9157636251766235,0.8129197501111776,,,,False,1.1612802998563694,1.04106772745033,1.4042386101569884,10,False
+q4_k_m,abc340_e,Mancala 2,hard,15,0,14,0,84.00001758290455,6.0,,,,False,,,,0,True
+q4_k_m,abc346_e,Paint,hard,28,0,0,28,0.0,,,,,False,,,,0,False
+q4_k_m,abc367_g,Sum of (XOR^K or 0),hard,21,1,17,3,102.0000130829867,6.0,,,,False,,,,0,True
+q4_k_m,abc374_g,Only One Product Name,hard,43,4,0,0,0.05079382658004675,0.0087376250885427,,,,False,,,,11,False
+q4_k_m,abc378_d,Count Simple Paths,hard,43,25,0,0,0.0017136693932114557,0.0001328750513494,,,,False,,,,0,False
+q4_k_m,abc379_e,Sum of All Substrings,hard,42,0,0,42,0.0,,,,,False,,,,0,False
+q4_k_m,abc382_d,Keep Distance,hard,41,19,22,0,139.15176821150817,6.0,,,,False,,,,14,True
+q4_k_m,abc383_e,Sum of Max Matching,hard,42,1,0,0,0.005179666448383653,0.0007332079112529,,,,False,,,,0,False
+q4_k_m,abc386_f,Operate K,hard,43,37,0,0,0.32821004325523917,0.0663707079365849,,,,False,,,,11,False
+q4_k_m,arc181_d,Prefix Bubble Sort,hard,27,0,0,27,0.0,,,,,False,,,,0,False
+q4_k_m,arc183_d,Keep Perfectly Matched,hard,29,0,22,0,132.03510441654362,6.0,,,,False,,,,3,True
+q4_k_m,arc188_c,Honest or Liar or Confused,hard,43,0,0,0,4.6189496668521315,1.52323929220438,,,,False,1.1404300452396585,0.9939536587295694,1.2456938108748448,12,False
+q4_k_m,arc189_b,Minimize Sum,hard,42,2,0,0,1.1407411659602067,0.3542375830002129,,,,False,1.048626480235897,0.9797565810430563,1.1107940903826932,10,False

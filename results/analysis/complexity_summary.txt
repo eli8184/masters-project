@@ -1,0 +1,89 @@
+# Execution time and time complexity of the generated code (complexityAnalysis.py)
+
+## Running time of the generated code, main set (greedy run)
+
+Timeouts counted at the 6 s limit. Runtime-error cases left out of the time sums.
+
+ quant  solutions  tests  timeouts  problems_with_timeouts  total_minutes  median_problem_seconds
+  fp16         75   2169         1                       1          0.437                   0.000
+q4_k_m         75   2169        87                       6          8.859                   0.000
+  q8_0         75   2169        10                       1          1.597                   0.000
+
+## Paired running time vs fp16 (log2 ratio per problem; 0 = same, 1 = 2x slower)
+
+ quant                                 subset  problems  mean_log2_ratio  ci_low  ci_high  times_slower_geomean  wilcoxon_p
+  q8_0                           all problems        66            0.079  -0.401    0.699                 1.056       0.055
+  q8_0 code identical to fp16 (noise control)        42           -0.008  -0.047    0.027                 0.994       0.795
+  q8_0               code different from fp16        24            0.232  -1.097    1.864                 1.175       0.042
+  q8_0                     complexity matters        15            0.268  -1.365    2.402                 1.204       0.978
+q4_k_m                           all problems        66            0.368  -0.244    1.046                 1.291       0.572
+q4_k_m code identical to fp16 (noise control)        12           -0.062  -0.187    0.027                 0.958       0.380
+q4_k_m               code different from fp16        54            0.464  -0.285    1.284                 1.379       0.813
+q4_k_m                     complexity matters        15            1.614  -0.472    3.911                 3.061       0.277
+
+## Solutions with timeouts (cause classified by reading the code)
+
+ quant question_id                                 question_title  timeouts  tests  passed   timeout_cause                                                     timeout_note
+  fp16        3462                        vowels-game-in-a-string         1     37      21        too_slow                        re-sums s[i:] for every i, O(n^2) vs O(n)
+q4_k_m        3292              earliest-second-to-mark-indices-i        11     15       0 non_terminating            while True whose exit condition can never become true
+q4_k_m        3484 lexicographically-smallest-string-after-a-swap        37     37       0 non_terminating    while loop that never advances i (times out even at n <= 100)
+q4_k_m        3495                  k-th-nearest-obstacle-queries         1     42       1        too_slow                 list.index() inside a loop, O(q^2) vs O(q log k)
+q4_k_m        3639                    zero-array-transformation-i        11     42      23        too_slow inner loop over values for every query: O(q*V) ~ 10^10 vs O(n+q)
+q4_k_m        3647                  zero-array-transformation-iii        16     43       0        too_slow            builds an n x V table (10^5 x 10^5) vs O((n+q) log q)
+q4_k_m    abc341_b                               Foreign Exchange        11     14       0        too_slow  N x N dynamic programming table, O(N^2) with N = 2*10^5 vs O(N)
+  q8_0    abc378_b                             Garbage Collection        10     41       5        too_slow        steps day by day up to 10^9 instead of modular arithmetic
+
+Timed-out test cases by cause:
+
+ quant  non_terminating  too_slow
+  fp16                0         1
+q4_k_m               48        39
+  q8_0                0        10
+
+## Measured growth exponent (log-log slope; needs >= 4 cases over 1 ms spanning >= 10x in size)
+
+ quant  fitted  median_exponent  mean_exponent
+  fp16       4            1.078          1.046
+q4_k_m       2            0.908          0.908
+  q8_0       4            1.096          1.047
+
+## Problems where complexity matters (16): solutions slower than the optimal algorithm
+
+ quant  problems  slower_than_optimal  solved
+  fp16        16                    1       1
+q4_k_m        16                    4       2
+  q8_0        16                    1       1
+
+q8_0 vs fp16: slower than optimal only for q8_0 on 1 problems, only for fp16 on 1; exact sign test p = 1.000
+q4_k_m vs fp16: slower than optimal only for q4_k_m on 4 problems, only for fp16 on 1; exact sign test p = 0.375
+
+Per problem (measured exponent, blank = not fittable; timeouts):
+
+question_id                                                   question_title          optimal  exponent_fp16  exponent_q4_k_m  exponent_q8_0  timeouts_fp16  timeouts_q4_k_m  timeouts_q8_0
+       3292                                earliest-second-to-mark-indices-i O((n + m) log m)            NaN              NaN            NaN              0               11              0
+       3328 apply-operations-to-make-sum-of-array-greater-than-or-equal-to-k        O(sqrt k)            NaN              NaN            NaN              0                0              0
+       3360                       minimum-deletions-to-make-string-k-special             O(n)            NaN              NaN            NaN              0                0              0
+       3430                                      count-days-without-meetings       O(n log n)          0.925            0.715          0.732              0                0              0
+       3462                                          vowels-game-in-a-string             O(n)            NaN              NaN            NaN              1                0              0
+       3495                                    k-th-nearest-obstacle-queries       O(q log k)          1.062              NaN          1.263              0                1              0
+       3639                                      zero-array-transformation-i         O(n + q)            NaN              NaN            NaN              0               11              0
+       3647                                    zero-array-transformation-iii O((n + q) log q)          1.105              NaN          1.090              0               16              0
+       3655                      digit-operations-to-make-two-integers-equal       O(V log V)            NaN              NaN            NaN              0                0              0
+   abc340_c                                                Divide and Divide         O(log N)            NaN              NaN            NaN              0                0              0
+   abc341_b                                                 Foreign Exchange             O(N)            NaN              NaN            NaN              0               11              0
+   abc374_c                                                  Separated Lunch           O(2^N)            NaN              NaN            NaN              0                0              0
+   abc375_a                                                            Seats             O(N)            NaN              NaN            NaN              0                0              0
+   abc378_b                                               Garbage Collection         O(N + Q)            NaN              NaN            NaN              0                0             10
+   abc379_d                                                      Home Garden             O(Q)          1.095            1.100          1.102              0                0              0
+   abc385_b                                                    Santa Claus 1      O(HW + |T|)            NaN              NaN            NaN              0                0              0
+
+## Hard set (25 problems, greedy run)
+
+ quant  tests  timeouts  problems_with_timeouts  total_minutes
+  fp16    839       113                      10         11.863
+q4_k_m    839       107                       7         11.221
+  q8_0    839        84                       9          8.697
+
+ quant  problems  mean_log2_ratio  ci_low  ci_high  times_slower_geomean  wilcoxon_p
+  q8_0        20            1.084  -0.064    2.944                 2.120       0.784
+q4_k_m        20           -0.257  -1.856    1.100                 0.837       0.571

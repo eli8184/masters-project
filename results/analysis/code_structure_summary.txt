@@ -1,0 +1,139 @@
+# Generated-code structure (static analysis, codeStructure.py)
+
+Responses with explanation text around the code: 0 of 2550
+
+## main set, greedy run: means per quantization (n = 225)
+
+        output_tokens  output_tokens_median  code_lines  code_tokens  type_token_ratio  mattr  distinct_identifiers  max_loop_depth
+quant                                                                                                                              
+fp16          132.440                 100.0      13.360      112.920             0.415  0.515                16.360           1.143
+q8_0          126.947                  98.0      13.160      106.507             0.425  0.515                15.547           1.127
+q4_k_m        170.973                  97.0      16.493      152.693             0.418  0.508                14.493           1.041
+
+Share of solutions using each structure:
+
+        nested_loops  recursive  memoized  sorts  binary_search  hash_structures   heap
+quant                                                                                  
+fp16           0.213      0.053       0.0  0.107          0.027            0.173  0.013
+q8_0           0.227      0.040       0.0  0.093          0.013            0.187  0.013
+q4_k_m         0.200      0.013       0.0  0.093          0.000            0.187  0.013
+
+Compared with fp16 on the same problem (identical text / identical AST shape / AST similarity 0-1; unparsable code left out of the last two):
+
+        same_code_as_fp16  same_structure_as_fp16  shape_similarity_to_fp16
+quant                                                                      
+fp16                1.000                   1.000                     1.000
+q8_0                0.613                   0.643                     0.898
+q4_k_m              0.160                   0.186                     0.716
+
+Static complexity estimate (count of solutions):
+
+complexity_static  O(1)  O(n)  O(n log n)  O(n^2)  O(n^2 log n)  O(n^3)  O(n^4+)  O(2^n)  unparsable
+quant                                                                                               
+fp16                  9    35           7      14             1       1        1       2           5
+q8_0                 10    35           7      14             1       2        0       2           4
+q4_k_m               11    39           7      16             0       0        0       0           2
+
+## main set, sampled runs, seeds 1-10: means per quantization (n = 2250)
+
+        output_tokens  output_tokens_median  code_lines  code_tokens  type_token_ratio  mattr  distinct_identifiers  max_loop_depth
+quant                                                                                                                              
+fp16          144.055                 105.0      14.619      122.864             0.406  0.515                16.895           1.190
+q8_0          134.824                 106.5      13.860      114.656             0.407  0.513                16.365           1.176
+q4_k_m        129.392                  99.0      13.551      109.557             0.413  0.513                15.441           1.148
+
+Share of solutions using each structure:
+
+        nested_loops  recursive  memoized  sorts  binary_search  hash_structures   heap
+quant                                                                                  
+fp16           0.280      0.037     0.009  0.111          0.023            0.200  0.017
+q8_0           0.276      0.037     0.007  0.112          0.024            0.201  0.017
+q4_k_m         0.260      0.033     0.004  0.097          0.013            0.184  0.017
+
+Static complexity estimate (count of solutions):
+
+complexity_static  O(1)  O(n)  O(n log n)  O(n^2)  O(n^2 log n)  O(n^3)  O(n^4+)  O(2^n)  unparsable
+quant                                                                                               
+fp16                 95   341          60     169            16      20        4       9          36
+q8_0                 99   341          58     173            22      14        5      11          27
+q4_k_m              100   363          60     176            16      12        3       8          12
+
+## hard set, greedy run: means per quantization (n = 75)
+
+        output_tokens  output_tokens_median  code_lines  code_tokens  type_token_ratio  mattr  distinct_identifiers  max_loop_depth
+quant                                                                                                                              
+fp16           235.28                 251.0       24.96       222.00             0.263  0.487                 22.88            1.75
+q8_0           217.28                 227.0       22.52       208.64             0.269  0.485                 23.08            1.84
+q4_k_m         215.92                 222.0       22.84       204.88             0.270  0.488                 21.92            1.88
+
+Share of solutions using each structure:
+
+        nested_loops  recursive  memoized  sorts  binary_search  hash_structures  heap
+quant                                                                                 
+fp16            0.64       0.20      0.04   0.20           0.04             0.08  0.00
+q8_0            0.72       0.24      0.04   0.24           0.04             0.08  0.04
+q4_k_m          0.72       0.16      0.00   0.24           0.04             0.16  0.04
+
+Compared with fp16 on the same problem (identical text / identical AST shape / AST similarity 0-1; unparsable code left out of the last two):
+
+        same_code_as_fp16  same_structure_as_fp16  shape_similarity_to_fp16
+quant                                                                      
+fp16                  1.0                   1.000                     1.000
+q8_0                  0.4                   0.417                     0.831
+q4_k_m                0.0                   0.000                     0.599
+
+Static complexity estimate (count of solutions):
+
+complexity_static  O(1)  O(n)  O(n log n)  O(n^2)  O(n^2 log n)  O(n^3)  O(2^n)  unparsable
+quant                                                                                      
+fp16                  1     2           1      14             2       3       1           1
+q8_0                  1     2           0      13             4       5       0           0
+q4_k_m                0     1           2      13             3       4       2           0
+
+## Accuracy by structure (main set, sampled runs)
+
+nested_loops:
+                n  solved  pass_rate
+quant  has                          
+fp16   False  540   0.267      0.499
+       True   210   0.171      0.369
+q8_0   False  543   0.271      0.498
+       True   207   0.184      0.377
+q4_k_m False  555   0.283      0.510
+       True   195   0.185      0.427
+
+recursive:
+                n  solved  pass_rate
+quant  has                          
+fp16   False  722   0.249      0.473
+       True    28   0.000      0.189
+q8_0   False  722   0.256      0.477
+       True    28   0.000      0.156
+q4_k_m False  725   0.266      0.496
+       True    25   0.000      0.256
+
+sorts:
+                n  solved  pass_rate
+quant  has                          
+fp16   False  667   0.259      0.484
+       True    83   0.084      0.294
+q8_0   False  666   0.266      0.483
+       True    84   0.095      0.319
+q4_k_m False  677   0.279      0.505
+       True    73   0.055      0.336
+
+hash_structures:
+                n  solved  pass_rate
+quant  has                          
+fp16   False  600   0.268      0.460
+       True   150   0.127      0.474
+q8_0   False  599   0.284      0.472
+       True   151   0.099      0.435
+q4_k_m False  612   0.292      0.500
+       True   138   0.101      0.438
+
+## Can a classifier tell the quantizations apart from code structure?
+
+Random forest on 2175 sampled-run solutions, 5-fold cross-validation grouped by problem.
+Accuracy 0.341; chance (shuffled labels) 0.333, 95th percentile 0.358.
+Most used features: mattr (0.21), code_tokens (0.20), code_lines (0.14), distinct_identifiers (0.13), branches (0.09), for_loops (0.05)
