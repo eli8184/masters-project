@@ -1,0 +1,279 @@
+\documentclass[sigconf]{acmart}
+% Outline of the final research paper. Each section lists what it should cover (comments and \todo
+% notes) and the numbers already in results/analysis/. Replace the notes with prose section by section.
+% Numbers marked [check] should be re-read from the CSV named next to them before submission.
+
+\usepackage{booktabs}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\note}[1]{\textcolor{blue}{\textit{#1}}}
+
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+
+\begin{document}
+
+\title{Evaluating Quantization Impact on Small LLMs Across Task Types}
+\author{Eli Gerszberg}
+\affiliation{\institution{Montclair State University}\city{Montclair}\state{NJ}\country{USA}}
+
+\begin{abstract}
+\note{About 150--200 words, written last. One sentence each: problem (local deployment needs
+quantization); question (is accuracy loss from FP16 to Q8\_0 to Q4\_K\_M uniform across task types?);
+method (Llama 3.1 8B Instruct, 150 post-cutoff items: 75 LiveCodeBench coding problems, 75 RepLiQA
+reading questions, 70B LLM judge, 10 sampled runs); main result (no significant accuracy loss in either
+task at Q8\_0 or Q4\_K\_M); the twist (Q4\_K\_M rewrites the code far more often and its solutions time out
+more, while code structure is unchanged); takeaway for developers.}
+\end{abstract}
+
+\maketitle
+
+%--------------------------------------------------------------------------------------------------
+\section{Introduction}
+\note{About 1 page.}
+\begin{itemize}
+  \item Motivation: consumer and edge devices run models locally; quantization cuts memory and
+        compute (proposal \S1.2, cite \cite{yazan2024rag, lee2025tradeoffs}).
+  \item Gap: earlier studies use pre-2024 benchmarks (possible contamination) and report accuracy only,
+        not \emph{how} the outputs change.
+  \item Research question (from the proposal): how much task accuracy is lost from 16-bit to Q8\_0 to
+        Q4\_K\_M, and is the loss uniform across task types?
+  \item Sub-questions added after the proof of concept: (a) does quantization change the efficiency and
+        structure of generated code? (b) how stable are the results across sampled runs?
+  \item Contributions (bullet list): the 150-item post-cutoff benchmark; the evaluation pipeline
+        (Ollama on Slurm, unit-test harness, 70B judge); the code-complexity and structure analysis; the
+        findings.
+\end{itemize}
+
+%--------------------------------------------------------------------------------------------------
+\section{Related Work}
+\note{About 0.75 page. Group by theme rather than one paragraph per paper.}
+\begin{itemize}
+  \item \textbf{Quantization across tasks}: Badshah and Sajjad \cite{badshah2024quantifying}
+        (non-uniform loss by task); Lee et al.\ \cite{lee2025tradeoffs} (coding and STEM drop more);
+        Li et al.\ \cite{li2025reasoning} (math reasoning, up to 32\% drop at 4 bits); Yazan et al.\
+        \cite{yazan2024rag} (RAG, depends on architecture). Position: this work tests GGUF formats as
+        actually deployed with Ollama, on contamination-free items.
+  \item \textbf{Contamination-free benchmarks}: LiveCodeBench \cite{jain2024livecodebench};
+        RepLiQA \cite{monteiro2024repliqa}.
+  \item \textbf{LLM-as-a-judge}: Zheng et al.\ \cite{zheng2023judging}; deepeval metrics.
+  \item \textbf{Efficiency of generated code}: \todo{verify and cite code-efficiency benchmarks,
+        e.g.\ EffiBench and Mercury}; none of them compare quantization levels.
+\end{itemize}
+
+%--------------------------------------------------------------------------------------------------
+\section{Methodology}
+\note{About 2 pages. Every design decision with its reason; reuse the comments in the scripts.}
+
+\subsection{Model and Quantization Levels}
+\begin{itemize}
+  \item Llama 3.1 8B Instruct, training cutoff December 2023. Ollama tags \texttt{fp16},
+        \texttt{q8\_0}, \texttt{q4\_K\_M}.
+  \item \textbf{Deviation from the proposal}: FP16 instead of bf16 (the 16-bit build Ollama
+        distributes) \todo{one sentence on why this does not change the comparison}.
+  \item Decoding: greedy (temperature 0, seed 0), \texttt{num\_ctx} 8192, \texttt{num\_predict} 4096 cap
+        (a Q4\_K\_M answer looped without it). The model is unloaded before every request (cold start),
+        because a warm prompt cache changes the floating-point path.
+  \item 10 additional sampled runs (temperature 0.6, seeds 1--10) to measure run-to-run variance.
+\end{itemize}
+
+\subsection{Code Generation Benchmark}
+\begin{itemize}
+  \item LiveCodeBench code\_generation\_lite release\_v5; problems dated from 2024-01-01 on.
+  \item 75 problems: 56 easy, 19 medium (75\% easy), chosen at random with seed 42, by date and
+        difficulty only. Frozen list: \texttt{benchmark/codegen\_problems.json}.
+  \item Hard problems are excluded from the main set (the 8B model solves almost none); 25 are reported
+        separately.
+  \item Harness: public and private tests run in a subprocess with a 6\,s limit and LiveCodeBench's
+        standard imports; stdio and function-call problems. Metrics: solved (all tests pass) and pass
+        rate.
+  \item \textbf{Deviation from the proposal}: the 10 code-transpiling tasks were dropped
+        \todo{reason}.
+\end{itemize}
+
+\subsection{Reading Comprehension Benchmark}
+\begin{itemize}
+  \item RepLiQA split repliqa\_0 (released June 2024; synthetic, non-factual documents).
+  \item 75 questions: 38 short-answer (one sentence) and 37 long-answer (detailed paragraph); 14 are
+        unanswerable from the document.
+  \item Metrics: judge correctness; token F1 and recall; faithfulness, groundedness and answer relevancy
+        (deepeval); key-fact accuracy and soundness; answer behavior (answered / correct refusal /
+        hallucinated / hedged / wrong refusal).
+\end{itemize}
+
+\subsection{LLM Judge}
+\begin{itemize}
+  \item Llama 3.3 70B Instruct (FP16) on the Hawk cluster, through deepeval.
+  \item Validation: hand-graded pilot (\texttt{validation/judge\_check\_pilot.xlsx}); faithfulness check
+        (\texttt{validation/faithfulness\_check\_scores.csv}); hand review of the 14 unanswerable
+        questions (\texttt{validation/unanswerable\_review.csv}). \todo{agreement numbers}
+\end{itemize}
+
+\subsection{Generated-Code Analysis}
+\begin{itemize}
+  \item Static analysis of every solution (\texttt{codeStructure.py}): code tokens, vocabulary diversity
+        (moving-average type--token ratio), AST features (loop nesting, recursion, memoization, sorting,
+        binary search, hashing), and identity with the FP16 solution.
+  \item Timed re-execution (\texttt{complexityBench.py}): each solution re-run on its tests, timed inside
+        the process; reproduces the original pass counts on 299 of 300 solutions.
+  \item Optimal complexity for each problem, labeled from its constraints
+        (\texttt{benchmark/codegen\_optimal\_complexity.json}); 16 of 75 problems have limits where
+        complexity decides the outcome.
+  \item Growth exponent: Theil--Sen slope of log time against log input size.
+\end{itemize}
+
+\subsection{Statistical Analysis}
+\begin{itemize}
+  \item Items are the unit. Each quantization is compared with FP16 on the same items: paired
+        difference with a 95\% percentile bootstrap CI (10{,}000 resamples).
+  \item Wilcoxon signed-rank (running time), exact sign test (slower-than-optimal solutions),
+        permutation baseline for the structure classifier.
+  \item Run-to-run variance: mean and SD of each metric across the 10 sampled runs.
+  \item \todo{multiple-comparison correction (Holm) once the sampled-run tests are added}.
+\end{itemize}
+
+\subsection{Infrastructure}
+Ollama on the Hawk cluster's GPU nodes through Slurm (\texttt{run\_benchmark.sbatch},
+\texttt{run\_readcomp.sbatch}). Code timing was done on CPU.
+\todo{GPU model; total GPU hours}.
+
+%--------------------------------------------------------------------------------------------------
+\section{Results}
+\note{About 2.5 pages. Lead each subsection with the answer, then the table or figure.}
+
+\subsection{Code Generation Accuracy}
+\begin{table}[h]
+\caption{Coding results, main set (75 problems, greedy). Paired difference vs FP16 with 95\% CI.
+Source: \texttt{results/analysis/coding\_overall.csv}.}
+\begin{tabular}{lccc}
+\toprule
+ & FP16 & Q8\_0 & Q4\_K\_M \\
+\midrule
+Solved (\%) & 28.0 & 26.7 & 30.7 \\
+\quad diff vs FP16 [CI] & -- & $-1.3$ [$-5.4$, $2.7$] & $+2.7$ [$-4.0$, $10.7$] \\
+Pass rate (\%) & 48.9 & 47.3 & 49.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}
+  \item No significant difference at either level; by difficulty: easy 37.5 / 35.7 / 39.3\% solved,
+        medium 0 / 0 / 5.3\% (\texttt{coding\_by\_difficulty.csv}).
+  \item Hard set: \todo{solved per quantization} (\texttt{coding\_hard.csv}).
+\end{itemize}
+
+\subsection{Reading Comprehension Accuracy}
+\begin{itemize}
+  \item Correctness 0.727 / 0.715 / 0.735; Q8\_0 is slightly but significantly lower
+        ($-0.012$ [$-0.024$, $-0.003$]), Q4\_K\_M not different (\texttt{reading\_overall.csv}).
+  \item Token F1, faithfulness, groundedness, relevancy: all differences within $\pm 0.02$, CIs include 0.
+  \item By task length (short vs long) and topic: \todo{table from \texttt{reading\_by\_task.csv}}.
+  \item Key facts and soundness: \todo{\texttt{reading\_facts\_overall.csv}}.
+\end{itemize}
+
+\subsection{Unanswerable Questions}
+\note{Professor's request: shown separately.}
+Answer behavior is identical at all three levels: 60 answered, 12 hallucinated answers, 1 correct
+refusal, 1 hedged and 1 wrong refusal (\texttt{reading\_answer\_behavior.csv}). Correctness on the 14
+unanswerable questions is 0.071 at every level: the model almost never says the document lacks the
+answer, and quantization does not change that.
+
+\subsection{Latency}
+\begin{itemize}
+  \item Load time dominates: about 10--14\,s per cold request vs about 1--2\,s generation
+        (\texttt{latency\_coding.csv}, \texttt{latency\_reading.csv}).
+  \item Generation speed: 65 / 91 / 106 tokens per second on coding.
+  \item Median output length is the same (100 / 98 / 97 tokens); Q4\_K\_M's higher mean comes from one
+        answer that hit the 4096-token cap.
+\end{itemize}
+
+\subsection{Do the Quantized Models Write the Same Answers?}
+Q8\_0's code is character-for-character identical to FP16's on 46 of 75 problems (61\%); Q4\_K\_M's on
+12 (16\%). AST structure is identical on 64\% and 19\%.
+
+\subsection{Execution Time and Complexity of the Generated Code}
+\begin{figure}[h]
+  \includegraphics[width=\linewidth]{figures/execution_time_by_quant.png}
+  \caption{Timed re-execution of the generated code (main set, greedy). Q4\_K\_M's extra time is
+  timeouts: 48 from two loops that never terminate, 39 from four slower-than-optimal algorithms.}
+\end{figure}
+\begin{itemize}
+  \item Timeouts: 1 / 10 / 87 test cases (1 / 1 / 6 solutions); total running time 0.4 / 1.6 / 8.9 min.
+  \item On problems with identical code, running time is the same (ratio 0.96--0.99): the timing is not
+        noise.
+  \item Slower than optimal on the 16 complexity-sensitive problems: 1 / 1 / 4 solutions; Q4 vs FP16
+        sign test $p = 0.375$ \todo{update with the sampled runs}.
+  \item Measured growth exponent about 1.0 at all levels where it can be fitted; only 7\% of test cases
+        run long enough to fit it.
+\end{itemize}
+\begin{figure}[h]
+  \includegraphics[width=\linewidth]{figures/loglog_3647.png}
+  \caption{Running time against input size for one problem. FP16 and Q8\_0 grow linearly; Q4\_K\_M
+  allocates an $n \times V$ table and times out even on small inputs.}
+\end{figure}
+
+\subsection{Code Structure and Vocabulary}
+\begin{figure}[h]
+  \includegraphics[width=\linewidth]{figures/code_structures_by_quant.png}
+  \caption{Share of solutions using each structure (2{,}250 solutions from the sampled runs).}
+\end{figure}
+\begin{itemize}
+  \item Structure shares are nearly identical; a classifier predicting the quantization from 18
+        structural features scores 34.1\% (chance 33.3\%, 95th percentile 35.8\%).
+  \item Vocabulary diversity (MATTR) 0.51 at all levels.
+  \item Nested loops and recursion go with lower accuracy at every level (problem difficulty, not
+        quantization).
+\end{itemize}
+
+\subsection{Run-to-Run Variance}
+\todo{Table from \texttt{variance\_across\_sampled\_runs.csv}: mean and SD per metric. Key point: is the
+gap between quantizations smaller than the variation between seeds of the same model?}
+
+%--------------------------------------------------------------------------------------------------
+\section{Discussion}
+\note{About 1 page.}
+\begin{itemize}
+  \item Answer to the research question: at 8B, accuracy loss down to Q4\_K\_M is negligible in both
+        task types, so we do not see a task--quantization interaction in accuracy. Contrast with Lee et
+        al.\ and Li et al.: why might coding not drop here? (easy/medium problems, low base accuracy,
+        GGUF K-quants vs the methods they tested).
+  \item But accuracy hides behavioral change: Q4\_K\_M produces different code most of the time, with
+        the same structure distribution and similar accuracy, and occasionally non-terminating or
+        asymptotically slower solutions. For deployment, a unit-test pass rate is not enough; check
+        timeouts and efficiency.
+  \item Q8\_0 is close to a drop-in replacement for FP16 (same output on most items).
+  \item Practical recommendation: memory saving vs observed risk at each level \todo{model sizes in GB}.
+\end{itemize}
+
+%--------------------------------------------------------------------------------------------------
+\section{Threats to Validity}
+\begin{itemize}
+  \item One model and one family; results may not transfer to other sizes or architectures.
+  \item 75 items per task: CIs are wide (about $\pm 10$ points on solved rate).
+  \item LLM-judge bias, mitigated by the validation checks.
+  \item Optimal-complexity labels written by hand; timing done on a laptop, not Hawk (relative
+        comparisons only).
+  \item Most LiveCodeBench tests are small, which limits complexity measurement.
+  \item Deviations from the proposal: FP16 vs bf16; transpiling dropped.
+\end{itemize}
+
+%--------------------------------------------------------------------------------------------------
+\section{Conclusion}
+\note{About 0.3 page. Restate the question, the answer, the code-behavior finding and future work:
+larger and smaller models, more quantization levels (Q3, Q2), harder problems, performance-focused
+tests.}
+
+\begin{acks}
+\todo{Advisor; Hawk cluster / Montclair State research computing.}
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\section{Prompts}
+\todo{Coding and reading prompts, judge prompts.}
+\section{Problem Lists}
+\todo{Pointers to the frozen JSON files; table of the 16 complexity-sensitive problems.}
+
+\end{document}
