@@ -1,7 +1,7 @@
 \documentclass[sigconf]{acmart}
-% Outline of the final research paper. Each section lists what it should cover (comments and \todo
-% notes) and the numbers already in results/analysis/. Replace the notes with prose section by section.
-% Numbers marked [check] should be re-read from the CSV named next to them before submission.
+% Draft of the final research paper. Abstract through Methodology are drafted as prose; Results
+% onward is still an outline (blue notes, red TODOs). Numbers come from results/analysis/ and should be
+% re-checked against the CSV named next to them before submission.
 
 \usepackage{booktabs}
 \usepackage{xcolor}
@@ -19,124 +19,233 @@
 \affiliation{\institution{Montclair State University}\city{Montclair}\state{NJ}\country{USA}}
 
 \begin{abstract}
-\note{About 150--200 words, written last. One sentence each: problem (local deployment needs
-quantization); question (is accuracy loss from FP16 to Q8\_0 to Q4\_K\_M uniform across task types?);
-method (Llama 3.1 8B Instruct, 150 post-cutoff items: 75 LiveCodeBench coding problems, 75 RepLiQA
-reading questions, 70B LLM judge, 10 sampled runs); main result (no significant accuracy loss in either
-task at Q8\_0 or Q4\_K\_M); the twist (Q4\_K\_M rewrites the code far more often and its solutions time out
-more, while code structure is unchanged); takeaway for developers.}
+Consumer and edge devices increasingly run language models locally, and post-training quantization is
+what makes this practical: it shrinks a model's memory footprint at some cost in accuracy. We ask how
+much accuracy is lost as an open-weight model is quantized from 16-bit precision to Q8\_0 and Q4\_K\_M,
+and whether the loss is uniform across task types. We evaluate Llama 3.1 8B Instruct on 150 items
+published after its training cutoff: 75 algorithmic coding problems from LiveCodeBench, scored by unit
+tests, and 75 reading comprehension questions from RepLiQA, scored by a Llama 3.3 70B judge. Neither
+task shows a significant accuracy loss at either quantization level, and across ten sampled runs the
+differences between levels are no larger than the variation between runs of the same model. Accuracy, however, hides a change in behavior. Q4\_K\_M rewrites most of its code
+solutions: only 16\% match the 16-bit output, against 61\% for Q8\_0. Its solutions also exceed the
+time limit far more often (87 test cases against 1), through non-terminating loops and asymptotically
+slower algorithms, while the distribution of code structures stays the same. Q8\_0 is close to a
+drop-in replacement for the 16-bit model; for Q4\_K\_M, we recommend checking efficiency, not only
+test pass rates.
+\todo{Revise once the Results section and the sampled-run tests are final.}
 \end{abstract}
 
 \maketitle
 
 %--------------------------------------------------------------------------------------------------
 \section{Introduction}
-\note{About 1 page.}
+
+Consumer and edge devices increasingly rely on local language models to carry out tasks efficiently
+\cite{badshah2024quantifying, lee2025tradeoffs}. Running a model locally keeps data on the device and
+removes the dependence on a network connection, but it is limited by the device's memory. Post-training
+quantization addresses this limit: storing weights at 8 or 4 bits instead of 16 reduces the model's
+computational footprint and memory overhead, so that larger, more capable models fit on
+resource-constrained hardware \cite{yazan2024rag}. Formats such as GGUF, used by llama.cpp and Ollama,
+have made quantized models the default way open-weight models are run on personal computers.
+
+The cost of quantization is a possible loss of accuracy, and earlier studies suggest that this loss is
+not the same for every task. Badshah and Sajjad found that degradation varies with task type
+\cite{badshah2024quantifying}; Lee et al.\ observed sharper drops on free-form coding and STEM tasks
+than on general logic \cite{lee2025tradeoffs}; Li et al.\ reported accuracy drops of up to 32\% on
+multi-step mathematical reasoning at 4 bits \cite{li2025reasoning}. A developer choosing a
+quantization level therefore needs to know how the specific task at hand responds to it. Two gaps
+remain. First, most evaluations use established benchmarks published before the evaluated models'
+training cutoffs, so some of the measured accuracy may come from memorized items. Second, studies report
+how often a quantized model is right, not how its outputs change, even though two models with the same
+accuracy can produce very different answers.
+
+This project asks: \emph{how much task accuracy is lost as an open-weight model is quantized from
+16-bit precision to Q8\_0 to Q4\_K\_M, and is the loss uniform across task types?} We compare two task
+types with different demands. Algorithmic code generation is judged by an exact criterion: the program
+passes its tests or it does not. Reading comprehension is open-ended and judged by meaning. Every item
+was published after the model's training cutoff, which removes memorization as an explanation. Following
+feedback on an earlier version of this work, we also examine how quantization changes the generated code
+itself: its running time and complexity relative to the optimal algorithm, its length and vocabulary,
+and the algorithmic structures it uses.
+
+This paper makes the following contributions:
 \begin{itemize}
-  \item Motivation: consumer and edge devices run models locally; quantization cuts memory and
-        compute (proposal \S1.2, cite \cite{yazan2024rag, lee2025tradeoffs}).
-  \item Gap: earlier studies use pre-2024 benchmarks (possible contamination) and report accuracy only,
-        not \emph{how} the outputs change.
-  \item Research question (from the proposal): how much task accuracy is lost from 16-bit to Q8\_0 to
-        Q4\_K\_M, and is the loss uniform across task types?
-  \item Sub-questions added after the proof of concept: (a) does quantization change the efficiency and
-        structure of generated code? (b) how stable are the results across sampled runs?
-  \item Contributions (bullet list): the 150-item post-cutoff benchmark; the evaluation pipeline
-        (Ollama on Slurm, unit-test harness, 70B judge); the code-complexity and structure analysis; the
-        findings.
+  \item A benchmark of 150 contamination-free items, 75 coding problems and 75 reading comprehension
+        questions, with a frozen selection that every quantization level is evaluated on.
+  \item An automated evaluation pipeline that runs Ollama on a Slurm GPU cluster, executes generated
+        code against unit tests, and scores answers with a 70B LLM judge validated against hand grades.
+  \item An analysis of the generated code beyond pass rates: timed re-execution, comparison with each
+        problem's optimal complexity, and static analysis of code structure.
+  \item Results for Llama 3.1 8B Instruct at three precision levels, with paired confidence intervals
+        and ten sampled runs that measure run-to-run variance.
 \end{itemize}
 
 %--------------------------------------------------------------------------------------------------
 \section{Related Work}
-\note{About 0.75 page. Group by theme rather than one paragraph per paper.}
-\begin{itemize}
-  \item \textbf{Quantization across tasks}: Badshah and Sajjad \cite{badshah2024quantifying}
-        (non-uniform loss by task); Lee et al.\ \cite{lee2025tradeoffs} (coding and STEM drop more);
-        Li et al.\ \cite{li2025reasoning} (math reasoning, up to 32\% drop at 4 bits); Yazan et al.\
-        \cite{yazan2024rag} (RAG, depends on architecture). Position: this work tests GGUF formats as
-        actually deployed with Ollama, on contamination-free items.
-  \item \textbf{Contamination-free benchmarks}: LiveCodeBench \cite{jain2024livecodebench};
-        RepLiQA \cite{monteiro2024repliqa}.
-  \item \textbf{LLM-as-a-judge}: Zheng et al.\ \cite{zheng2023judging}; deepeval metrics.
-  \item \textbf{Efficiency of generated code}: \todo{verify and cite code-efficiency benchmarks,
-        e.g.\ EffiBench and Mercury}; none of them compare quantization levels.
-\end{itemize}
+
+\paragraph{Quantization across tasks.}
+Several recent studies have measured how post-training quantization affects accuracy across model scales
+and benchmarks. Badshah and Sajjad evaluated the Llama 2 and Mistral/Mixtral families quantized to 8 bits
+(LLM.int8()) and 4 bits (QLoRA NF4) on more than 15 language understanding and reasoning datasets, and
+concluded that degradation varies non-uniformly with task type \cite{badshah2024quantifying}. Lee et
+al.\ evaluated open-weight models from 1B to 405B parameters on 13 datasets with FP8, SmoothQuant, GPTQ
+and AWQ, and found that free-form coding and STEM tasks suffer sharper drops than general logic tasks
+\cite{lee2025tradeoffs}. Li et al.\ focused on 4-bit AWQ and GPTQ in small Llama 3 models (1B to 8B) on
+MATH and its MATH-500 subset, reporting accuracy drops of up to 32.39\% in multi-step reasoning due to
+execution errors \cite{li2025reasoning}. Yazan et al.\ evaluated 4-bit AWQ on 7B and 8B models
+performing long-context retrieval-augmented generation for personalization (LaMP), and found that
+resilience to quantization depends heavily on the base model's architecture \cite{yazan2024rag}. Our
+work differs in two ways. We evaluate GGUF K-quant formats as they are actually deployed through Ollama,
+rather than research quantization methods. And we use only items published after the model's training
+cutoff.
+
+\paragraph{Contamination-free benchmarks.}
+LiveCodeBench collects programming problems from LeetCode, AtCoder and Codeforces continuously and
+labels each with its contest date, so that a model can be evaluated only on problems released after its
+training cutoff \cite{jain2024livecodebench}. RepLiQA takes a different route to the same goal: its
+reference documents are synthetic and describe non-factual content, so a model cannot answer from
+knowledge acquired in pre-training and must use the document \cite{monteiro2024repliqa}.
+
+\paragraph{LLM-as-a-judge.}
+Open-ended answers cannot be scored by exact match. Zheng et al.\ showed that strong LLMs used as
+judges agree with human preferences at a level comparable to agreement between humans, while noting
+biases such as a preference for longer answers \cite{zheng2023judging}. We use an uncompressed 70B
+model as the judge, through the deepeval framework, and validate its grades against a hand-graded
+sample.
+
+\paragraph{Efficiency of generated code.}
+\todo{Verify and cite benchmarks of generated-code efficiency (e.g.\ EffiBench, Mercury), in one or two
+sentences: they measure whether LLM-generated code is as fast as reference solutions. Then: none of them
+compare quantization levels, which is the gap our complexity analysis addresses.}
 
 %--------------------------------------------------------------------------------------------------
 \section{Methodology}
-\note{About 2 pages. Every design decision with its reason; reuse the comments in the scripts.}
 
 \subsection{Model and Quantization Levels}
-\begin{itemize}
-  \item Llama 3.1 8B Instruct, training cutoff December 2023. Ollama tags \texttt{fp16},
-        \texttt{q8\_0}, \texttt{q4\_K\_M}.
-  \item \textbf{Deviation from the proposal}: FP16 instead of bf16 (the 16-bit build Ollama
-        distributes) \todo{one sentence on why this does not change the comparison}.
-  \item Decoding: greedy (temperature 0, seed 0), \texttt{num\_ctx} 8192, \texttt{num\_predict} 4096 cap
-        (a Q4\_K\_M answer looped without it). The model is unloaded before every request (cold start),
-        because a warm prompt cache changes the floating-point path.
-  \item 10 additional sampled runs (temperature 0.6, seeds 1--10) to measure run-to-run variance.
-\end{itemize}
+We evaluate Llama 3.1 8B Instruct, whose documented pre-training cutoff is December 2023. We compare
+three precision levels distributed through Ollama: the 16-bit model (\texttt{fp16}) as the baseline,
+and the GGUF quantizations \texttt{q8\_0} (8-bit) and \texttt{q4\_K\_M} (4-bit K-quant, medium).
+Our proposal named bf16 as the baseline; we used FP16, the 16-bit build Ollama distributes.
+\todo{One sentence on why this does not affect the comparison, e.g.\ both are unquantized 16-bit
+formats.}
+
+All three models received identical prompts and decoding settings. The main runs use greedy decoding
+(temperature 0, fixed seed) so that each model's output is deterministic. The context window was set to
+8{,}192 tokens, and generation was capped at 4{,}096 tokens, several times the longest completed answer:
+without the cap, one Q4\_K\_M answer repeated itself until the job's time limit. The model was unloaded
+before every request. A model kept in memory reuses the cached prompt prefix of the previous request,
+which changes the floating-point computation path and therefore the output, even at temperature 0.
+
+Greedy decoding gives a single output per item, which cannot show how much results vary from run to run.
+We therefore repeated both benchmarks ten more times with sampling (temperature 0.6, top-$p$ 0.9,
+Llama 3.1's recommended settings), using seeds 1 to 10. The greedy runs are the main results; the
+sampled runs measure run-to-run variance and add data for the code analysis.
 
 \subsection{Code Generation Benchmark}
-\begin{itemize}
-  \item LiveCodeBench code\_generation\_lite release\_v5; problems dated from 2024-01-01 on.
-  \item 75 problems: 56 easy, 19 medium (75\% easy), chosen at random with seed 42, by date and
-        difficulty only. Frozen list: \texttt{benchmark/codegen\_problems.json}.
-  \item Hard problems are excluded from the main set (the 8B model solves almost none); 25 are reported
-        separately.
-  \item Harness: public and private tests run in a subprocess with a 6\,s limit and LiveCodeBench's
-        standard imports; stdio and function-call problems. Metrics: solved (all tests pass) and pass
-        rate.
-  \item \textbf{Deviation from the proposal}: the 10 code-transpiling tasks were dropped
-        \todo{reason}.
-\end{itemize}
+Coding problems come from LiveCodeBench code\_generation\_lite, release v5
+\cite{jain2024livecodebench}. We kept only problems with a contest date on or after January 1, 2024,
+and drew 75 of them at random with a fixed seed (42): 56 labeled easy and 19 labeled medium (a 75/25
+split). Problems were selected by date and difficulty label only, never by model results, so the
+selection cannot favor any precision level. Hard problems were left out of the main set because the 8B
+model solves almost none of them, so they could not show a difference between precision levels; a
+separate set of 25 hard problems is reported on its own. The selected problem lists are frozen in the
+benchmark files.
+
+The prompt gives the problem statement and LiveCodeBench's starter code, and asks for a Python 3
+solution returned as code only. Problems from LeetCode require a function with a given name that returns
+its result; AtCoder problems read from standard input and print to standard output. Each solution was
+run against the problem's public and private test cases in a separate process, with a 6-second limit
+per test (the limit LiveCodeBench uses) and LiveCodeBench's standard imports prepended, so that scores
+stay comparable to its leaderboard. We report two metrics: \emph{solved}, whether a solution passes all of
+its tests, and \emph{pass rate}, the fraction of tests passed.
+
+Our proposal also planned a subset of 10 code-transpiling tasks (Python to Java, JavaScript to Python and
+Python to Rust). These were not carried out. \todo{Reason, e.g.\ time, or the difficulty of building test
+harnesses for three more languages.}
 
 \subsection{Reading Comprehension Benchmark}
+Reading comprehension questions come from RepLiQA \cite{monteiro2024repliqa}, split repliqa\_0, which
+was released in June 2024, after the model's cutoff. Its reference documents are synthetic and
+non-factual, spread over 17 topics, so the model cannot rely on memorized knowledge. We drew 75 documents
+at random (seed 42) and one question from each, so that no two items share a document. 38 items ask for
+a short answer, in one concise sentence, and 37 for a long answer, a detailed paragraph of three to five
+sentences with supporting details. 14 of the 75 questions cannot be answered from their document. We kept
+them on purpose: a model that invents an answer to them is hallucinating.
+
+The prompt gives the document and the question, asks the model to answer using only the document, and
+instructs it to reply with a fixed sentence (``The answer is not found in the document.'') when the
+document does not contain the answer. Both task lengths are graded against RepLiQA's concise reference
+answer.
+
+We score each answer in four ways:
 \begin{itemize}
-  \item RepLiQA split repliqa\_0 (released June 2024; synthetic, non-factual documents).
-  \item 75 questions: 38 short-answer (one sentence) and 37 long-answer (detailed paragraph); 14 are
-        unanswerable from the document.
-  \item Metrics: judge correctness; token F1 and recall; faithfulness, groundedness and answer relevancy
-        (deepeval); key-fact accuracy and soundness; answer behavior (answered / correct refusal /
-        hallucinated / hedged / wrong refusal).
+  \item \emph{Correctness}: whether the answer states the key facts of the reference answer, graded by
+        the judge with fixed grading steps.
+  \item \emph{Token overlap}: SQuAD-style token F1 and recall against the reference answer. Recall suits
+        long answers, which are long by design and so have low precision.
+  \item \emph{Faithfulness, groundedness and answer relevancy}: whether the answer's claims are supported
+        by the document, and whether it addresses the question. These are not scored on refusals.
+  \item \emph{Key facts and soundness}: the judge splits each reference answer into key facts once, so
+        that every precision level is graded against the same facts. It then reports how many of them an
+        answer states, and the share of the answer's own claims that the document supports.
 \end{itemize}
+Each answer is also classified by its behavior: answered, correct refusal (an unanswerable question
+declined), hallucinated (an unanswerable question answered), hedged (says the document lacks the
+answer, then answers anyway) or wrong refusal (an answerable question declined).
 
 \subsection{LLM Judge}
-\begin{itemize}
-  \item Llama 3.3 70B Instruct (FP16) on the Hawk cluster, through deepeval.
-  \item Validation: hand-graded pilot (\texttt{validation/judge\_check\_pilot.xlsx}); faithfulness check
-        (\texttt{validation/faithfulness\_check\_scores.csv}); hand review of the 14 unanswerable
-        questions (\texttt{validation/unanswerable\_review.csv}). \todo{agreement numbers}
-\end{itemize}
+Judgments were made by an uncompressed flagship model, Llama 3.3 70B Instruct at 16-bit precision,
+served by Ollama on the Hawk cluster and called through deepeval. The judge used a fixed seed and a
+context window of 8{,}192 tokens, large enough for a full document plus deepeval's prompt. Correctness
+and groundedness use fixed grading steps instead of steps the judge writes for itself, so that every run
+grades by the same rules.
 
-\subsection{Generated-Code Analysis}
-\begin{itemize}
-  \item Static analysis of every solution (\texttt{codeStructure.py}): code tokens, vocabulary diversity
-        (moving-average type--token ratio), AST features (loop nesting, recursion, memoization, sorting,
-        binary search, hashing), and identity with the FP16 solution.
-  \item Timed re-execution (\texttt{complexityBench.py}): each solution re-run on its tests, timed inside
-        the process; reproduces the original pass counts on 299 of 300 solutions.
-  \item Optimal complexity for each problem, labeled from its constraints
-        (\texttt{benchmark/codegen\_optimal\_complexity.json}); 16 of 75 problems have limits where
-        complexity decides the outcome.
-  \item Growth exponent: Theil--Sen slope of log time against log input size.
-\end{itemize}
+We validated the judge before scoring the main runs. On a hand-graded pilot, a groundedness metric that
+reads the full document agreed with the hand grades on 11 of 14 answers, against 7 of 14 for deepeval's
+stricter faithfulness metric. We therefore report both. \todo{Correctness agreement on the pilot; results
+of the faithfulness check (validation/faithfulness\_check\_scores.csv).} The 14 unanswerable questions
+were also reviewed by hand (validation/unanswerable\_review.csv), which led us to count reworded refusals
+as refusals.
+
+\subsection{Analysis of the Generated Code}
+To study how quantization changes the code itself, we analyzed every generated solution in two ways,
+without regenerating any.
+
+\paragraph{Static analysis.}
+Each solution is parsed into its abstract syntax tree. We record its length in lines and code tokens,
+its vocabulary diversity as the moving-average type--token ratio over windows of 50 tokens (which,
+unlike the plain ratio, does not fall as code gets longer), and its algorithmic structures: the depth
+of loop nesting, recursion, memoization, sorting, binary search, heaps, and hash-based containers. From
+these we derive a rough upper-bound estimate of the solution's complexity class. We also record whether
+a solution is identical to the 16-bit model's solution for the same problem, as text and as AST shape.
+To test whether code structure differs between precision levels at all, we trained a random-forest
+classifier to predict the precision level from 18 structural features. It is evaluated with
+cross-validation grouped by problem, against a baseline from shuffled labels.
+
+\paragraph{Timed re-execution and complexity.}
+The benchmark harness records only whether each test passed. We therefore re-ran every solution on its
+tests with timing measured inside the test process, around the solution code only, so that interpreter
+start-up is excluded. Fast cases were repeated and the fastest time kept. This re-execution reproduced
+the original pass counts on 299 of 300 solutions; the differences are a few cases within a fraction of a
+second of the 6-second limit. For each problem we labeled the time complexity of the optimal algorithm
+from its constraints, and whether those constraints are large enough for complexity to decide the
+outcome; this holds for 16 of the 75 problems. We estimate a solution's empirical growth rate as the
+Theil--Sen slope of log running time against log input size. Each solution that exceeded the time limit
+was read and classified as either non-terminating or asymptotically slower than the optimal algorithm.
 
 \subsection{Statistical Analysis}
-\begin{itemize}
-  \item Items are the unit. Each quantization is compared with FP16 on the same items: paired
-        difference with a 95\% percentile bootstrap CI (10{,}000 resamples).
-  \item Wilcoxon signed-rank (running time), exact sign test (slower-than-optimal solutions),
-        permutation baseline for the structure classifier.
-  \item Run-to-run variance: mean and SD of each metric across the 10 sampled runs.
-  \item \todo{multiple-comparison correction (Holm) once the sampled-run tests are added}.
-\end{itemize}
+The unit of analysis is the item. Every precision level is evaluated on the same items, so each
+quantized model is compared with the 16-bit model by the paired difference on each item, with a 95\%
+percentile bootstrap confidence interval (10{,}000 resamples). Running times are compared with the
+Wilcoxon signed-rank test on per-problem log ratios, and slower-than-optimal solutions with an exact
+sign test. Run-to-run variance is reported as the mean and standard deviation of each metric across the
+ten sampled runs. \todo{Add Holm correction across the tests once the sampled-run comparisons are in.}
 
 \subsection{Infrastructure}
-Ollama on the Hawk cluster's GPU nodes through Slurm (\texttt{run\_benchmark.sbatch},
-\texttt{run\_readcomp.sbatch}). Code timing was done on CPU.
-\todo{GPU model; total GPU hours}.
+Generation and judging ran on Montclair State University's Hawk cluster. Each Slurm job started a
+private Ollama server on a GPU node, pulled the models on first use, and resumed from its results files
+when resubmitted, so long runs could span several jobs. The timed re-execution of the generated code
+needs no GPU and ran on a CPU. \todo{GPU model and total GPU hours.}
 
 %--------------------------------------------------------------------------------------------------
 \section{Results}
